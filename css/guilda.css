@@ -82,7 +82,7 @@ pre#logTxt{white-space:pre-wrap;background:var(--fundo);border:1px solid var(--l
   .tabela{font-size:15px}
   #g-missoes .tabela th:nth-child(3),#g-missoes .tabela td:nth-child(3){display:none}
   .g-cab{gap:14px}.g-retrato{width:84px;height:84px;font-size:32px}
-  body.pg-guilda{overflow-x:hidden}
+  body.pg-guilda{overflow-x:clip}
   #g-lista{border-right:none;border-bottom:1px solid var(--linha);max-height:38vh;overflow:auto}
   #g-ficha{padding:16px}
   .g-cartoes{grid-template-columns:repeat(2,1fr)}
