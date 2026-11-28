@@ -250,3 +250,4 @@ label.faixa input{accent-color:var(--ouro);padding:0;border:0;background:none}
 label.check{display:flex;gap:8px;align-items:center}
 label.check input{width:auto;margin:0;accent-color:var(--ouro)}
 @media (max-width:760px){.ed-fundo{aspect-ratio:4/3}.im-abas button{padding:8px 9px;font-size:13px}}
+#imArteTirar,#fuTirar{display:block;margin-top:12px}
