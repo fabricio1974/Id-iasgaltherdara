@@ -51,7 +51,7 @@ async function carregar() {
 
 // ---------- Lista ----------
 const perfilDe = p => Object.assign({layout: 'direita', fundo: 'escuro', estilo: 'moldura', bio: '', zoom: 1, px: 50, py: 50,
-  arte_fmt: 'inteira', az: 1, ax: 50, ay: 30, fundo_img: '', fz: 1, fx: 50, fy: 50, fesc: 55, fblur: 0, ffixo: true}, p.perfil || {});
+  arte_fmt: 'inteira', az: 1, ax: 50, ay: 30, fundo_img: '', fz: 1, fx: 50, fy: 50, fesc: 55, fblur: 0, ffixo: true, fcor: '', fgrad: false, livre: null}, p.perfil || {});
 // Recorte com zoom e posição (mesma lógica do token)
 const corte = (z, x, y) => `object-position:${+x}% ${+y}%;transform:scale(${Math.max(1, +z || 1)});transform-origin:${+x}% ${+y}%`;
 const FORMATOS = {retrato: '3/4', alta: '2/3', quadrada: '1/1'};
@@ -92,8 +92,10 @@ const logado = () => atual && !!senhas[atual.id];
 
 // ---------- Ficha ----------
 function aplicarFundo(pf) {
-  const fd = $('.g-fundo-img'), tem = !!(pf && pf.fundo_img);
-  fd.hidden = !tem; $('#g-ficha').classList.toggle('com-fundo', tem);
+  const fd = $('.g-fundo-img'), fi = $('#g-ficha'), tem = !!(pf && pf.fundo_img), cor = pf && /^#[0-9a-f]{6}$/i.test(pf.fcor || '') ? pf.fcor : '';
+  fd.hidden = !tem; fi.classList.toggle('com-fundo', tem);
+  fi.classList.toggle('com-cor', !!cor); fi.classList.toggle('cor-grad', !!(cor && pf.fgrad));
+  if (cor) fi.style.setProperty('--fcor', cor); else fi.style.removeProperty('--fcor');
   if (!tem) return;
   const im = fd.querySelector('img');
   if (im.getAttribute('src') !== pf.fundo_img) im.src = pf.fundo_img;
@@ -120,6 +122,8 @@ function mostrar() {
     $('.g-banner').style.backgroundPosition = `${+pf.ax}% ${+pf.ay}%`;
   }
   aplicarFundo(pf);
+  if (lv && lv.id !== p.id) sairLivre();
+  aplicarLivre(lv ? {...pf, layout: 'livre', livre: {blocos: lv.blocos}} : pf);
   $('.g-bio').hidden = !pf.bio; $('.g-bio').textContent = pf.bio;
   $('.g-jogador').textContent = p.jogador ? 'Jogador: ' + p.jogador : '';
   $('.g-nome').textContent = p.nome;
@@ -418,6 +422,10 @@ function prevImagens() {
   ef.querySelector('.ed-amostra b').style.background = atual.cor;
   $('#fuZoom').value = edPf.fz; $('#fuEsc').value = edPf.fesc; $('#fuBlur').value = edPf.fblur; $('#fuFixo').checked = edPf.ffixo !== false;
   $('#fuEscV').textContent = edPf.fesc + '%'; $('#fuBlurV').textContent = edPf.fblur + ' px';
+  const cor = edPf.fcor || '';
+  if (cor) $('#fuCor').value = cor;
+  $('#fuCorTxt').textContent = cor || 'sem cor'; $('#fuGrad').checked = !!edPf.fgrad; $('#fuGrad').disabled = !cor;
+  ef.style.setProperty('--fcor', cor || 'transparent'); ef.classList.toggle('com-cor', !!cor); ef.classList.toggle('cor-grad', !!(cor && edPf.fgrad));
 }
 function montarMolduras() {
   const box = $('#imMolduras'); box.innerHTML = '';
@@ -432,7 +440,7 @@ function montarMolduras() {
 function abaImagem(k) {
   document.querySelectorAll('.im-abas button').forEach(b => b.classList.toggle('ativa', b.dataset.im === k));
   document.querySelectorAll('.im-sec').forEach(s => s.classList.toggle('ativa', s.dataset.im === k));
-  prevImagens();
+  prevImagens(); if (k === 'fundo') { montarPaleta(); $('#fuPincaBox').hidden = true; }
 }
 document.querySelectorAll('.im-abas button').forEach(b => b.onclick = () => abaImagem(b.dataset.im));
 // Token
@@ -456,6 +464,82 @@ $('#fuReset').onclick = () => { edPf.fz = 1; edPf.fx = 50; edPf.fy = 50; prevIma
 $('#fuEsc').oninput = e => { edPf.fesc = +e.target.value; prevImagens(); };
 $('#fuBlur').oninput = e => { edPf.fblur = +e.target.value; prevImagens(); };
 $('#fuFixo').onchange = e => { edPf.ffixo = e.target.checked; prevImagens(); };
+// ---- Cor base: seletor, paleta das imagens, pinça e conta-gotas da tela ----
+const corDe = (r, g, b) => '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+function usarCor(c) { edPf.fcor = c; prevImagens(); document.querySelectorAll('#fuPaleta button').forEach(b => b.classList.toggle('sel', b.dataset.c === c)); }
+$('#fuCor').oninput = e => usarCor(e.target.value);
+$('#fuGrad').onchange = e => { edPf.fgrad = e.target.checked; prevImagens(); };
+$('#fuSemCor').onclick = () => usarCor('');
+if ('EyeDropper' in window) {
+  $('#fuTela').hidden = false;
+  $('#fuTela').onclick = async () => { try { const r = await new EyeDropper().open(); usarCor(r.sRGBHex.slice(0, 7)); } catch (e) {} };
+}
+const cacheImg = {};
+function carregarImgCors(src) {
+  if (!cacheImg[src]) cacheImg[src] = new Promise(res => {
+    const im = new Image(); im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer';
+    im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+  });
+  return cacheImg[src];
+}
+function lerPixels(im, w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(im, 0, 0, w, h);
+  try { return {c, d: g.getImageData(0, 0, w, h).data}; } catch (e) { return {c, d: null}; }
+}
+// Cores dominantes (agrupa por faixas e escolhe as mais frequentes e diferentes entre si)
+function dominantes(d, n = 5) {
+  const caixas = new Map();
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 200) continue;
+    const k = (d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | (d[i + 2] >> 4);
+    const c = caixas.get(k) || [0, 0, 0, 0]; c[0] += d[i]; c[1] += d[i + 1]; c[2] += d[i + 2]; c[3]++; caixas.set(k, c);
+  }
+  const lista = [...caixas.values()].sort((a, b) => b[3] - a[3]).map(c => [c[0] / c[3] | 0, c[1] / c[3] | 0, c[2] / c[3] | 0]);
+  const out = [];
+  for (const c of lista) {
+    if (out.every(o => Math.abs(o[0] - c[0]) + Math.abs(o[1] - c[1]) + Math.abs(o[2] - c[2]) > 70)) out.push(c);
+    if (out.length >= n) break;
+  }
+  return out.map(c => corDe(...c));
+}
+function imagensDoPerfil() {
+  const l = [['Token', tokenSrc()], ['Arte', arteSrc()], ['Fundo', fundoSrc()]];
+  ((edPf.livre && edPf.livre.blocos) || []).filter(b => b.b === 'img' && b.src).forEach((b, i) => l.push(['Imagem ' + (i + 1), b.src]));
+  return l.filter(x => x[1]);
+}
+async function montarPaleta() {
+  const box = $('#fuPaleta'); box.innerHTML = '';
+  const vistos = new Set([atual.cor]);
+  const add = (c, rot) => { if (vistos.has(c)) return; vistos.add(c); const b = document.createElement('button'); b.type = 'button'; b.dataset.c = c; b.title = rot + ' · ' + c; b.style.background = c; b.onclick = () => usarCor(c); box.appendChild(b); };
+  const b0 = document.createElement('button'); b0.type = 'button'; b0.dataset.c = atual.cor; b0.title = 'Cor do personagem · ' + atual.cor; b0.style.background = atual.cor; b0.onclick = () => usarCor(atual.cor); box.appendChild(b0);
+  for (const [rot, src] of imagensDoPerfil()) {
+    const im = await carregarImgCors(src); if (!im) continue;
+    const {d} = lerPixels(im, 48, 48); if (!d) continue;
+    dominantes(d).forEach(c => add(c, rot));
+  }
+  box.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.c === edPf.fcor));
+}
+$('#fuPinca').onclick = async () => {
+  const box = $('#fuPincaBox'), imgs = box.querySelector('.cb-imgs');
+  if (!box.hidden) { box.hidden = true; return; }
+  box.hidden = false; imgs.innerHTML = '<span class="dica">Carregando…</span>';
+  const itens = [];
+  for (const [rot, src] of imagensDoPerfil()) {
+    const im = await carregarImgCors(src); if (!im) continue;
+    const h = 120, w = Math.max(40, Math.round(im.naturalWidth / im.naturalHeight * h));
+    const {c, d} = lerPixels(im, w, h);
+    const fig = document.createElement('figure'); fig.appendChild(c);
+    const cap = document.createElement('figcaption'); cap.textContent = d ? rot : rot + ' (não deixa ler cores)'; fig.appendChild(cap);
+    if (d) {
+      c.onclick = e => { const r = c.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) * w / r.width), y = Math.floor((e.clientY - r.top) * h / r.height), i = (y * w + x) * 4; usarCor(corDe(d[i], d[i + 1], d[i + 2])); };
+      c.onmousemove = e => { const r = c.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) * w / r.width), y = Math.floor((e.clientY - r.top) * h / r.height), i = (y * w + x) * 4; c.title = corDe(d[i], d[i + 1], d[i + 2]); };
+    } else fig.classList.add('travada');
+    itens.push(fig);
+  }
+  imgs.innerHTML = ''; itens.forEach(f => imgs.appendChild(f));
+  if (!itens.length) imgs.innerHTML = '<span class="dica">Ainda não há imagens no perfil.</span>';
+};
 // Arrastar para posicionar, roda do mouse para zoom (serve para os três editores)
 function arrastavel(el, kz, kx, ky, zmax, pode = () => true) {
   let ini = null;
@@ -483,7 +567,7 @@ async function editarImagens() {
   const ok = await abrir('#dImagem', () => {
     $('#imToken').value = p.retrato || ''; $('#imArte').value = p.arte || ''; $('#fuLink').value = edPf.fundo_img || '';
     $('#imTokenArq').value = ''; $('#imArteArq').value = ''; $('#fuArq').value = '';
-    montarMolduras(); abaImagem('token');
+    montarMolduras(); abaImagem('token'); $('#fuPincaBox').hidden = true; montarPaleta();
   });
   if (!ok) return;
   try {
@@ -492,7 +576,7 @@ async function editarImagens() {
     const arte = imgNova.arte ? await enviarImg(imgNova.arte, 1800) : $('#imArte').value.trim();
     const fundo_img = imgNova.fundo ? await enviarImg(imgNova.fundo, 2200) : $('#fuLink').value.trim();
     const pf = {...perfilDe(p), ...edPf, fundo_img};
-    arred(pf, ['zoom', 'az', 'fz'], 2); arred(pf, ['px', 'py', 'ax', 'ay', 'fx', 'fy', 'fesc', 'fblur']);
+    arred(pf, ['zoom', 'az', 'fz'], 2); arred(pf, ['px', 'py', 'ax', 'ay', 'fx', 'fy', 'fesc', 'fblur']); pf.fcor = edPf.fcor || ''; pf.fgrad = !!edPf.fgrad;
     await rpc('guilda_editar', {...sess(), p: {retrato, arte, perfil: pf}});
     aviso('Imagens atualizadas.'); carregar();
   } catch (e) { aviso(erroMsg(e), 4000); }
@@ -502,27 +586,226 @@ $('#btImagem').onclick = editarImagens;
 
 // ---------- Personalizar página ----------
 function previaPerfil() {
-  const p = atual, lay = document.querySelector('input[name="peLayout"]:checked').value, fundo = document.querySelector('input[name="peFundo"]:checked').value;
-  $('#g-conteudo').className = 'lay-' + lay + (p.arte ? '' : ' sem-arte');
-  $('#g-ficha').className = 'fundo-' + fundo + (perfilDe(p).fundo_img ? ' com-fundo' : '');
-  const bio = $('#peBio').value; $('.g-bio').hidden = !bio; $('.g-bio').textContent = bio;
+  // mostra a escolha na própria página, sem salvar
+  const lay = document.querySelector('input[name="peLayout"]:checked').value, fundo = document.querySelector('input[name="peFundo"]:checked').value;
+  $('#peLivreDica').hidden = lay !== 'livre';
+  const salvo = atual.perfil, pf = perfilDe(atual);
+  atual.perfil = {...pf, layout: lay === 'livre' && !(pf.livre && pf.livre.blocos) ? pf.layout : lay, fundo, bio: $('#peBio').value};
+  mostrar(); atual.perfil = salvo;
 }
 document.querySelectorAll('input[name="peLayout"],input[name="peFundo"]').forEach(r => r.addEventListener('change', previaPerfil));
 $('#peBio').addEventListener('input', previaPerfil);
+$('#peLivreAbrir').onclick = () => { $('#dPerfil').close('cancel'); setTimeout(entrarLivre, 50); };
 $('#btPerfil').onclick = async () => {
   const pf = perfilDe(atual);
   $('#dPerfil').style.setProperty('--cor-prev', atual.cor);
   if (!atual.arte) aviso('Dica: ponha uma arte grande em "Imagens" para ver as disposições com arte.', 4500);
   const ok = await abrir('#dPerfil', () => {
     document.querySelector(`input[name="peLayout"][value="${pf.layout}"]`).checked = true;
+    $('#peLivreDica').hidden = pf.layout !== 'livre';
     document.querySelector(`input[name="peFundo"][value="${pf.fundo}"]`).checked = true;
     $('#peBio').value = pf.bio || '';
   });
   if (!ok) { mostrar(); return; }
-  const novo = {...pf, layout: document.querySelector('input[name="peLayout"]:checked').value, fundo: document.querySelector('input[name="peFundo"]:checked').value, bio: $('#peBio').value.slice(0, 1500)};
+  const lay = document.querySelector('input[name="peLayout"]:checked').value;
+  if (lay === 'livre' && !(pf.livre && pf.livre.blocos)) {
+    // primeira vez: entra direto no editor, já com fundo e apresentação escolhidos
+    atual.perfil = {...pf, fundo: document.querySelector('input[name="peFundo"]:checked').value, bio: $('#peBio').value.slice(0, 1500)};
+    entrarLivre(); aviso('Monte a página e clique em "Salvar layout".', 4500); return;
+  }
+  const novo = {...pf, layout: lay, fundo: document.querySelector('input[name="peFundo"]:checked').value, bio: $('#peBio').value.slice(0, 1500)};
   try { await rpc('guilda_editar', {...sess(), p: {perfil: novo}}); aviso('Página atualizada.'); carregar(); }
   catch (e) { aviso(erroMsg(e), 4000); }
 };
+
+// ---------- Layout livre (PLUS) ----------
+// A página vira uma grade de 12 colunas. Cada parte da ficha é um bloco {b, x, y, w, h};
+// blocos extras: imagem {b:'img', src, z, px, py, ajuste, legenda, estilo} e texto {b:'txt', tit, texto, alinha, estilo}.
+const FIXOS = {cab: 'Cabeçalho', bio: 'Apresentação', cartoes: 'Saldos', acoes: 'Ações', abas: 'Missões, extrato e inventário', arte: 'Arte grande'};
+const FIXOS_OBRIG = ['cab', 'acoes'];
+const LV_COLS = 12, LV_LIN = 28, LV_GAP = 12;
+let lv = null; // edição em andamento: {id, blocos, original}
+const ORIGEM = {}; // onde cada bloco fixo mora no layout normal
+document.querySelectorAll('[data-b]').forEach(el => { ORIGEM[el.dataset.b] = {pai: el.parentNode, depois: null}; });
+const ORDEM_PRINC = ['cab', 'bio', 'cartoes', 'acoes', 'abas'];
+function livrePadrao(pf, temArte) {
+  if (temArte && pf.layout !== 'banner') return [
+    {b: 'cab', x: 0, y: 0, w: 8, h: 4}, {b: 'bio', x: 0, y: 4, w: 8, h: 2}, {b: 'cartoes', x: 0, y: 6, w: 8, h: 3},
+    {b: 'acoes', x: 0, y: 9, w: 8, h: 2}, {b: 'abas', x: 0, y: 11, w: 8, h: 8}, {b: 'arte', x: 8, y: 0, w: 4, h: 16}];
+  const base = [{b: 'cab', x: 0, y: 0, w: 12, h: 4}, {b: 'bio', x: 0, y: 4, w: 12, h: 2}, {b: 'cartoes', x: 0, y: 6, w: 12, h: 3}, {b: 'acoes', x: 0, y: 9, w: 12, h: 2}, {b: 'abas', x: 0, y: 11, w: 12, h: 8}];
+  if (temArte) { base.forEach(b => b.y += 8); base.unshift({b: 'arte', x: 2, y: 0, w: 8, h: 8}); }
+  return base;
+}
+const lvId = () => Math.random().toString(36).slice(2, 9);
+function posicionar(el, b) {
+  el.style.gridColumn = `${b.x + 1} / span ${b.w}`;
+  el.style.gridRow = `${b.y + 1} / span ${b.h}`;
+  el.style.order = b.y * LV_COLS + b.x;
+  el.style.minHeight = (b.h * LV_LIN + (b.h - 1) * LV_GAP) + 'px';
+}
+function blocoExtraEl(b) {
+  const el = document.createElement('div');
+  el.className = `g-bl lv-extra lv-${b.b} est-${b.estilo || 'nada'}`; el.dataset.lv = b.id;
+  if (b.b === 'img') {
+    el.innerHTML = b.src ? `<figure><div class="lv-img${b.ajuste === 'inteira' ? ' inteira' : ''}"><img src="${esc(b.src)}" alt="${esc(b.legenda || '')}" referrerpolicy="no-referrer" draggable="false" style="${b.ajuste === 'inteira' ? '' : corte(b.z, b.px, b.py)}"></div>${b.legenda ? `<figcaption>${esc(b.legenda)}</figcaption>` : ''}</figure>`
+      : '<div class="lv-vazio">Imagem vazia: use ⚙ para escolher</div>';
+  } else {
+    el.style.textAlign = b.alinha || 'left';
+    el.innerHTML = `${b.tit ? `<h3>${esc(b.tit)}</h3>` : ''}${b.texto ? `<p>${esc(b.texto).replace(/\n/g, '<br>')}</p>` : (b.tit ? '' : '<p class="lv-vazio">Texto vazio: use ⚙ para escrever</p>')}`;
+  }
+  return el;
+}
+function aplicarLivre(pf) {
+  const cont = $('#g-conteudo'), grade = $('.g-livre'), guard = $('.g-guardado');
+  grade.querySelectorAll('.lv-extra').forEach(e => e.remove());
+  grade.querySelectorAll('.lv-ctrl').forEach(e => e.remove());
+  const blocos = pf.layout === 'livre' && pf.livre && Array.isArray(pf.livre.blocos) ? pf.livre.blocos : null;
+  if (!blocos) {
+    // volta tudo para o lugar de sempre
+    if (!grade.hidden) {
+      const princ = $('.g-principal');
+      ORDEM_PRINC.forEach(k => { const el = document.querySelector(`[data-b="${k}"]`); el.style.cssText = ''; princ.appendChild(el); });
+      const arte = document.querySelector('[data-b="arte"]'); arte.style.cssText = ''; $('.g-layout').appendChild(arte);
+      grade.hidden = true; $('.g-layout').hidden = false;
+    }
+    return;
+  }
+  cont.className = 'lay-livre' + (atual.arte ? '' : ' sem-arte');
+  $('.g-layout').hidden = true; grade.hidden = false;
+  const usados = new Set();
+  blocos.forEach(b => {
+    let el;
+    if (FIXOS[b.b]) { el = document.querySelector(`[data-b="${b.b}"]`); usados.add(b.b); }
+    else el = blocoExtraEl(b);
+    posicionar(el, b); grade.appendChild(el);
+  });
+  Object.keys(FIXOS).forEach(k => { if (!usados.has(k)) guard.appendChild(document.querySelector(`[data-b="${k}"]`)); });
+  // a arte, no livre, preenche o bloco
+  const arteEl = document.querySelector('[data-b="arte"]');
+  arteEl.classList.toggle('lv-sem', !atual.arte);
+  if (lv) montarControles();
+}
+
+// ---- Edição ----
+function entrarLivre() {
+  const pf = perfilDe(atual);
+  const blocos = pf.layout === 'livre' && pf.livre && pf.livre.blocos ? JSON.parse(JSON.stringify(pf.livre.blocos)) : livrePadrao(pf, !!atual.arte);
+  lv = {id: atual.id, blocos, original: JSON.stringify(blocos)};
+  document.body.classList.add('lv-editando'); $('#lv-barra').hidden = false;
+  mostrar(); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function sairLivre() {
+  lv = null; document.body.classList.remove('lv-editando'); $('#lv-barra').hidden = true;
+  $('.g-livre').querySelectorAll('.lv-ctrl').forEach(e => e.remove());
+}
+function atualizarVoltar() {
+  const sel = $('#lvVoltar'), fora = Object.keys(FIXOS).filter(k => !lv.blocos.some(b => b.b === k));
+  sel.innerHTML = `<option value="">＋ Bloco da ficha…</option>` + fora.map(k => `<option value="${k}">${esc(FIXOS[k])}</option>`).join('');
+  sel.disabled = !fora.length; if (!fora.length) sel.options[0].textContent = 'Todos os blocos da ficha estão na página';
+}
+const fundoDaGrade = () => lv.blocos.reduce((m, b) => Math.max(m, b.y + b.h), 0);
+function montarControles() {
+  const grade = $('.g-livre');
+  grade.querySelectorAll('.lv-ctrl').forEach(e => e.remove());
+  // guias das colunas
+  const guias = grade.querySelector('.lv-guias');
+  if (!guias.children.length) for (let i = 0; i < LV_COLS; i++) guias.appendChild(document.createElement('i'));
+  guias.style.gridRow = `1 / span ${fundoDaGrade() + 6}`;
+  lv.blocos.forEach(b => {
+    const el = FIXOS[b.b] ? document.querySelector(`[data-b="${b.b}"]`) : grade.querySelector(`[data-lv="${b.id}"]`);
+    if (!el) return;
+    const c = document.createElement('div'); c.className = 'lv-ctrl';
+    const nome = FIXOS[b.b] || (b.b === 'img' ? 'Imagem' : 'Texto');
+    c.innerHTML = `<span class="lv-nome">${esc(nome)}</span><span class="lv-bts">${FIXOS[b.b] ? '' : '<button type="button" data-a="cfg" title="Configurar">⚙</button>'}<button type="button" data-a="frente" title="Trazer para a frente">⤒</button>${FIXOS_OBRIG.includes(b.b) ? '' : '<button type="button" data-a="tirar" title="Tirar da página">✕</button>'}</span><span class="lv-tam" title="Arraste para mudar o tamanho">◢</span>`;
+    el.appendChild(c);
+    c.querySelector('[data-a="frente"]').onclick = () => { lv.blocos.splice(lv.blocos.indexOf(b), 1); lv.blocos.push(b); mostrar(); };
+    const t = c.querySelector('[data-a="tirar"]'); if (t) t.onclick = () => { lv.blocos.splice(lv.blocos.indexOf(b), 1); mostrar(); };
+    const g = c.querySelector('[data-a="cfg"]'); if (g) g.onclick = () => configurarBloco(b);
+    arrastarBloco(c, b, false); arrastarBloco(c.querySelector('.lv-tam'), b, true);
+  });
+  atualizarVoltar();
+}
+function arrastarBloco(alvo, b, tamanho) {
+  alvo.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    if (!tamanho && e.target.classList.contains('lv-tam')) return;
+    e.preventDefault(); e.stopPropagation();
+    const grade = $('.g-livre'), larg = (grade.clientWidth - (LV_COLS - 1) * LV_GAP) / LV_COLS + LV_GAP, alt = LV_LIN + LV_GAP;
+    const ini = {x: e.clientX, y: e.clientY, bx: b.x, by: b.y, bw: b.w, bh: b.h};
+    const el = alvo.closest('[data-b],[data-lv]'); el.classList.add('lv-movendo');
+    alvo.setPointerCapture(e.pointerId);
+    const mover = ev => {
+      const dx = Math.round((ev.clientX - ini.x) / larg), dy = Math.round((ev.clientY - ini.y) / alt);
+      if (tamanho) { b.w = Math.max(1, Math.min(LV_COLS - b.x, ini.bw + dx)); b.h = Math.max(1, Math.min(60, ini.bh + dy)); }
+      else { b.x = Math.max(0, Math.min(LV_COLS - b.w, ini.bx + dx)); b.y = Math.max(0, Math.min(200, ini.by + dy)); }
+      posicionar(el, b);
+      const guias = grade.querySelector('.lv-guias'); guias.style.gridRow = `1 / span ${fundoDaGrade() + 6}`;
+    };
+    const fim = () => { alvo.removeEventListener('pointermove', mover); alvo.removeEventListener('pointerup', fim); alvo.removeEventListener('pointercancel', fim); el.classList.remove('lv-movendo'); };
+    alvo.addEventListener('pointermove', mover); alvo.addEventListener('pointerup', fim); alvo.addEventListener('pointercancel', fim);
+  });
+}
+function novoBloco(tipo) {
+  if (lv.blocos.filter(b => !FIXOS[b.b]).length >= 12) { aviso('Limite de 12 blocos extras.', 3000); return; }
+  const b = tipo === 'img' ? {b: 'img', id: lvId(), src: '', z: 1, px: 50, py: 50, ajuste: 'cobrir', legenda: '', estilo: 'ouro', x: 0, y: fundoDaGrade(), w: 4, h: 7}
+    : {b: 'txt', id: lvId(), tit: '', texto: '', alinha: 'left', estilo: 'cartao', x: 0, y: fundoDaGrade(), w: 6, h: 4};
+  lv.blocos.push(b); mostrar(); configurarBloco(b);
+}
+$('#lvImg').onclick = () => novoBloco('img');
+$('#lvTxt').onclick = () => novoBloco('txt');
+$('#lvVoltar').onchange = e => { const k = e.target.value; if (!k) return; const d = livrePadrao(perfilDe(atual), true).find(x => x.b === k) || {x: 0, w: 12, h: 4}; lv.blocos.push({...d, b: k, y: fundoDaGrade()}); mostrar(); };
+$('#lvPadrao').onclick = () => { if (!confirm('Voltar ao arranjo inicial? Os blocos extras saem.')) return; lv.blocos = livrePadrao(perfilDe(atual), !!atual.arte); mostrar(); };
+$('#lvCancelar').onclick = () => { sairLivre(); carregar(); };
+$('#lvSalvar').onclick = async () => {
+  const pf = perfilDe(atual);
+  const blocos = lv.blocos.map(b => { const o = {...b}; ['x', 'y', 'w', 'h'].forEach(k => o[k] = Math.round(o[k])); if (o.z) o.z = +(+o.z).toFixed(2); return o; });
+  const novo = {...pf, layout: 'livre', livre: {blocos}};
+  if (JSON.stringify(novo).length > 20000) { aviso('Conteúdo demais para uma página: encurte os textos.', 4000); return; }
+  try { aviso('Salvando layout…', 8000); await rpc('guilda_editar', {...sess(), p: {perfil: novo}}); sairLivre(); aviso('Layout salvo.'); carregar(); }
+  catch (e) { aviso(/perfil_check|check constraint/.test(e.message || '') ? 'O banco ainda não aceita layouts grandes; peça ao administrador para aplicar a atualização.' : erroMsg(e), 5000); }
+};
+
+// ---- Configuração de bloco extra ----
+let edB = null, bArqNovo = null, bArqURL = '';
+function prevBloco() {
+  const box = $('#edBloco'), src = bArqNovo ? bArqURL : $('#bLink').value.trim(), inteira = edB.ajuste === 'inteira';
+  box.style.aspectRatio = `${edB.w * 3} / ${edB.h * 1.6}`;
+  box.classList.toggle('inteira', inteira);
+  prevCorte(box, src, inteira ? 1 : edB.z, edB.px, edB.py);
+  $('#bZoom').value = edB.z; $('#bZoom').disabled = inteira;
+}
+$('#bZoom').oninput = e => { edB.z = +e.target.value; prevBloco(); };
+$('#bReset').onclick = () => { edB.z = 1; edB.px = 50; edB.py = 50; prevBloco(); };
+$('#bArq').onchange = e => { bArqNovo = e.target.files[0] || null; if (bArqURL) URL.revokeObjectURL(bArqURL); bArqURL = bArqNovo ? URL.createObjectURL(bArqNovo) : ''; edB.z = 1; edB.px = 50; edB.py = 50; prevBloco(); };
+$('#bLink').oninput = () => { bArqNovo = null; prevBloco(); };
+document.querySelectorAll('input[name="bAjuste"]').forEach(r => r.onchange = () => { edB.ajuste = r.value; prevBloco(); });
+(() => { // arrastar dentro da prévia do bloco
+  const el = $('#edBloco'); let ini = null;
+  el.addEventListener('pointerdown', e => { if (edB.ajuste === 'inteira') return; ini = {x: e.clientX, y: e.clientY, px: +edB.px, py: +edB.py}; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (!ini) return; const r = el.getBoundingClientRect(), z = Math.max(1, edB.z - .5);
+    edB.px = Math.max(0, Math.min(100, ini.px - (e.clientX - ini.x) * 100 / (r.width * z))); edB.py = Math.max(0, Math.min(100, ini.py - (e.clientY - ini.y) * 100 / (r.height * z))); prevBloco(); });
+  const fim = () => { ini = null; }; el.addEventListener('pointerup', fim); el.addEventListener('pointercancel', fim);
+  el.addEventListener('wheel', e => { if (edB.ajuste === 'inteira') return; e.preventDefault(); edB.z = Math.max(1, Math.min(4, edB.z - e.deltaY * .002)); prevBloco(); }, {passive: false});
+})();
+async function configurarBloco(b) {
+  edB = {...b}; bArqNovo = null;
+  const d = $('#dBloco'), img = b.b === 'img';
+  d.classList.toggle('modo-img', img); d.classList.toggle('modo-txt', !img);
+  const ok = await abrir('#dBloco', () => {
+    $('#bTitulo').textContent = img ? 'Bloco de imagem' : 'Bloco de texto';
+    document.querySelectorAll('input[name="bEstilo"]').forEach(r => r.checked = r.value === (b.estilo || 'nada'));
+    if (img) { $('#bLink').value = b.src || ''; $('#bArq').value = ''; $('#bLegenda').value = b.legenda || ''; document.querySelectorAll('input[name="bAjuste"]').forEach(r => r.checked = r.value === (b.ajuste || 'cobrir')); prevBloco(); }
+    else { $('#bTit').value = b.tit || ''; $('#bTexto').value = b.texto || ''; document.querySelectorAll('input[name="bAlinha"]').forEach(r => r.checked = r.value === (b.alinha || 'left')); }
+  });
+  if (!ok || !lv) return;
+  const estilo = (document.querySelector('input[name="bEstilo"]:checked') || {}).value || 'nada';
+  if (img) {
+    let src = $('#bLink').value.trim();
+    if (bArqNovo) { try { aviso('Enviando imagem…', 8000); src = await enviarImg(bArqNovo, 1600); aviso('Imagem enviada.'); } catch (e) { aviso(erroMsg(e), 4000); return; } }
+    Object.assign(b, {src, z: +(+edB.z).toFixed(2), px: Math.round(edB.px), py: Math.round(edB.py), ajuste: edB.ajuste || 'cobrir', legenda: $('#bLegenda').value.trim().slice(0, 120), estilo});
+  } else Object.assign(b, {tit: $('#bTit').value.trim().slice(0, 80), texto: $('#bTexto').value.slice(0, 800), alinha: (document.querySelector('input[name="bAlinha"]:checked') || {}).value || 'left', estilo: estilo === 'redondo' ? 'cartao' : estilo});
+  mostrar();
+}
 
 // ---------- Esqueci a senha ----------
 $('#lnkEsqueci').onclick = async e => {

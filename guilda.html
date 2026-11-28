@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/guilda.css?v=7">
+<link rel="stylesheet" href="css/guilda.css?v=8">
 </head>
 <body class="pg-guilda">
 
@@ -18,6 +18,17 @@
   <div class="busca"><input id="busca" type="search" placeholder="Buscar personagem…" autocomplete="off"></div>
 </header>
 
+<div id="lv-barra" hidden>
+  <b>Layout livre</b>
+  <span class="dica">Arraste os blocos; puxe o canto ◢ para mudar o tamanho.</span>
+  <span class="lv-esp"></span>
+  <button type="button" class="bt bt-mini" id="lvImg">＋ Imagem</button>
+  <button type="button" class="bt bt-mini" id="lvTxt">＋ Texto</button>
+  <select id="lvVoltar" class="bt-mini"><option value="">＋ Bloco da ficha…</option></select>
+  <button type="button" class="bt bt-mini" id="lvPadrao">Restaurar</button>
+  <button type="button" class="bt bt-mini" id="lvCancelar">Cancelar</button>
+  <button type="button" class="bt bt-mini bt-ouro" id="lvSalvar">Salvar layout</button>
+</div>
 <main id="guilda">
   <aside id="g-lista">
     <div class="seg g-vista"><button type="button" data-vista="pers" class="ativo">Personagens</button><button type="button" data-vista="quadro">Quadro de missões</button></div>
@@ -37,7 +48,7 @@
      <div class="g-banner" aria-hidden="true"></div>
      <div class="g-layout">
       <div class="g-principal">
-      <div class="g-cab">
+      <div class="g-cab" data-b="cab">
         <button type="button" class="g-retrato" title="Imagem do personagem"><span class="g-trocar">Trocar imagem</span></button>
         <div class="g-ident">
           <p class="g-jogador"></p>
@@ -50,8 +61,9 @@
           <button id="btSairP" class="bt" hidden>Sair</button>
         </div>
       </div>
-      <div class="g-bio" hidden></div>
+      <div class="g-bio" data-b="bio" hidden></div>
 
+      <div class="g-bl" data-b="cartoes">
       <div class="g-cartoes">
         <div class="g-cartao"><span>Carregado</span><b id="vCarregado"></b></div>
         <div class="g-cartao"><span>No banco</span><b id="vBanco"></b></div>
@@ -59,8 +71,9 @@
         <div class="g-cartao"><span>Missões</span><b id="vMissoes"></b></div>
       </div>
       <p id="vRegra" class="dica"></p>
+      </div>
 
-      <div id="g-acoes" class="g-acoes" hidden>
+      <div id="g-acoes" class="g-acoes" data-b="acoes" hidden>
         <button class="bt bt-ouro" id="btMissao">＋ Missão concluída</button>
         <button class="bt" id="btLoja">Loja: comprar / vender</button>
         <button class="bt" id="btBanco">Banco</button>
@@ -70,6 +83,7 @@
         <button class="bt" id="btPerfil">Personalizar página</button>
       </div>
 
+      <div class="g-bl" data-b="abas">
       <nav class="abas g-abas">
         <button data-g="missoes" class="ativa">Missões</button>
         <button data-g="extrato">Extrato</button>
@@ -79,8 +93,11 @@
       <div id="g-extrato" class="g-aba"></div>
       <div id="g-inventario" class="g-aba"></div>
       </div>
-      <aside class="g-arte"><div class="g-arte-q"><img alt="" referrerpolicy="no-referrer"></div></aside>
+      </div>
+      <aside class="g-arte" data-b="arte"><div class="g-arte-q"><img alt="" referrerpolicy="no-referrer"></div></aside>
      </div>
+     <div class="g-livre" hidden><div class="lv-guias" aria-hidden="true"></div></div>
+     <div class="g-guardado" hidden></div>
     </div>
 
     <!-- Quadro de missões -->
@@ -297,7 +314,20 @@
           <label class="check"><input type="checkbox" id="fuFixo" checked> Fundo fixo ao rolar a página</label>
         </div>
       </div>
-      <p class="dica">O fundo fica atrás da ficha inteira. Escurecer ajuda a manter o texto legível.</p>
+      <fieldset class="cor-base">
+        <legend>Cor base</legend>
+        <div class="cb-linha">
+          <input type="color" id="fuCor" value="#2a2218" aria-label="Cor base">
+          <code id="fuCorTxt">sem cor</code>
+          <button type="button" class="bt bt-mini" id="fuPinca" title="Clique numa das imagens do perfil para pegar a cor">💧 Pinça</button>
+          <button type="button" class="bt bt-mini" id="fuTela" hidden title="Pegar qualquer cor da tela">Pegar da tela</button>
+          <button type="button" class="bt bt-mini" id="fuSemCor">Sem cor</button>
+          <label class="check"><input type="checkbox" id="fuGrad"> Degradê</label>
+        </div>
+        <div class="cb-paleta" id="fuPaleta" title="Cores tiradas das imagens do perfil"></div>
+        <div class="cb-pinca" id="fuPincaBox" hidden><p class="dica">Clique num ponto de uma das imagens:</p><div class="cb-imgs"></div></div>
+      </fieldset>
+      <p class="dica">A cor base pinta a página e tinge o escurecimento do plano de fundo. Funciona com ou sem imagem.</p>
     </section>
 
     <p class="dica">Imagens enviadas são reduzidas no navegador (até 2 MB). PNG com fundo transparente funciona para tokens.</p>
@@ -314,7 +344,9 @@
       <label><input type="radio" name="peLayout" value="direita" checked><span><i class="mini-lay ml-direita"><b class="c"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="a"></b></i>Arte grande à direita</span></label>
       <label><input type="radio" name="peLayout" value="banner"><span><i class="mini-lay ml-banner"><b class="a"></b><b class="c"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b></i>Arte como faixa no topo</span></label>
       <label><input type="radio" name="peLayout" value="compacto"><span><i class="mini-lay ml-compacto"><b class="c"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b></i>Compacta (sem arte)</span></label>
+      <label><input type="radio" name="peLayout" value="livre"><span><i class="mini-lay ml-livre"><b class="c"></b><b class="a"></b><b class="l1"></b><b class="x"></b><b class="l2"></b></i>Livre <small class="plus">PLUS</small></span></label>
     </div>
+    <p class="dica plus-dica" id="peLivreDica" hidden>No layout livre você arrasta e redimensiona cada parte da página e pode acrescentar imagens e textos. <button type="button" class="bt bt-mini bt-ouro" id="peLivreAbrir">Abrir o editor livre</button></p>
     <p class="rot">Fundo</p>
     <div class="opcoes" id="peFundo">
       <label><input type="radio" name="peFundo" value="escuro" checked><span><i class="mini-fundo mf-escuro"></i>Escuro</span></label>
@@ -325,6 +357,44 @@
     <p class="dica">A página atrás desta janela já mostra como vai ficar.</p>
     <label>Apresentação (aparece abaixo do nome)<textarea id="peBio" maxlength="1500" rows="5" placeholder="Quem é o personagem, de onde veio, o que busca…"></textarea></label>
     <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
+  </form>
+</dialog>
+
+<!-- Bloco do layout livre -->
+<dialog id="dBloco">
+  <form method="dialog">
+    <h3 id="bTitulo">Bloco</h3>
+    <div class="so-img">
+      <div class="ed-corte ed-bloco" id="edBloco" title="Arraste para enquadrar"><img alt="" draggable="false" referrerpolicy="no-referrer"><span class="ed-vazio">Sem imagem</span></div>
+      <div class="ed-zoom"><span>−</span><input id="bZoom" type="range" min="1" max="4" step="0.05" value="1" aria-label="Zoom"><span>+</span><button type="button" id="bReset" class="bt bt-mini">Centralizar</button></div>
+      <label class="bt bt-arquivo">Enviar imagem<input id="bArq" type="file" accept="image/*" hidden></label>
+      <label>ou link<input id="bLink" maxlength="500" placeholder="https://…"></label>
+      <p class="rot">Ajuste</p>
+      <div class="opcoes" id="bAjuste">
+        <label><input type="radio" name="bAjuste" value="cobrir"><span>Preencher (recorta)</span></label>
+        <label><input type="radio" name="bAjuste" value="inteira"><span>Inteira</span></label>
+      </div>
+      <label>Legenda<input id="bLegenda" maxlength="120"></label>
+    </div>
+    <div class="so-txt">
+      <label>Título<input id="bTit" maxlength="80"></label>
+      <label>Texto<textarea id="bTexto" maxlength="800" rows="6"></textarea></label>
+      <p class="rot">Alinhamento</p>
+      <div class="opcoes" id="bAlinha">
+        <label><input type="radio" name="bAlinha" value="left"><span>Esquerda</span></label>
+        <label><input type="radio" name="bAlinha" value="center"><span>Centro</span></label>
+        <label><input type="radio" name="bAlinha" value="right"><span>Direita</span></label>
+      </div>
+    </div>
+    <p class="rot">Estilo do bloco</p>
+    <div class="opcoes" id="bEstilo">
+      <label><input type="radio" name="bEstilo" value="nada"><span>Sem fundo</span></label>
+      <label><input type="radio" name="bEstilo" value="cartao"><span>Cartão</span></label>
+      <label><input type="radio" name="bEstilo" value="ouro"><span>Moldura dourada</span></label>
+      <label><input type="radio" name="bEstilo" value="pergaminho"><span>Pergaminho</span></label>
+      <label class="so-img"><input type="radio" name="bEstilo" value="redondo"><span>Redonda</span></label>
+    </div>
+    <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Aplicar</button></menu>
   </form>
 </dialog>
 
@@ -395,6 +465,6 @@
 
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=2"></script>
-<script src="js/guilda.js?v=5"></script>
+<script src="js/guilda.js?v=6"></script>
 </body>
 </html>
