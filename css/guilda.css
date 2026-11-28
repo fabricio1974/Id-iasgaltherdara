@@ -1,6 +1,6 @@
 /* Página da Guilda */
 html{overflow:auto!important;height:auto}
-body.pg-guilda{overflow:auto;height:auto;background:radial-gradient(ellipse at top,#221d14 0%,var(--fundo) 60%)}
+body.pg-guilda{overflow:visible;height:auto;background:radial-gradient(ellipse at top,#221d14 0%,var(--fundo) 60%)}
 .pg-guilda #topo{position:sticky}
 .pg-guilda #topo .titulo{color:var(--ouro2);text-decoration:none}
 #guilda{display:grid;grid-template-columns:300px 1fr;gap:0;min-height:calc(100vh - var(--topo))}
@@ -217,7 +217,7 @@ button.g-retrato{width:auto!important;height:auto!important;border:none!importan
 #g-ficha>:not(.g-fundo-img){position:relative;z-index:1}
 #g-ficha.com-fundo{max-width:none;background:none}
 .g-fundo-img{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.g-fundo-img.fixo{position:fixed;top:var(--topo);left:300px;right:0;bottom:0}
+.g-fundo-img.fixo{position:fixed;top:0;left:300px;right:0;bottom:0}
 .g-fundo-img img{width:100%;height:100%;object-fit:cover;display:block}
 .g-fundo-img i{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(12,10,7,.75),rgba(12,10,7,1) 85%);opacity:.55}
 @media (max-width:760px){.g-fundo-img.fixo{position:absolute;inset:0;top:0;left:0}}
