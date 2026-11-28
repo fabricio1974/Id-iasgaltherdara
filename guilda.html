@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/guilda.css?v=3">
+<link rel="stylesheet" href="css/guilda.css?v=4">
 </head>
 <body class="pg-guilda">
 
@@ -20,6 +20,7 @@
 
 <main id="guilda">
   <aside id="g-lista">
+    <div class="seg g-vista"><button type="button" data-vista="pers" class="ativo">Personagens</button><button type="button" data-vista="quadro">Quadro de missões</button></div>
     <button id="btNovo" class="bt bt-ouro largo">＋ Novo personagem</button>
     <ul id="listaG" class="lista"></ul>
     <p class="dica">Todos veem tudo. Só quem tem a senha do personagem pode mexer nele.</p>
@@ -32,8 +33,11 @@
       <p class="dica">Aqui ficam nível, patente, pontos de missão, o dinheiro (carregado e no banco), as missões, as compras e vendas e o inventário de cada personagem. O site monta sozinho o texto do log para quem ainda quiser postar no Discord.</p>
     </div>
     <div id="g-conteudo" hidden>
+     <div class="g-banner" aria-hidden="true"></div>
+     <div class="g-layout">
+      <div class="g-principal">
       <div class="g-cab">
-        <div class="g-retrato"></div>
+        <button type="button" class="g-retrato" title="Imagem do personagem"><span class="g-trocar">Trocar imagem</span></button>
         <div class="g-ident">
           <p class="g-jogador"></p>
           <h2 class="g-nome"></h2>
@@ -45,6 +49,7 @@
           <button id="btSairP" class="bt" hidden>Sair</button>
         </div>
       </div>
+      <div class="g-bio" hidden></div>
 
       <div class="g-cartoes">
         <div class="g-cartao"><span>Carregado</span><b id="vCarregado"></b></div>
@@ -60,6 +65,8 @@
         <button class="bt" id="btBanco">Banco</button>
         <button class="bt" id="btItem">＋ Item no inventário</button>
         <button class="bt" id="btEditar">Editar ficha</button>
+        <button class="bt" id="btImagem">Imagens</button>
+        <button class="bt" id="btPerfil">Personalizar página</button>
       </div>
 
       <nav class="abas g-abas">
@@ -70,6 +77,24 @@
       <div id="g-missoes" class="g-aba ativa"></div>
       <div id="g-extrato" class="g-aba"></div>
       <div id="g-inventario" class="g-aba"></div>
+      </div>
+      <aside class="g-arte"><img alt="" referrerpolicy="no-referrer"></aside>
+     </div>
+    </div>
+
+    <!-- Quadro de missões -->
+    <div id="g-quadro" hidden>
+      <div class="q-cab">
+        <div><h2>Quadro de missões</h2><p class="dica">Os mestres publicam as missões aqui. Ao concluir, o mestre lança a recompensa direto na ficha de cada participante. Quem jogou também pode lançar uma missão concluída na própria ficha.</p></div>
+        <div class="q-mestre">
+          <span id="qMestreNome" class="dica"></span>
+          <button id="btMestreEntrar" class="bt">Entrar como mestre</button>
+          <button id="btMestreSair" class="bt" hidden>Sair</button>
+          <button id="btQuadroNova" class="bt bt-ouro" hidden>＋ Nova missão</button>
+        </div>
+      </div>
+      <div class="seg q-filtro"><button type="button" data-f="aberta" class="ativo">Abertas</button><button type="button" data-f="concluida">Concluídas</button><button type="button" data-f="">Todas</button></div>
+      <div id="qLista"></div>
     </div>
   </section>
 </main>
@@ -91,7 +116,13 @@
       <label>No banco agora (po)<input id="pBanco" type="number" min="0" step="0.01" value="0"></label>
     </div>
     <label class="lin"><input id="pRegraOn" type="checkbox"> Sempre carregar <input id="pManter" type="number" min="0" step="1" value="200" class="curto"> po e deixar o resto no banco</label>
-    <label>Retrato (link de imagem, opcional)<input id="pRetrato" maxlength="500" placeholder="https://…"></label>
+    <fieldset class="so-edicao contatos">
+      <legend>Contato para recuperar a senha (privado: só você vê)</legend>
+      <div class="grade2">
+        <label>E-mail<input id="pEmail" type="email" maxlength="120" placeholder="voce@exemplo.com"></label>
+        <label>Discord<input id="pDiscord" maxlength="60" placeholder="seu_usuario"></label>
+      </div>
+    </fieldset>
     <p class="rot">Cor</p>
     <div id="pCores" class="cores"></div>
     <div class="grade2">
@@ -107,6 +138,7 @@
   <form method="dialog">
     <h3>Entrar como <span class="nome"></span></h3>
     <label>Senha<input id="sSenha" type="password" autocomplete="current-password" required></label>
+    <p class="link-p"><a href="#" id="lnkEsqueci">Esqueci a senha</a></p>
     <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Entrar</button></menu>
   </form>
 </dialog>
@@ -114,7 +146,13 @@
 <dialog id="dMissao">
   <form method="dialog">
     <h3>Missão concluída</h3>
-    <label>Nome da missão<input id="mNome" maxlength="120" required></label>
+    <div class="seg m-modo"><button type="button" data-m="quadro" class="ativo">Do quadro de missões</button><button type="button" data-m="livre">Personalizada</button></div>
+    <div id="mQuadroBox">
+      <p class="dica">Missões que um mestre já concluiu e que ainda não estão na sua ficha.</p>
+      <ul id="mQuadroLista" class="lista-escolha"></ul>
+    </div>
+    <div id="mLivreBox" hidden>
+    <label>Nome da missão<input id="mNome" maxlength="120"></label>
     <div class="grade2">
       <label>Tipo<input id="mTipo" maxlength="40" value="Comum" list="tiposMissao"></label>
       <label>Patente da missão<select id="mPatente"><option>Ferro</option><option>Aço</option><option>Mithral</option><option>Arcanium</option><option>Celestita</option></select></label>
@@ -123,8 +161,11 @@
       <label>Recompensa (po)<input id="mRecompensa" type="number" min="0" step="0.01" value="0"></label>
       <label>Pontos de Missão ganhos<input id="mPM" type="number" min="0" max="100" value="1"></label>
     </div>
-    <label>Participantes<input id="mPart" maxlength="300" placeholder="Ex.: Akari, Khinla e Poo"></label>
+    <p class="rot">Participantes da guilda</p>
+    <div id="mChips" class="chips"></div>
+    <label>Outros participantes (texto)<input id="mPart" maxlength="200" placeholder="Ex.: Khinla e Poo"></label>
     <datalist id="tiposMissao"><option>Comum</option><option>Especial</option><option>Evento</option></datalist>
+    </div>
     <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Registrar</button></menu>
   </form>
 </dialog>
@@ -187,10 +228,121 @@
   </form>
 </dialog>
 
+<!-- Imagens -->
+<dialog id="dImagem">
+  <form method="dialog">
+    <h3>Imagens do personagem</h3>
+    <div class="img-grade">
+      <div>
+        <p class="rot">Token / retrato (aparece na lista e no topo)</p>
+        <div class="img-prev token-prev"><span></span></div>
+        <label class="bt bt-arquivo">Enviar imagem<input id="imTokenArq" type="file" accept="image/*" hidden></label>
+        <label>ou link<input id="imToken" maxlength="500" placeholder="https://…"></label>
+        <p class="rot">Como mostrar</p>
+        <label class="lin"><input type="radio" name="imEstilo" value="moldura" checked> Dentro da moldura redonda</label>
+        <label class="lin"><input type="radio" name="imEstilo" value="token"> Token: fundo transparente, sem moldura</label>
+      </div>
+      <div>
+        <p class="rot">Arte grande (ao lado da ficha)</p>
+        <div class="img-prev arte-prev"></div>
+        <label class="bt bt-arquivo">Enviar imagem<input id="imArteArq" type="file" accept="image/*" hidden></label>
+        <label>ou link<input id="imArte" maxlength="500" placeholder="https://…"></label>
+        <button type="button" id="imArteTirar" class="bt bt-mini">Tirar arte</button>
+      </div>
+    </div>
+    <p class="dica">Imagens enviadas são reduzidas no navegador (até 2 MB). PNG com fundo transparente funciona para tokens.</p>
+    <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
+  </form>
+</dialog>
+
+<!-- Personalizar página -->
+<dialog id="dPerfil">
+  <form method="dialog">
+    <h3>Personalizar a página</h3>
+    <p class="rot">Disposição</p>
+    <div class="opcoes" id="peLayout">
+      <label><input type="radio" name="peLayout" value="direita" checked><span>Arte grande à direita</span></label>
+      <label><input type="radio" name="peLayout" value="banner"><span>Arte como faixa no topo</span></label>
+      <label><input type="radio" name="peLayout" value="compacto"><span>Compacta (sem arte)</span></label>
+    </div>
+    <p class="rot">Fundo</p>
+    <div class="opcoes" id="peFundo">
+      <label><input type="radio" name="peFundo" value="escuro" checked><span>Escuro</span></label>
+      <label><input type="radio" name="peFundo" value="pergaminho"><span>Pergaminho</span></label>
+      <label><input type="radio" name="peFundo" value="cor"><span>Na cor do personagem</span></label>
+    </div>
+    <label>Apresentação (aparece abaixo do nome)<textarea id="peBio" maxlength="1500" rows="5" placeholder="Quem é o personagem, de onde veio, o que busca…"></textarea></label>
+    <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
+  </form>
+</dialog>
+
+<!-- Esqueci a senha -->
+<dialog id="dEsqueci">
+  <form method="dialog">
+    <h3>Recuperar a senha</h3>
+    <div class="rec-opcoes">
+      <button type="button" class="bt" disabled>✉ Por e-mail <small>em breve</small></button>
+      <button type="button" class="bt" disabled>Pelo Discord <small>em breve</small></button>
+    </div>
+    <p class="dica">Em breve: um link chega no e-mail ou no Discord cadastrado na ficha (Editar ficha → Contato). Cadastre os seus agora para já ficarem prontos.</p>
+    <fieldset>
+      <legend>Agora: um administrador da guilda redefine</legend>
+      <p class="dica">Peça a quem tem o <b>código da guilda</b>. Com ele, escolha a nova senha aqui mesmo.</p>
+      <label>Código da guilda<input id="rCodigo" autocomplete="off"></label>
+      <label>Nova senha<input id="rNova" type="password" minlength="4" autocomplete="new-password"></label>
+    </fieldset>
+    <menu><button value="cancel" class="bt" formnovalidate>Fechar</button><button value="ok" class="bt bt-ouro">Redefinir</button></menu>
+  </form>
+</dialog>
+
+<!-- Mestre -->
+<dialog id="dMestre">
+  <form method="dialog">
+    <h3>Área do mestre</h3>
+    <div class="seg ms-modo"><button type="button" data-ms="entrar" class="ativo">Entrar</button><button type="button" data-ms="novo">Cadastrar mestre</button></div>
+    <div id="msEntrar">
+      <label>Mestre<select id="msLista"></select></label>
+      <label>Senha<input id="msSenha" type="password" autocomplete="current-password"></label>
+    </div>
+    <div id="msNovo" hidden>
+      <label>Nome de mestre<input id="msNome" maxlength="60"></label>
+      <label>Senha<input id="msNovaSenha" type="password" minlength="4" autocomplete="new-password"></label>
+      <label>Código da guilda<input id="msCodigo" autocomplete="off"></label>
+      <p class="dica">O código da guilda impede que qualquer visitante vire mestre e distribua ouro.</p>
+    </div>
+    <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Continuar</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dQuadro">
+  <form method="dialog">
+    <h3>Nova missão no quadro</h3>
+    <label>Nome<input id="qNome" maxlength="120" required></label>
+    <div class="grade2">
+      <label>Tipo<input id="qTipo" maxlength="40" value="Comum" list="tiposMissao"></label>
+      <label>Patente<select id="qPatente"><option>Ferro</option><option>Aço</option><option>Mithral</option><option>Arcanium</option><option>Celestita</option></select></label>
+      <label>Recompensa por participante (po)<input id="qRecompensa" type="number" min="0" step="0.01" value="0"></label>
+      <label>Pontos de Missão<input id="qPM" type="number" min="0" max="100" value="1"></label>
+      <label>Data<input id="qData" type="date"></label>
+    </div>
+    <label>Descrição<textarea id="qDesc" maxlength="2000" rows="4" placeholder="O pedido, o contratante, onde fica…"></textarea></label>
+    <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Publicar</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dConcluir">
+  <form method="dialog">
+    <h3>Concluir: <span class="nome"></span></h3>
+    <p class="dica">Marque quem participou. Cada um recebe a recompensa e os Pontos de Missão na ficha, com o log pronto.</p>
+    <div id="cChips" class="chips"></div>
+    <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Concluir e lançar</button></menu>
+  </form>
+</dialog>
+
 <div id="aviso" role="status" aria-live="polite"></div>
 
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=2"></script>
-<script src="js/guilda.js?v=2"></script>
+<script src="js/guilda.js?v=3"></script>
 </body>
 </html>

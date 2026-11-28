@@ -8,7 +8,7 @@ const cfg = window.GALTHERDARA || {};
 const sb = supabase.createClient(cfg.url, cfg.chave, {auth: {persistSession: false}});
 
 function aviso(txt, ms = 2800) { const a = $('#aviso'); a.textContent = txt; a.classList.add('mostra'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('mostra'), ms); }
-const erroMsg = e => { const m = (e && (e.message || e.details)) || ''; if (/senha incorreta/.test(m)) return 'Senha incorreta.'; if (/saldo insuficiente/.test(m)) return 'Saldo insuficiente.'; if (/duplicate key|guilda_personagens_nome/.test(m)) return 'Já existe um personagem com esse nome.'; if (/senha curta/.test(m)) return 'A senha precisa ter pelo menos 4 caracteres.'; if (/fora do inventário/.test(m)) return m.replace(/^.*?item/, 'Item'); if (/explique/.test(m)) return 'Explique o motivo do ajuste.'; if (/valor inválido/.test(m)) return 'Valor inválido para o saldo atual.'; return 'Não deu certo: ' + m; };
+const erroMsg = e => { const m = (e && (e.message || e.details)) || ''; if (/senha incorreta/.test(m)) return 'Senha incorreta.'; if (/saldo insuficiente/.test(m)) return 'Saldo insuficiente.'; if (/duplicate key|guilda_personagens_nome/.test(m)) return 'Já existe um personagem com esse nome.'; if (/senha curta/.test(m)) return 'A senha precisa ter pelo menos 4 caracteres.'; if (/fora do inventário/.test(m)) return m.replace(/^.*?item/, 'Item'); if (/explique/.test(m)) return 'Explique o motivo do ajuste.'; if (/já está na sua ficha/.test(m)) return 'Essa missão já está na sua ficha.'; if (/ainda não foi concluída/.test(m)) return 'O mestre ainda não concluiu essa missão.'; if (/guilda_mestres_nome/.test(m)) return 'Já existe um mestre com esse nome.'; if (/outro mestre/.test(m)) return 'Essa missão é de outro mestre.'; if (/valor inválido/.test(m)) return 'Valor inválido para o saldo atual.'; return 'Não deu certo: ' + m; };
 
 // Dinheiro: tudo em peças de cobre (100 pc = 1 po)
 function po(cp) {
@@ -24,31 +24,36 @@ const paraCp = v => Math.round((parseFloat(String(v).replace(',', '.')) || 0) * 
 const dataBR = d => new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('pt-BR');
 
 // ---------- Estado ----------
-let pers = [], saldos = {}, missoes = [], movs = [], inv = [], itens = [];
+let pers = [], saldos = {}, missoes = [], movs = [], inv = [], itens = [], quadro = [], mestres = [];
+let vista = 'pers';
 let atual = null;
 const senhas = {};   // senha por personagem, só nesta aba (sessionStorage)
 try { Object.assign(senhas, JSON.parse(sessionStorage.getItem('guilda.senhas') || '{}')); } catch (e) {}
 const guardarSenhas = () => { try { sessionStorage.setItem('guilda.senhas', JSON.stringify(senhas)); } catch (e) {} };
 
 async function carregar() {
-  const [a, b, c, d, e] = await Promise.all([
+  const [a, b, c, d, e, f, g] = await Promise.all([
     sb.from('guilda_personagens').select('*').order('nome'),
     sb.from('guilda_saldos').select('*'),
     sb.from('guilda_missoes').select('*').order('data', {ascending: false}).order('criado', {ascending: false}),
     sb.from('guilda_movimentos').select('*').order('criado'),
-    sb.from('guilda_inventario').select('*').order('nome')
+    sb.from('guilda_inventario').select('*').order('nome'),
+    sb.from('guilda_quadro').select('*').order('data', {ascending: false}).order('criado', {ascending: false}),
+    sb.from('guilda_mestres').select('*').order('nome')
   ]);
-  const err = [a, b, c, d, e].find(x => x.error); if (err) { console.error(err.error); aviso('Não foi possível carregar a guilda.'); return; }
+  const err = [a, b, c, d, e, f, g].find(x => x.error); if (err) { console.error(err.error); aviso('Não foi possível carregar a guilda.'); return; }
   pers = a.data; saldos = {}; b.data.forEach(s => saldos[s.personagem_id] = s);
-  missoes = c.data; movs = d.data; inv = e.data;
-  listar();
+  missoes = c.data; movs = d.data; inv = e.data; quadro = f.data; mestres = g.data;
+  listar(); if (vista === 'quadro') mostrarQuadro();
   if (atual) { atual = pers.find(p => p.id === atual.id) || null; mostrar(); }
-  else { const h = decodeURIComponent(location.hash.slice(1)); const p = pers.find(x => x.nome === h); if (p) escolher(p); }
+  else { const h = decodeURIComponent(location.hash.slice(1)); if (h === 'quadro') trocarVista('quadro'); else { const p = pers.find(x => x.nome === h); if (p) escolher(p); } }
 }
 
 // ---------- Lista ----------
+const perfilDe = p => Object.assign({layout: 'direita', fundo: 'escuro', estilo: 'moldura', bio: ''}, p.perfil || {});
 function retratoHtml(p, classe) {
-  return p.retrato ? `<img class="${classe}" src="${esc(p.retrato)}" alt="" referrerpolicy="no-referrer" style="border-color:${esc(p.cor)}">`
+  const tk = perfilDe(p).estilo === 'token' ? ' token' : '';
+  return p.retrato ? `<img class="${classe}${tk}" src="${esc(p.retrato)}" alt="" referrerpolicy="no-referrer" style="border-color:${esc(p.cor)}">`
     : `<span class="${classe}" style="border-color:${esc(p.cor)};background:${esc(p.cor)}">${esc((p.nome[0] || '?').toUpperCase())}</span>`;
 }
 function listar() {
@@ -65,17 +70,28 @@ function listar() {
 }
 $('#busca').oninput = listar;
 
-function escolher(p) { atual = p; history.replaceState(null, '', '#' + encodeURIComponent(p.nome)); listar(); mostrar(); if (innerWidth < 760) $('#g-ficha').scrollIntoView({behavior: 'smooth'}); }
+function escolher(p) { if (vista !== 'pers') trocarVista('pers'); atual = p; history.replaceState(null, '', '#' + encodeURIComponent(p.nome)); listar(); mostrar(); if (innerWidth < 760) $('#g-ficha').scrollIntoView({behavior: 'smooth'}); }
 const logado = () => atual && !!senhas[atual.id];
 
 // ---------- Ficha ----------
 function mostrar() {
+  if (vista === 'quadro') return;
   if (!atual) { $('#g-vazio').hidden = false; $('#g-conteudo').hidden = true; return; }
   const p = atual, s = saldos[p.id] || {carregado: 0, banco: 0};
   $('#g-vazio').hidden = true; $('#g-conteudo').hidden = false;
+  const pf = perfilDe(p);
+  document.body.classList.toggle('logado', logado());
   const r = $('.g-retrato');
+  r.classList.toggle('token', pf.estilo === 'token' && !!p.retrato);
   r.style.borderColor = p.cor;
-  if (p.retrato) { r.style.backgroundImage = `url("${p.retrato.replace(/"/g, '')}")`; r.textContent = ''; } else { r.style.backgroundImage = ''; r.style.background = p.cor; r.textContent = (p.nome[0] || '?').toUpperCase(); }
+  r.querySelector('.g-letra')?.remove();
+  if (p.retrato) { r.style.background = ''; r.style.backgroundImage = `url("${p.retrato.replace(/"/g, '')}")`; r.style.backgroundSize = pf.estilo === 'token' ? 'contain' : 'cover'; r.style.backgroundPosition = 'center'; }
+  else { r.style.backgroundImage = ''; r.style.background = p.cor; r.insertAdjacentHTML('afterbegin', `<span class="g-letra">${esc((p.nome[0] || '?').toUpperCase())}</span>`); }
+  const cont = $('#g-conteudo'), arte = p.arte || '';
+  cont.className = 'lay-' + pf.layout + (arte ? '' : ' sem-arte');
+  $('#g-ficha').className = 'fundo-' + pf.fundo; $('#g-ficha').style.setProperty('--cor-p', p.cor);
+  if (arte) { $('.g-arte img').src = arte; $('.g-banner').style.backgroundImage = `url("${arte.replace(/"/g, '')}")`; }
+  $('.g-bio').hidden = !pf.bio; $('.g-bio').textContent = pf.bio;
   $('.g-jogador').textContent = p.jogador ? 'Jogador: ' + p.jogador : '';
   $('.g-nome').textContent = p.nome;
   $('.g-classe').textContent = `${p.classe || 'Sem classe'} · nível ${p.nivel}`;
@@ -91,7 +107,7 @@ function mostrar() {
   // Missões
   const box = $('#g-missoes');
   box.innerHTML = ms.length ? `<table class="tabela"><thead><tr><th>Data</th><th>Missão</th><th>Mestre</th><th class="num">Recompensa</th><th class="num">PM</th><th></th></tr></thead><tbody>${ms.map(m => `
-    <tr><td>${dataBR(m.data)}</td><td>${esc(m.nome)}<small>${esc(m.tipo)} · ${esc(m.patente)}${m.participantes ? ' · ' + esc(m.participantes) : ''}</small></td><td>${esc(m.mestre)}</td>
+    <tr><td>${dataBR(m.data)}</td><td>${esc(m.nome)}<small>${esc(m.tipo)} · ${esc(m.patente)}${m.quadro_id ? ' · do quadro' : ''}${m.participantes ? ' · ' + linkarNomes(m.participantes) : ''}</small></td><td>${esc(m.mestre)}</td>
     <td class="num">${po(m.recompensa)}</td><td class="num">${m.pontos}</td><td><button class="bt bt-mini" data-log="${m.id}">Log</button></td></tr>`).join('')}</tbody></table>`
     : '<p class="vazio-tab">Nenhuma missão registrada ainda.</p>';
   box.querySelectorAll('[data-log]').forEach(b => b.onclick = () => mostrarLog(logMissao(missoes.find(m => m.id === b.dataset.log))));
@@ -114,6 +130,17 @@ document.querySelectorAll('.g-abas button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.g-abas button').forEach(x => x.classList.toggle('ativa', x === b));
   document.querySelectorAll('.g-aba').forEach(a => a.classList.toggle('ativa', a.id === 'g-' + b.dataset.g));
 });
+
+// Nomes de personagens da guilda viram links
+function linkarNomes(txt) {
+  let h = esc(txt);
+  [...pers].sort((a, b) => b.nome.length - a.nome.length).forEach(p => {
+    const n = esc(p.nome); if (!n) return;
+    h = h.split(n).join(`<a href="#${encodeURIComponent(p.nome)}" class="pers-link" data-pers="${esc(p.id)}">${n}</a>`);
+  });
+  return h;
+}
+document.addEventListener('click', e => { const a = e.target.closest('a.pers-link'); if (!a) return; e.preventDefault(); const p = pers.find(x => x.id === a.dataset.pers); if (p) { escolher(p); window.scrollTo({top: 0, behavior: 'smooth'}); } });
 
 // ---------- Logs (texto do Discord) ----------
 function saldoAte(pid, quando, incluir) {
@@ -184,14 +211,14 @@ function montarCores(cor) {
 $('#btNovo').onclick = async () => {
   const ok = await abrir('#dPers', d => {
     d.className = 'novo'; d.querySelector('.tit').textContent = 'Novo personagem';
-    ['pNome', 'pJogador', 'pClasse', 'pRetrato', 'pSenha'].forEach(i => $('#' + i).value = '');
+    ['pNome', 'pJogador', 'pClasse', 'pSenha'].forEach(i => $('#' + i).value = '');
     $('#pNivel').value = 1; $('#pPM').value = 0; $('#pPatente').value = 'Ferro'; $('#pCarregado').value = 0; $('#pBanco').value = 0; $('#pRegraOn').checked = false; $('#pManter').value = 200;
     $('#pSenha').required = true; montarCores(CORES[Math.floor(Math.random() * CORES.length)]);
   });
   if (!ok) return;
   try {
     const id = await rpc('guilda_criar', {p_nome: $('#pNome').value.trim(), p_senha: $('#pSenha').value, p_jogador: $('#pJogador').value, p_classe: $('#pClasse').value,
-      p_nivel: +$('#pNivel').value || 1, p_patente: $('#pPatente').value, p_pontos: +$('#pPM').value || 0, p_cor: corP, p_retrato: $('#pRetrato').value.trim(),
+      p_nivel: +$('#pNivel').value || 1, p_patente: $('#pPatente').value, p_pontos: +$('#pPM').value || 0, p_cor: corP, p_retrato: '',
       p_carregado: paraCp($('#pCarregado').value), p_banco: paraCp($('#pBanco').value), p_manter: $('#pRegraOn').checked ? paraCp($('#pManter').value) : null});
     senhas[id] = $('#pSenha').value; guardarSenhas();
     await carregar(); const p = pers.find(x => x.id === id); if (p) escolher(p);
@@ -200,31 +227,73 @@ $('#btNovo').onclick = async () => {
 };
 $('#btEditar').onclick = async () => {
   const p = atual;
+  let ct = {}; try { ct = await rpc('guilda_meus_contatos', sess()) || {}; } catch (e) { return aviso(erroMsg(e)); }
   const ok = await abrir('#dPers', d => {
+    $('#pEmail').value = ct.email || ''; $('#pDiscord').value = ct.discord || '';
     d.className = 'edicao'; d.querySelector('.tit').textContent = 'Editar ficha';
     $('#pNome').value = p.nome; $('#pJogador').value = p.jogador; $('#pClasse').value = p.classe; $('#pNivel').value = p.nivel; $('#pPatente').value = p.patente;
-    $('#pPM').value = p.pontos_missao; $('#pRetrato').value = p.retrato; $('#pNovaSenha').value = ''; $('#pSenha').required = false;
+    $('#pPM').value = p.pontos_missao; $('#pNovaSenha').value = ''; $('#pSenha').required = false;
     $('#pRegraOn').checked = p.manter_carregado != null; $('#pManter').value = p.manter_carregado != null ? p.manter_carregado / 100 : 200;
     montarCores(p.cor);
   });
   if (!ok) return;
   const dados = {nome: $('#pNome').value.trim(), jogador: $('#pJogador').value, classe: $('#pClasse').value, nivel: +$('#pNivel').value, patente: $('#pPatente').value,
-    pontos_missao: +$('#pPM').value, cor: corP, retrato: $('#pRetrato').value.trim(), manter_carregado: $('#pRegraOn').checked ? String(paraCp($('#pManter').value)) : ''};
+    pontos_missao: +$('#pPM').value, cor: corP, email: $('#pEmail').value.trim(), discord: $('#pDiscord').value.trim(), manter_carregado: $('#pRegraOn').checked ? String(paraCp($('#pManter').value)) : ''};
   const nova = $('#pNovaSenha').value; if (nova) dados.nova_senha = nova;
   try { await rpc('guilda_editar', {...sess(), p: dados}); if (nova) { senhas[p.id] = nova; guardarSenhas(); } aviso('Ficha atualizada.'); carregar(); }
   catch (e) { aviso(erroMsg(e), 4000); }
 };
 
-// Missão
+// Missão: do quadro ou personalizada
+let modoMissao = 'quadro', quadroEscolhido = null, chipsSel = new Set();
+function montarChips(box, sel, excluir) {
+  box.innerHTML = '';
+  pers.filter(p => p.id !== excluir).forEach(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(sel.has(p.id)));
+    b.innerHTML = `<span class="bolinha" style="background:${esc(p.cor)}"></span>${esc(p.nome)}`;
+    b.onclick = () => { sel.has(p.id) ? sel.delete(p.id) : sel.add(p.id); b.setAttribute('aria-pressed', String(sel.has(p.id))); };
+    box.appendChild(b);
+  });
+}
+function trocarModoMissao(m) {
+  modoMissao = m;
+  document.querySelectorAll('.m-modo button').forEach(b => b.classList.toggle('ativo', b.dataset.m === m));
+  $('#mQuadroBox').hidden = m !== 'quadro'; $('#mLivreBox').hidden = m !== 'livre';
+  $('#mNome').required = m === 'livre';
+}
+document.querySelectorAll('.m-modo button').forEach(b => b.onclick = () => trocarModoMissao(b.dataset.m));
 $('#btMissao').onclick = async () => {
+  const jaTenho = new Set(missoes.filter(m => m.personagem_id === atual.id && m.quadro_id).map(m => m.quadro_id));
+  const disponiveis = quadro.filter(q => q.status === 'concluida' && !jaTenho.has(q.id));
+  quadroEscolhido = null; chipsSel = new Set();
   const ok = await abrir('#dMissao', () => {
     ['mNome', 'mMestre', 'mPart'].forEach(i => $('#' + i).value = ''); $('#mTipo').value = 'Comum'; $('#mPatente').value = atual.patente;
     $('#mRecompensa').value = 0; $('#mPM').value = 1; $('#mData').value = new Date().toISOString().slice(0, 10);
+    const ul = $('#mQuadroLista'); ul.innerHTML = '';
+    if (!disponiveis.length) ul.innerHTML = '<li class="vazio-tab">Nenhuma missão concluída disponível. Use "Personalizada".</li>';
+    disponiveis.forEach(q => {
+      const li = document.createElement('li');
+      li.innerHTML = `${esc(q.nome)}<small>${dataBR(q.data)} · ${esc(nomeMestre(q.mestre_id))} · ${esc(q.patente)} · ${po(q.recompensa)} · ${q.pontos} PM</small>`;
+      li.onclick = () => { quadroEscolhido = q.id; ul.querySelectorAll('li').forEach(x => x.classList.toggle('sel', x === li)); };
+      ul.appendChild(li);
+    });
+    montarChips($('#mChips'), chipsSel, atual.id);
+    trocarModoMissao(disponiveis.length ? 'quadro' : 'livre');
   });
   if (!ok) return;
   try {
-    const id = await rpc('guilda_missao', {...sess(), p_nome: $('#mNome').value, p_tipo: $('#mTipo').value, p_patente: $('#mPatente').value, p_mestre: $('#mMestre').value,
-      p_participantes: $('#mPart').value, p_recompensa: paraCp($('#mRecompensa').value), p_pontos: +$('#mPM').value || 0, p_data: $('#mData').value || null});
+    let id;
+    if (modoMissao === 'quadro') {
+      if (!quadroEscolhido) return aviso('Escolha uma missão da lista.');
+      id = await rpc('guilda_missao_do_quadro', {...sess(), p_quadro: quadroEscolhido});
+    } else {
+      if (!$('#mNome').value.trim()) return aviso('Dê um nome à missão.');
+      const nomes = [atual.nome, ...pers.filter(p => chipsSel.has(p.id)).map(p => p.nome)];
+      const extra = $('#mPart').value.trim();
+      const part = (nomes.join(', ') + (extra ? ', ' + extra : '')).slice(0, 300);
+      id = await rpc('guilda_missao', {...sess(), p_nome: $('#mNome').value, p_tipo: $('#mTipo').value, p_patente: $('#mPatente').value, p_mestre: $('#mMestre').value,
+        p_participantes: part, p_recompensa: paraCp($('#mRecompensa').value), p_pontos: +$('#mPM').value || 0, p_data: $('#mData').value || null});
+    }
     await carregar();
     const m = missoes.find(x => x.id === id); if (m) mostrarLog(logMissao(m));
   } catch (e) { aviso(erroMsg(e), 4000); }
@@ -245,6 +314,176 @@ $('#btItem').onclick = async () => {
   try { await rpc('guilda_inventario_mudar', {...sess(), p_nome: $('#iNome').value, p_qtd: parseInt($('#iQtd').value, 10) || 0, p_nota: $('#iNota').value}); aviso('Inventário atualizado.'); carregar(); }
   catch (e) { aviso(erroMsg(e), 4000); }
 };
+
+// ---------- Imagens ----------
+function reduzirImg(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => b ? res(b) : rej(new Error('imagem')), 'image/webp', 0.86);
+    };
+    img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+}
+async function enviarImg(file, max) {
+  const blob = await reduzirImg(file, max);
+  if (blob.size > 2 * 1024 * 1024) throw new Error('imagem grande demais');
+  const nome = `retratos/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.webp`;
+  const {error} = await sb.storage.from('galtherdara').upload(nome, blob, {contentType: 'image/webp'});
+  if (error) throw error;
+  return sb.storage.from('galtherdara').getPublicUrl(nome).data.publicUrl;
+}
+let imgNova = {token: null, arte: null};
+function prevImagens() {
+  const est = document.querySelector('input[name="imEstilo"]:checked').value;
+  const t = imgNova.token ? URL.createObjectURL(imgNova.token) : $('#imToken').value.trim();
+  const a = imgNova.arte ? URL.createObjectURL(imgNova.arte) : $('#imArte').value.trim();
+  const tp = $('.token-prev'); tp.classList.toggle('token', est === 'token');
+  tp.querySelector('span').style.backgroundImage = t ? `url("${t}")` : ''; tp.querySelector('span').style.borderColor = atual.cor;
+  $('.arte-prev').style.backgroundImage = a ? `url("${a}")` : '';
+}
+$('#imTokenArq').onchange = e => { imgNova.token = e.target.files[0] || null; prevImagens(); };
+$('#imArteArq').onchange = e => { imgNova.arte = e.target.files[0] || null; prevImagens(); };
+$('#imToken').oninput = () => { imgNova.token = null; prevImagens(); };
+$('#imArte').oninput = () => { imgNova.arte = null; prevImagens(); };
+document.querySelectorAll('input[name="imEstilo"]').forEach(r => r.onchange = prevImagens);
+$('#imArteTirar').onclick = () => { imgNova.arte = null; $('#imArte').value = ''; prevImagens(); };
+async function editarImagens() {
+  if (!logado()) return;
+  const p = atual, pf = perfilDe(p);
+  imgNova = {token: null, arte: null};
+  const ok = await abrir('#dImagem', () => {
+    $('#imToken').value = p.retrato || ''; $('#imArte').value = p.arte || ''; $('#imTokenArq').value = ''; $('#imArteArq').value = '';
+    document.querySelector(`input[name="imEstilo"][value="${pf.estilo}"]`).checked = true;
+    prevImagens();
+  });
+  if (!ok) return;
+  try {
+    aviso('Salvando imagens…', 8000);
+    const retrato = imgNova.token ? await enviarImg(imgNova.token, 700) : $('#imToken').value.trim();
+    const arte = imgNova.arte ? await enviarImg(imgNova.arte, 1800) : $('#imArte').value.trim();
+    const estilo = document.querySelector('input[name="imEstilo"]:checked').value;
+    await rpc('guilda_editar', {...sess(), p: {retrato, arte, perfil: {...pf, estilo}}});
+    aviso('Imagens atualizadas.'); carregar();
+  } catch (e) { aviso(erroMsg(e), 4000); }
+}
+$('.g-retrato').onclick = editarImagens;
+$('#btImagem').onclick = editarImagens;
+
+// ---------- Personalizar página ----------
+$('#btPerfil').onclick = async () => {
+  const pf = perfilDe(atual);
+  const ok = await abrir('#dPerfil', () => {
+    document.querySelector(`input[name="peLayout"][value="${pf.layout}"]`).checked = true;
+    document.querySelector(`input[name="peFundo"][value="${pf.fundo}"]`).checked = true;
+    $('#peBio').value = pf.bio || '';
+  });
+  if (!ok) return;
+  const novo = {...pf, layout: document.querySelector('input[name="peLayout"]:checked').value, fundo: document.querySelector('input[name="peFundo"]:checked').value, bio: $('#peBio').value.slice(0, 1500)};
+  try { await rpc('guilda_editar', {...sess(), p: {perfil: novo}}); aviso('Página atualizada.'); carregar(); }
+  catch (e) { aviso(erroMsg(e), 4000); }
+};
+
+// ---------- Esqueci a senha ----------
+$('#lnkEsqueci').onclick = async e => {
+  e.preventDefault(); $('#dSenha').close('cancel');
+  const ok = await abrir('#dEsqueci', () => { $('#rCodigo').value = ''; $('#rNova').value = ''; });
+  if (!ok) return;
+  try { await rpc('guilda_redefinir_senha', {p_codigo: $('#rCodigo').value.trim(), p_id: atual.id, p_nova: $('#rNova').value}); senhas[atual.id] = $('#rNova').value; guardarSenhas(); aviso('Senha redefinida. Você já está editando.'); mostrar(); }
+  catch (e2) { aviso(/código/.test(e2.message || '') ? 'Código da guilda incorreto.' : erroMsg(e2), 4000); }
+};
+
+// ---------- Quadro de missões e mestres ----------
+let mestreAtual = null; try { mestreAtual = JSON.parse(sessionStorage.getItem('guilda.mestre') || 'null'); } catch (e) {}
+const nomeMestre = id => (mestres.find(m => m.id === id) || {}).nome || 'Mestre';
+let filtroQuadro = 'aberta';
+function trocarVista(v) {
+  vista = v;
+  document.querySelectorAll('.g-vista button').forEach(b => b.classList.toggle('ativo', b.dataset.vista === v));
+  $('#g-quadro').hidden = v !== 'quadro';
+  if (v === 'quadro') { $('#g-vazio').hidden = true; $('#g-conteudo').hidden = true; $('#g-ficha').className = ''; history.replaceState(null, '', '#quadro'); mostrarQuadro(); }
+  else { mostrar(); if (atual) history.replaceState(null, '', '#' + encodeURIComponent(atual.nome)); }
+}
+document.querySelectorAll('.g-vista button').forEach(b => b.onclick = () => trocarVista(b.dataset.vista));
+document.querySelectorAll('.q-filtro button').forEach(b => b.onclick = () => { filtroQuadro = b.dataset.f; document.querySelectorAll('.q-filtro button').forEach(x => x.classList.toggle('ativo', x === b)); mostrarQuadro(); });
+function mostrarQuadro() {
+  $('#qMestreNome').textContent = mestreAtual ? 'Mestre: ' + mestreAtual.nome : '';
+  $('#btMestreEntrar').hidden = !!mestreAtual; $('#btMestreSair').hidden = !mestreAtual; $('#btQuadroNova').hidden = !mestreAtual;
+  const box = $('#qLista'); box.innerHTML = '';
+  const lista = quadro.filter(q => !filtroQuadro || q.status === filtroQuadro);
+  if (!lista.length) { box.innerHTML = '<p class="vazio-tab">Nenhuma missão aqui.</p>'; return; }
+  lista.forEach(q => {
+    const quem = missoes.filter(m => m.quadro_id === q.id).map(m => pers.find(p => p.id === m.personagem_id)).filter(Boolean);
+    const meu = mestreAtual && mestreAtual.id === q.mestre_id;
+    const d = document.createElement('div'); d.className = 'q-card';
+    d.innerHTML = `<h4>${esc(q.nome)}<span class="q-st ${q.status}">${q.status === 'aberta' ? 'aberta' : 'concluída'}</span></h4>
+      <div class="q-meta">${dataBR(q.data)} · ${esc(nomeMestre(q.mestre_id))} · ${esc(q.tipo)} · ${esc(q.patente)}</div>
+      ${q.descricao ? `<p class="q-desc">${esc(q.descricao)}</p>` : ''}
+      <div class="q-rec">Recompensa: <b>${po(q.recompensa)}</b> por participante · ${q.pontos} PM</div>
+      ${quem.length ? `<div class="q-meta">Participantes: ${quem.map(p => `<a href="#${encodeURIComponent(p.nome)}" class="pers-link" data-pers="${esc(p.id)}">${esc(p.nome)}</a>`).join(', ')}</div>` : ''}
+      ${meu ? `<div class="q-acoes"><button class="bt bt-mini bt-ouro" data-concluir="${q.id}">${q.status === 'aberta' ? 'Concluir e lançar' : 'Lançar para mais alguém'}</button></div>` : ''}`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll('[data-concluir]').forEach(b => b.onclick = () => concluirQuadro(quadro.find(q => q.id === b.dataset.concluir)));
+}
+function trocarModoMestre(m) {
+  document.querySelectorAll('.ms-modo button').forEach(b => b.classList.toggle('ativo', b.dataset.ms === m));
+  $('#msEntrar').hidden = m !== 'entrar'; $('#msNovo').hidden = m !== 'novo'; $('#dMestre').dataset.modo = m;
+}
+document.querySelectorAll('.ms-modo button').forEach(b => b.onclick = () => trocarModoMestre(b.dataset.ms));
+$('#btMestreEntrar').onclick = async () => {
+  const ok = await abrir('#dMestre', () => {
+    $('#msLista').innerHTML = mestres.map(m => `<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join('') || '<option value="">Nenhum mestre ainda</option>';
+    ['msSenha', 'msNome', 'msNovaSenha', 'msCodigo'].forEach(i => $('#' + i).value = '');
+    trocarModoMestre(mestres.length ? 'entrar' : 'novo');
+  });
+  if (!ok) return;
+  try {
+    if ($('#dMestre').dataset.modo === 'novo') {
+      const id = await rpc('guilda_mestre_criar', {p_codigo: $('#msCodigo').value.trim(), p_nome: $('#msNome').value, p_senha: $('#msNovaSenha').value});
+      mestreAtual = {id, nome: $('#msNome').value.trim(), senha: $('#msNovaSenha').value};
+    } else {
+      const id = $('#msLista').value; if (!id) return;
+      await rpc('guilda_mestre_entrar', {p_mestre: id, p_senha: $('#msSenha').value});
+      mestreAtual = {id, nome: nomeMestre(id), senha: $('#msSenha').value};
+    }
+    sessionStorage.setItem('guilda.mestre', JSON.stringify(mestreAtual));
+    aviso('Você está como mestre.'); await carregar(); mostrarQuadro();
+  } catch (e) { aviso(/código/.test(e.message || '') ? 'Código da guilda incorreto.' : erroMsg(e), 4000); }
+};
+$('#btMestreSair').onclick = () => { mestreAtual = null; sessionStorage.removeItem('guilda.mestre'); mostrarQuadro(); };
+$('#btQuadroNova').onclick = async () => {
+  const ok = await abrir('#dQuadro', () => { ['qNome', 'qDesc'].forEach(i => $('#' + i).value = ''); $('#qTipo').value = 'Comum'; $('#qRecompensa').value = 0; $('#qPM').value = 1; $('#qData').value = new Date().toISOString().slice(0, 10); });
+  if (!ok) return;
+  try {
+    await rpc('guilda_quadro_criar', {p_mestre: mestreAtual.id, p_senha: mestreAtual.senha, p_nome: $('#qNome').value, p_tipo: $('#qTipo').value, p_patente: $('#qPatente').value,
+      p_descricao: $('#qDesc').value, p_recompensa: paraCp($('#qRecompensa').value), p_pontos: +$('#qPM').value || 0, p_data: $('#qData').value || null});
+    aviso('Missão publicada no quadro.'); filtroQuadro = 'aberta'; await carregar(); mostrarQuadro();
+  } catch (e) { aviso(erroMsg(e), 4000); }
+};
+async function concluirQuadro(q) {
+  const ja = new Set(missoes.filter(m => m.quadro_id === q.id).map(m => m.personagem_id));
+  const sel = new Set();
+  const ok = await abrir('#dConcluir', () => {
+    $('#dConcluir .nome').textContent = q.nome;
+    const box = $('#cChips'); box.innerHTML = '';
+    pers.filter(p => !p.exemplo && !ja.has(p.id)).forEach(p => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<span class="bolinha" style="background:${esc(p.cor)}"></span>${esc(p.nome)}`;
+      b.onclick = () => { sel.has(p.id) ? sel.delete(p.id) : sel.add(p.id); b.setAttribute('aria-pressed', String(sel.has(p.id))); };
+      box.appendChild(b);
+    });
+    if (!box.children.length) box.innerHTML = '<p class="dica">Todos já receberam esta missão.</p>';
+  });
+  if (!ok) return;
+  try {
+    const n = await rpc('guilda_quadro_concluir', {p_mestre: mestreAtual.id, p_senha: mestreAtual.senha, p_quadro: q.id, p_personagens: [...sel]});
+    aviso(`Missão concluída. Lançada na ficha de ${n} personagem${n === 1 ? '' : 's'}.`); await carregar(); mostrarQuadro();
+  } catch (e) { if (/senha incorreta/.test(e.message || '')) { mestreAtual = null; sessionStorage.removeItem('guilda.mestre'); } aviso(erroMsg(e), 4000); }
+}
 
 // ---------- Loja ----------
 let modoLoja = 'compra', carrinho = {};
@@ -318,6 +557,7 @@ sb.channel('guilda')
   .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_movimentos'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); })
   .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_personagens'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); })
   .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_inventario'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); })
+  .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_quadro'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); })
   .subscribe();
 
 carregar();

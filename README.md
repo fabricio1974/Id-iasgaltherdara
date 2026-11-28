@@ -24,6 +24,9 @@ Registro de cada personagem, para substituir as planilhas e logs do Discord:
 - **Loja**: compra e venda (25%) de itens mundanos do PHB 2024 e do Heroes of Faerûn, com preços oficiais; o site gera o registro de compra.
 - **Inventário**: itens comprados entram sozinhos; itens de missão e mágicos se adicionam à mão.
 - **Acesso**: todos veem tudo; para editar, a senha do personagem (guardada só como hash no banco).
+- **Imagens e página**: token (na moldura ou com fundo transparente) e arte grande; disposição (arte à direita, faixa no topo ou compacta), fundo e apresentação escolhidos por cada jogador.
+- **Quadro de missões**: mestres (cadastrados com o código da guilda) publicam missões e, ao concluir, lançam recompensa e PM na ficha de cada participante. Jogadores também podem lançar na própria ficha uma missão já concluída do quadro.
+- **Recuperar senha**: hoje, um administrador com o código da guilda redefine; e-mail e Discord ficam cadastrados (privados) para a recuperação automática que virá depois.
 
 Liora, Brana e Tico aparecem como **personagens de exemplo** (sem senha, ninguém edita).
 
