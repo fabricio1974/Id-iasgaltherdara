@@ -143,7 +143,20 @@ function mostrarLog(txt) { $('#logTxt').textContent = txt; $('#dLog').showModal(
 $('#btCopiar').onclick = async () => { try { await navigator.clipboard.writeText($('#logTxt').textContent); aviso('Copiado.'); } catch (e) { aviso('Selecione o texto e copie à mão.'); } };
 
 // ---------- Diálogos ----------
-const abrir = (id, prep) => new Promise(res => { const d = $(id); d.returnValue = ''; if (prep) prep(d); d.onclose = () => res(d.returnValue === 'ok'); d.showModal(); });
+// Abre um <dialog> e resolve true/false. Não depende só do evento "close" (alguns navegadores embutidos não o disparam).
+function abrirModal(d, prep) {
+  return new Promise(res => {
+    const f = d.querySelector('form'); let feito = false;
+    const fim = v => { if (feito) return; feito = true; if (f) f.removeEventListener('submit', onS); d.removeEventListener('close', onC); d.removeEventListener('cancel', onX); res(v); };
+    const onS = e => { const v = (e.submitter && e.submitter.value) || 'ok'; e.preventDefault(); if (d.open) d.close(v); fim(v === 'ok'); };
+    const onC = () => fim(d.returnValue === 'ok');
+    const onX = () => fim(false);
+    d.returnValue = ''; if (prep) prep(d);
+    if (f) f.addEventListener('submit', onS); d.addEventListener('close', onC); d.addEventListener('cancel', onX);
+    d.showModal();
+  });
+}
+const abrir = (id, prep) => abrirModal($(id), prep);
 
 async function rpc(nome, args) {
   const {data, error} = await sb.rpc(nome, args);

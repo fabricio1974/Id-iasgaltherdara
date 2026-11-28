@@ -486,12 +486,12 @@ function abrirQuem() {
       b.onclick = () => { corEscolhida = c; box.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); };
       box.appendChild(b);
     });
-    d.onclose = () => {
-      if (d.returnValue === 'ok' && $('#qNome').value.trim()) {
+    abrirModal(d).then(ok => {
+      if (ok && $('#qNome').value.trim()) {
         eu = {nome: $('#qNome').value.trim().slice(0, 40), cor: corEscolhida}; guardar('eu', eu); mostrarEu(); desenhar(); res(true);
       } else res(!!eu);
-    };
-    d.returnValue = ''; d.showModal(); setTimeout(() => $('#qNome').focus(), 50);
+    });
+    setTimeout(() => $('#qNome').focus(), 50);
   });
 }
 $('#btQuem').onclick = abrirQuem;
@@ -543,9 +543,20 @@ async function enviarImagens() {
 }
 
 // ---------- Notas ----------
-function abrirDialogo(id) {
-  return new Promise(res => { const d = $(id); d.returnValue = ''; d.onclose = () => res(d.returnValue === 'ok'); d.showModal(); });
+// Abre um <dialog> e resolve true/false. Não depende só do evento "close" (alguns navegadores embutidos não o disparam).
+function abrirModal(d, prep) {
+  return new Promise(res => {
+    const f = d.querySelector('form'); let feito = false;
+    const fim = v => { if (feito) return; feito = true; if (f) f.removeEventListener('submit', onS); d.removeEventListener('close', onC); d.removeEventListener('cancel', onX); res(v); };
+    const onS = e => { const v = (e.submitter && e.submitter.value) || 'ok'; e.preventDefault(); if (d.open) d.close(v); fim(v === 'ok'); };
+    const onC = () => fim(d.returnValue === 'ok');
+    const onX = () => fim(false);
+    d.returnValue = ''; if (prep) prep(d);
+    if (f) f.addEventListener('submit', onS); d.addEventListener('close', onC); d.addEventListener('cancel', onX);
+    d.showModal();
+  });
 }
+function abrirDialogo(id) { return abrirModal($(id)); }
 async function pedirNota(pos) {
   if (!(await garantirEu())) return;
   if (!sb) { aviso('Sem conexão com o banco.'); return; }
