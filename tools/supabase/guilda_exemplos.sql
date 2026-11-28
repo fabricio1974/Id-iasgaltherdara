@@ -121,8 +121,6 @@ begin
   insert into public.guilda_movimentos(personagem_id, tipo, descricao, carregado, missao_id, criado) values ((ids->>'lbellini')::uuid, 'recompensa', 'Missão: Chamas no Vulcão do Oeste', 40000, m, '2026-11-20 22:00-03');
   insert into public.guilda_missoes(personagem_id, nome, tipo, patente, mestre, participantes, recompensa, pontos, data, criado) values ((ids->>'chenyu')::uuid, 'Chamas no Vulcão do Oeste', 'Especial', 'Aço', 'Mestre Exemplo', 'Samuel, Deborah, Lorenzo e Chen', 40000, 3, '2026-11-20', '2026-11-20 22:00-03') returning id into m;
   insert into public.guilda_movimentos(personagem_id, tipo, descricao, carregado, missao_id, criado) values ((ids->>'chenyu')::uuid, 'recompensa', 'Missão: Chamas no Vulcão do Oeste', 40000, m, '2026-11-20 22:00-03');
-  -- Caim e Rute guardam no banco o que passa de 100 po
-  insert into public.guilda_movimentos(personagem_id, tipo, descricao, carregado, banco, criado) select p.id, 'deposito', 'Regra: carregar 100 po; o resto no banco', -(s.carregado - 10000), s.carregado - 10000, now() from public.guilda_personagens p join public.guilda_saldos s on s.personagem_id = p.id where p.nome in ('Caim','Rute') and s.carregado > 10000;
   select id into qd from public.guilda_quadro where nome = 'Caravana para Lake City' limit 1;
   if qd is not null then
     insert into public.guilda_missoes(personagem_id, nome, tipo, patente, mestre, participantes, recompensa, pontos, data, quadro_id)
@@ -132,4 +130,6 @@ begin
       select mi.personagem_id, 'recompensa', 'Missão: ' || mi.nome, mi.recompensa, mi.id, now() from public.guilda_missoes mi where mi.quadro_id = qd;
     update public.guilda_missoes set participantes = (select string_agg(p.nome, ', ' order by p.nome) from public.guilda_missoes x join public.guilda_personagens p on p.id = x.personagem_id where x.quadro_id = qd) where quadro_id = qd;
   end if;
+  -- Caim e Rute guardam no banco o que passa de 100 po
+  insert into public.guilda_movimentos(personagem_id, tipo, descricao, carregado, banco, criado) select p.id, 'deposito', 'Regra: carregar 100 po; o resto no banco', -(s.carregado - 10000), s.carregado - 10000, now() from public.guilda_personagens p join public.guilda_saldos s on s.personagem_id = p.id where p.nome in ('Caim','Rute') and s.carregado > 10000;
 end $$;
