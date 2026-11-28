@@ -749,7 +749,7 @@ function novoBloco(tipo) {
   if (lv.blocos.filter(b => !FIXOS[b.b]).length >= 12) { aviso('Limite de 12 blocos extras.', 3000); return; }
   const b = tipo === 'img' ? {b: 'img', id: lvId(), src: '', z: 1, px: 50, py: 50, ajuste: 'cobrir', legenda: '', estilo: 'ouro', x: 0, y: fundoDaGrade(), w: 4, h: 7}
     : {b: 'txt', id: lvId(), tit: '', texto: '', alinha: 'left', estilo: 'cartao', x: 0, y: fundoDaGrade(), w: 6, h: 4};
-  lv.blocos.push(b); mostrar(); configurarBloco(b);
+  lv.blocos.push(b); mostrar(); configurarBloco(b, true);
 }
 $('#lvImg').onclick = () => novoBloco('img');
 $('#lvTxt').onclick = () => novoBloco('txt');
@@ -787,7 +787,7 @@ document.querySelectorAll('input[name="bAjuste"]').forEach(r => r.onchange = () 
   const fim = () => { ini = null; }; el.addEventListener('pointerup', fim); el.addEventListener('pointercancel', fim);
   el.addEventListener('wheel', e => { if (edB.ajuste === 'inteira') return; e.preventDefault(); edB.z = Math.max(1, Math.min(4, edB.z - e.deltaY * .002)); prevBloco(); }, {passive: false});
 })();
-async function configurarBloco(b) {
+async function configurarBloco(b, novo = false) {
   edB = {...b}; bArqNovo = null;
   const d = $('#dBloco'), img = b.b === 'img';
   d.classList.toggle('modo-img', img); d.classList.toggle('modo-txt', !img);
@@ -797,7 +797,7 @@ async function configurarBloco(b) {
     if (img) { $('#bLink').value = b.src || ''; $('#bArq').value = ''; $('#bLegenda').value = b.legenda || ''; document.querySelectorAll('input[name="bAjuste"]').forEach(r => r.checked = r.value === (b.ajuste || 'cobrir')); prevBloco(); }
     else { $('#bTit').value = b.tit || ''; $('#bTexto').value = b.texto || ''; document.querySelectorAll('input[name="bAlinha"]').forEach(r => r.checked = r.value === (b.alinha || 'left')); }
   });
-  if (!ok || !lv) return;
+  if (!ok || !lv) { if (novo && lv) { lv.blocos.splice(lv.blocos.indexOf(b), 1); mostrar(); } return; }
   const estilo = (document.querySelector('input[name="bEstilo"]:checked') || {}).value || 'nada';
   if (img) {
     let src = $('#bLink').value.trim();

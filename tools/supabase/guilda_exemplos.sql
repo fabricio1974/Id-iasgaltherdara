@@ -133,3 +133,17 @@ begin
   -- Caim e Rute guardam no banco o que passa de 100 po
   insert into public.guilda_movimentos(personagem_id, tipo, descricao, carregado, banco, criado) select p.id, 'deposito', 'Regra: carregar 100 po; o resto no banco', -(s.carregado - 10000), s.carregado - 10000, now() from public.guilda_personagens p join public.guilda_saldos s on s.personagem_id = p.id where p.nome in ('Caim','Rute') and s.carregado > 10000;
 end $$;
+
+-- Vitrine do layout livre (PLUS) na página da Pandora
+update public.guilda_personagens set perfil = perfil || jsonb_build_object(
+  'layout','livre','fcor','#4a1820','fgrad',true,'fesc',72,
+  'livre', jsonb_build_object('blocos', jsonb_build_array(
+    jsonb_build_object('b','arte','x',0,'y',0,'w',4,'h',17),
+    jsonb_build_object('b','cab','x',4,'y',0,'w',8,'h',4),
+    jsonb_build_object('b','bio','x',4,'y',4,'w',8,'h',2),
+    jsonb_build_object('b','txt','id','pdtxt1','tit','Do caderno vermelho','texto','"Terça, ao entardecer: alguém vai pedir para eu ler a sorte. Não leia."'||chr(10)||'Ela não leu. Ninguém pediu. Ainda.','alinha','left','estilo','pergaminho','x',4,'y',6,'w',5,'h',5),
+    jsonb_build_object('b','img','id','pdimg1','src','arte/exemplos/pandora.webp','z',3.2,'px',46,'py',10,'ajuste','cobrir','legenda','','estilo','redondo','x',9,'y',6,'w',3,'h',5),
+    jsonb_build_object('b','cartoes','x',4,'y',11,'w',8,'h',3),
+    jsonb_build_object('b','acoes','x',4,'y',14,'w',8,'h',2),
+    jsonb_build_object('b','abas','x',0,'y',17,'w',12,'h',8)
+  ))) where exemplo and nome = 'Pandora';
