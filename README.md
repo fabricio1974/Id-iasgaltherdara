@@ -9,7 +9,7 @@ Protótipo de um site para a guilda **Plano Logos**: o mapa de Galtherdara com z
 - Arraste e dê zoom (roda do mouse ou pinça).
 - Toque num losango dourado para ler sobre o lugar.
 - Escolha **quem é você** no topo, e use **＋ Nota** e **✎ Trilha**.
-- **◫** liga e desliga lugares, anotações e trilhas; a aba **Personagens** abre o diário de cada um.
+- **Camadas** (no topo) mostra ou esconde lugares, anotações e trilhas; a aba **Personagens** abre o diário de cada um.
 - A aba **Mundo** reúne organizações, história, conhecimento e raças da wiki.
 
 Os personagens Liora Vennt, Brana Forjafunda e Tico Pé-Ligeiro são **exemplos fictícios** para a demonstração.

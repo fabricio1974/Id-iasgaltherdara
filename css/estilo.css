@@ -129,6 +129,10 @@ body.lado-fechado #lado{transform:translateX(-100%)}
 .base-borrada{filter:blur(2.5px) saturate(.95);image-rendering:auto}
 .tiles-nitidos img{transition:opacity .35s ease}
 /* Camadas */
+.bt-camadas{display:flex;align-items:center;gap:7px;background:var(--fundo);border:1px solid var(--linha);padding:7px 12px;color:var(--ouro2);font-family:var(--titulo);font-size:13px;letter-spacing:.05em}
+.bt-camadas:hover,.bt-camadas[aria-expanded="true"]{border-color:var(--ouro);background:var(--fundo3)}
+.bt-camadas svg{color:var(--ouro)}
+@media (max-width:760px){.bt-camadas span{display:none}.bt-camadas{padding:7px 9px}}
 #camadasPainel{position:fixed;top:calc(var(--topo) + 6px);right:12px;z-index:1100;background:rgba(22,20,15,.98);border:1px solid var(--ouro-esc);box-shadow:var(--sombra);padding:12px 16px;min-width:240px}
 #camadasPainel label{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
 #camadasPainel input{accent-color:var(--ouro);width:18px;height:18px}

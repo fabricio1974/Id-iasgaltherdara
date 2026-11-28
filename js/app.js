@@ -272,8 +272,9 @@ function aplicarCamadas() {
   camadas.lugares ? camadaLugares.addTo(mapa) : camadaLugares.remove();
   desenhar();
 }
-$('#btCamadas').onclick = e => { e.stopPropagation(); $('#camadasPainel').hidden = !$('#camadasPainel').hidden; };
-document.addEventListener('click', e => { if (!e.target.closest('#camadasPainel,#btCamadas')) $('#camadasPainel').hidden = true; });
+const painelCamadas = (abrir) => { $('#camadasPainel').hidden = !abrir; $('#btCamadas').setAttribute('aria-expanded', String(abrir)); };
+$('#btCamadas').onclick = e => { e.stopPropagation(); painelCamadas($('#camadasPainel').hidden); };
+document.addEventListener('click', e => { if (!e.target.closest('#camadasPainel,#btCamadas')) painelCamadas(false); });
 
 async function carregarTudo() {
   if (!sb) { estadoConexao(false); return; }

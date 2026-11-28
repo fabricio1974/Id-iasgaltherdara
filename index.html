@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="css/estilo.css?v=4">
+<link rel="stylesheet" href="css/estilo.css?v=5">
 </head>
 <body>
 
@@ -34,7 +34,7 @@
     <input id="busca" type="search" placeholder="Buscar lugar ou anotação…" autocomplete="off">
     <ul id="buscaRes" hidden></ul>
   </div>
-  <button id="btCamadas" class="bt-icone" aria-label="Camadas: ligar e desligar" title="Camadas">◫</button>
+  <button id="btCamadas" class="bt-camadas" aria-label="Camadas: mostrar ou esconder lugares, anotações e trilhas" title="Mostrar ou esconder lugares, anotações e trilhas"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16 9.5 5 9.5-5"/></svg><span>Camadas</span></button>
   <button id="btQuem" class="quem" aria-label="Escolher personagem"><span class="bolinha"></span><span class="nome">Quem é você?</span></button>
 </header>
 
@@ -69,7 +69,7 @@
       <li>Escolha <b>quem é você</b> no canto de cima.</li>
       <li><b>＋ Nota</b>: toque no mapa onde quer anotar.</li>
       <li><b>✎ Trilha</b>: desenhe arrastando (ou ponto a ponto), ajuste arrastando as bolinhas e toque em <b>Concluir</b>.</li>
-      <li><b>◫</b> no topo liga e desliga lugares, anotações e trilhas.</li>
+      <li><b>Camadas</b> (no topo) mostra ou esconde lugares, anotações e trilhas.</li>
       <li>Toque num personagem para ver o <b>diário</b> dele.</li>
       <li>O que você anota aparece na hora para todos.</li>
     </ul>
@@ -156,6 +156,6 @@
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=1"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>
