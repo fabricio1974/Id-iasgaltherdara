@@ -81,7 +81,8 @@ input,textarea{font:inherit}
 .nav-pg a{color:var(--texto2);text-decoration:none;font-family:var(--titulo);font-size:14px;letter-spacing:.06em;padding:7px 12px;border:1px solid transparent}
 .nav-pg a:hover{border-color:var(--linha);color:var(--texto)}
 .nav-pg a.atual{color:var(--ouro2);border-color:var(--ouro-esc);background:var(--fundo2)}
-@media (max-width:760px){.nav-pg a{padding:6px 8px;font-size:13px}.nav-pg{margin-left:0}}
+@media (max-width:760px){.nav-pg a{padding:6px 8px;font-size:13px}.nav-pg{margin-left:0}body:not(.pg-guilda) .nav-pg a.atual{display:none}}
+@media (max-width:440px){body:not(.pg-guilda) .quem .nome{display:none}body:not(.pg-guilda) .quem{padding:7px 9px}}
 /* Lado */
 #lado{position:fixed;top:var(--topo);left:0;bottom:0;width:var(--lado);z-index:900;background:rgba(22,20,15,.95);border-right:1px solid var(--linha);display:flex;flex-direction:column;transition:transform .3s ease;box-shadow:var(--sombra)}
 body.lado-fechado #lado{transform:translateX(-100%)}
