@@ -51,7 +51,7 @@ async function carregar() {
 
 // ---------- Lista ----------
 const perfilDe = p => Object.assign({layout: 'direita', fundo: 'escuro', estilo: 'moldura', bio: '', zoom: 1, px: 50, py: 50,
-  arte_fmt: 'inteira', az: 1, ax: 50, ay: 30, fundo_img: '', fz: 1, fx: 50, fy: 50, fesc: 55, fblur: 0, ffixo: true, fcor: '', fgrad: false, livre: null}, p.perfil || {});
+  arte_fmt: 'inteira', az: 1, ax: 50, ay: 30, fundo_img: '', fz: 1, fx: 50, fy: 50, fesc: 55, fblur: 0, ffixo: true, fcor: '', fgrad: false, ftexto: 'auto', amescla: false, afade: 0, livre: null}, p.perfil || {});
 // Recorte com zoom e posição (mesma lógica do token)
 const corte = (z, x, y) => `object-position:${+x}% ${+y}%;transform:scale(${Math.max(1, +z || 1)});transform-origin:${+x}% ${+y}%`;
 const FORMATOS = {retrato: '3/4', alta: '2/3', quadrada: '1/1'};
@@ -91,11 +91,23 @@ function escolher(p) { if (vista !== 'pers') trocarVista('pers'); atual = p; his
 const logado = () => atual && !!senhas[atual.id];
 
 // ---------- Ficha ----------
+function luz(hex) { const n = parseInt(hex.slice(1), 16); return (.2126 * (n >> 16 & 255) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255; }
+function aplicarMescla(q, pf) {
+  q.classList.toggle('mescla', !!pf.amescla);
+  q.classList.toggle('fade', !!pf.amescla && +pf.afade > 0);
+  q.style.setProperty('--afade', (+pf.afade || 0) + '%');
+}
 function aplicarFundo(pf) {
   const fd = $('.g-fundo-img'), fi = $('#g-ficha'), tem = !!(pf && pf.fundo_img), cor = pf && /^#[0-9a-f]{6}$/i.test(pf.fcor || '') ? pf.fcor : '';
   fd.hidden = !tem; fi.classList.toggle('com-fundo', tem);
   fi.classList.toggle('com-cor', !!cor); fi.classList.toggle('cor-grad', !!(cor && pf.fgrad));
   if (cor) fi.style.setProperty('--fcor', cor); else fi.style.removeProperty('--fcor');
+  const vel = pf ? (+pf.fesc) / 100 : .55;
+  fi.style.setProperty('--vel', (vel * .85).toFixed(2));
+  // texto escuro quando o fundo efetivo é claro
+  const claroAuto = !tem && cor && luz(cor) * (1 - vel * .85) > .55;
+  const modo = pf ? pf.ftexto || 'auto' : 'auto';
+  fi.classList.toggle('tema-claro', modo === 'escuro' || (modo === 'auto' && !!claroAuto));
   if (!tem) return;
   const im = fd.querySelector('img');
   if (im.getAttribute('src') !== pf.fundo_img) im.src = pf.fundo_img;
@@ -118,6 +130,7 @@ function mostrar() {
     const im = $('.g-arte img'), q = $('.g-arte-q'), fmt = FORMATOS[pf.arte_fmt];
     im.src = arte; q.style.aspectRatio = fmt || ''; q.classList.toggle('recorte', !!fmt);
     im.style.cssText = fmt ? corte(pf.az, pf.ax, pf.ay) : '';
+    aplicarMescla(q, pf);
     $('.g-banner').style.backgroundImage = `url("${arte.replace(/"/g, '')}")`;
     $('.g-banner').style.backgroundPosition = `${+pf.ax}% ${+pf.ay}%`;
   }
@@ -415,6 +428,9 @@ function prevImagens() {
   $('#arZoom').value = edPf.az; $('#arZoom').disabled = !fmt; $('#arReset').disabled = !fmt;
   $('#arDica').textContent = fmt ? 'Arraste para enquadrar; o controle aproxima.' : 'No formato "Inteira" a imagem aparece sem cortes. Escolha outro formato para enquadrar.';
   document.querySelectorAll('input[name="arFmt"]').forEach(r => r.checked = r.value === edPf.arte_fmt);
+  aplicarMescla(ea, edPf); ea.style.setProperty('--fcor', edPf.fcor || '#16140f');
+  $('#arMescla').checked = !!edPf.amescla; $('#arFade').value = edPf.afade || 0; $('#arFade').disabled = !edPf.amescla; $('#arFadeV').textContent = (edPf.afade || 0) + '%';
+  document.querySelectorAll('input[name="fuTexto"]').forEach(r => r.checked = r.value === (edPf.ftexto || 'auto'));
   // Plano de fundo (o desfoque é proporcional ao tamanho da prévia)
   const ef = $('#edFundo'), prop = ef.clientWidth / Math.max(320, innerWidth - (innerWidth < 760 ? 0 : 300));
   prevCorte(ef, fundoSrc(), edPf.fz * (edPf.fblur ? 1.04 : 1), edPf.fx, edPf.fy, `;filter:blur(${(edPf.fblur * (prop || .5)).toFixed(1)}px)`);
@@ -453,6 +469,31 @@ $('#imArteArq').onchange = e => { imgNova.arte = e.target.files[0] || null; arqu
 $('#imArte').oninput = () => { imgNova.arte = null; prevImagens(); };
 $('#imArteTirar').onclick = () => { imgNova.arte = null; $('#imArte').value = ''; $('#imArteArq').value = ''; prevImagens(); };
 document.querySelectorAll('input[name="arFmt"]').forEach(r => r.onchange = () => { edPf.arte_fmt = r.value; prevImagens(); });
+$('#arMescla').onchange = e => { edPf.amescla = e.target.checked; prevImagens(); };
+$('#arFade').oninput = e => { edPf.afade = +e.target.value; prevImagens(); };
+document.querySelectorAll('input[name="fuTexto"]').forEach(r => r.onchange = () => { edPf.ftexto = r.value; prevImagens(); });
+// cor predominante na borda da imagem (mediana de cada canal)
+async function corDasBordas(src) {
+  const im = await carregarImgCors(src); if (!im) return null;
+  const n = 64, {d} = lerPixels(im, n, n); if (!d) return null;
+  const R = [], G = [], B = [];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (x > 1 && x < n - 2 && y > 1 && y < n - 2) continue;
+    const i = (y * n + x) * 4; if (d[i + 3] < 200) continue;
+    R.push(d[i]); G.push(d[i + 1]); B.push(d[i + 2]);
+  }
+  if (!R.length) return null;
+  const med = a => a.sort((p, q) => p - q)[a.length >> 1];
+  return corDe(med(R), med(G), med(B));
+}
+$('#arCorBorda').onclick = async () => {
+  const src = arteSrc(); if (!src) { $('#arCorInfo').textContent = 'Escolha uma arte primeiro.'; return; }
+  const c = await corDasBordas(src);
+  if (!c) { $('#arCorInfo').textContent = 'Essa imagem não deixa ler as cores. Use a pinça "Pegar da tela" em Plano de fundo.'; return; }
+  Object.assign(edPf, {fcor: c, fgrad: false, fesc: 0, amescla: true});
+  $('#arCorInfo').textContent = `Fundo da página: ${c}, sem escurecer.` + (fundoSrc() ? ' Há uma imagem de plano de fundo por cima da cor: tire-a na aba Plano de fundo para ver a cor.' : '');
+  prevImagens();
+};
 $('#arZoom').oninput = e => { edPf.az = +e.target.value; prevImagens(); };
 $('#arReset').onclick = () => { edPf.az = 1; edPf.ax = 50; edPf.ay = 30; prevImagens(); };
 // Fundo
@@ -567,7 +608,7 @@ async function editarImagens() {
   const ok = await abrir('#dImagem', () => {
     $('#imToken').value = p.retrato || ''; $('#imArte').value = p.arte || ''; $('#fuLink').value = edPf.fundo_img || '';
     $('#imTokenArq').value = ''; $('#imArteArq').value = ''; $('#fuArq').value = '';
-    montarMolduras(); abaImagem('token'); $('#fuPincaBox').hidden = true; montarPaleta();
+    montarMolduras(); abaImagem('token'); $('#fuPincaBox').hidden = true; $('#arCorInfo').textContent = ''; montarPaleta();
   });
   if (!ok) return;
   try {
@@ -576,7 +617,7 @@ async function editarImagens() {
     const arte = imgNova.arte ? await enviarImg(imgNova.arte, 1800) : $('#imArte').value.trim();
     const fundo_img = imgNova.fundo ? await enviarImg(imgNova.fundo, 2200) : $('#fuLink').value.trim();
     const pf = {...perfilDe(p), ...edPf, fundo_img};
-    arred(pf, ['zoom', 'az', 'fz'], 2); arred(pf, ['px', 'py', 'ax', 'ay', 'fx', 'fy', 'fesc', 'fblur']); pf.fcor = edPf.fcor || ''; pf.fgrad = !!edPf.fgrad;
+    arred(pf, ['zoom', 'az', 'fz'], 2); arred(pf, ['px', 'py', 'ax', 'ay', 'fx', 'fy', 'fesc', 'fblur']); pf.fcor = edPf.fcor || ''; pf.fgrad = !!edPf.fgrad; pf.afade = +edPf.afade || 0; pf.amescla = !!edPf.amescla; pf.ftexto = edPf.ftexto || 'auto';
     await rpc('guilda_editar', {...sess(), p: {retrato, arte, perfil: pf}});
     aviso('Imagens atualizadas.'); carregar();
   } catch (e) { aviso(erroMsg(e), 4000); }

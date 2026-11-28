@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/guilda.css?v=9">
+<link rel="stylesheet" href="css/guilda.css?v=10">
 </head>
 <body class="pg-guilda">
 
@@ -294,6 +294,13 @@
             <label><input type="radio" name="arFmt" value="quadrada"><span><i class="mini-fmt f-quadrada"></i>Quadrada</span></label>
           </div>
           <button type="button" id="imArteTirar" class="bt bt-mini">Tirar arte</button>
+          <fieldset class="cor-base">
+            <legend>Mesclar com o fundo</legend>
+            <label class="check"><input type="checkbox" id="arMescla"> Sem moldura: a arte se funde com a página</label>
+            <label class="faixa">Suavizar bordas <output id="arFadeV">0%</output><input id="arFade" type="range" min="0" max="30" step="1" value="0"></label>
+            <button type="button" class="bt bt-mini" id="arCorBorda">Fundo da página = cor das bordas da arte</button>
+            <p class="dica" id="arCorInfo"></p>
+          </fieldset>
         </div>
       </div>
     </section>
@@ -325,9 +332,15 @@
           <label class="check"><input type="checkbox" id="fuGrad"> Degradê</label>
         </div>
         <div class="cb-paleta" id="fuPaleta" title="Cores tiradas das imagens do perfil"></div>
+        <div class="opcoes cb-texto" id="fuTexto">
+          <span class="rot">Texto da página</span>
+          <label><input type="radio" name="fuTexto" value="auto"><span>Automático</span></label>
+          <label><input type="radio" name="fuTexto" value="claro"><span>Claro</span></label>
+          <label><input type="radio" name="fuTexto" value="escuro"><span>Escuro</span></label>
+        </div>
         <div class="cb-pinca" id="fuPincaBox" hidden><p class="dica">Clique num ponto de uma das imagens:</p><div class="cb-imgs"></div></div>
       </fieldset>
-      <p class="dica">A cor base pinta a página e tinge o escurecimento do plano de fundo. Funciona com ou sem imagem.</p>
+      <p class="dica">A cor base pinta a página e tinge o escurecimento. "Escurecer" vale também para a cor: deixe em 0% para a cor pura. Com fundo claro, o texto escurece sozinho (no automático).</p>
     </section>
 
     <p class="dica">Imagens enviadas são reduzidas no navegador (até 2 MB). PNG com fundo transparente funciona para tokens.</p>
@@ -465,6 +478,6 @@
 
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=2"></script>
-<script src="js/guilda.js?v=8"></script>
+<script src="js/guilda.js?v=9"></script>
 </body>
 </html>
