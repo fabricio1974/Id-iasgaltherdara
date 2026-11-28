@@ -14,6 +14,19 @@ Protótipo de um site para a guilda **Plano Logos**: o mapa de Galtherdara com z
 
 Os personagens Liora Vennt, Brana Forjafunda e Tico Pé-Ligeiro são **exemplos fictícios** para a demonstração.
 
+## Guilda (`guilda.html`)
+
+Registro de cada personagem, para substituir as planilhas e logs do Discord:
+
+- **Ficha**: jogador, classe, nível, patente, Pontos de Missão, retrato e cor.
+- **Dinheiro**: carregado e no banco, com extrato de tudo. Regra opcional "sempre carregar X po; o resto vai ao banco".
+- **Missões**: registrar uma missão concluída soma a recompensa e os Pontos de Missão e gera o **log no formato do Discord**.
+- **Loja**: compra e venda (25%) de itens mundanos do PHB 2024 e do Heroes of Faerûn, com preços oficiais; o site gera o registro de compra.
+- **Inventário**: itens comprados entram sozinhos; itens de missão e mágicos se adicionam à mão.
+- **Acesso**: todos veem tudo; para editar, a senha do personagem (guardada só como hash no banco).
+
+Liora, Brana e Tico aparecem como **personagens de exemplo** (sem senha, ninguém edita).
+
 ## Documentação
 
 | Arquivo | O que tem |
