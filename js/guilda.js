@@ -126,7 +126,7 @@ const CX_OP = {solida: 92, vidro: 42, contorno: 0, pergaminho: 94, papel: 96, se
 function aplicarCaixas(pf) {
   const fi = $('#g-ficha'), s = fi.style, cx = pf.cx || 'padrao';
   ['--cx-cor', '--cx-pct', '--cx-raio', '--cx-borda', '--cx-sombra', '--ouro', '--ouro2', '--ouro-esc', '--titulo', '--serif'].forEach(v => s.removeProperty(v));
-  fi.classList.remove('cx-on', 'cx-chanfro', 'cx-lateral'); delete fi.dataset.cx;
+  fi.classList.remove('cx-on', 'cx-chanfro', 'cx-lateral', 'cx-escuro', 'cx-claro'); delete fi.dataset.cx;
   if (cx !== 'padrao') {
     fi.classList.add('cx-on'); fi.dataset.cx = cx;
     if (pf.cxcor) s.setProperty('--cx-cor', pf.cxcor);
@@ -135,6 +135,10 @@ function aplicarCaixas(pf) {
     s.setProperty('--cx-borda', {fina: '1px solid var(--linha)', dourada: '1px solid var(--ouro)', dupla: '3px double var(--ouro-esc)', lateral: '0 solid transparent', nenhuma: '0 solid transparent'}[pf.borda] || '1px solid var(--linha)');
     s.setProperty('--cx-sombra', pf.cxsombra ? 'var(--sombra)' : 'none');
     fi.classList.toggle('cx-chanfro', pf.cantos === 'chanfro'); fi.classList.toggle('cx-lateral', pf.borda === 'lateral');
+    // texto das caixas acompanha a cor delas (caixa escura em página clara e vice-versa)
+    const base = pf.cxcor || {papel: '#fbf7ee', pergaminho: '#3b2f1e'}[cx];
+    const pct = pf.cxop == null ? CX_OP[cx] : +pf.cxop;
+    if (base && pct >= 55) fi.classList.add(luz(base) < .45 ? 'cx-escuro' : 'cx-claro');
   }
   if (/^#[0-9a-f]{6}$/i.test(pf.dest || '')) {
     const claro = fi.classList.contains('tema-claro');
