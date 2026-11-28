@@ -1,7 +1,6 @@
-// Conexão com o banco (Supabase).
+// Conexão com o banco (Supabase) do projeto galtherdara.
 // A chave "publishable" é pública por natureza: ela só permite o que as regras do banco deixam.
-// PROVISÓRIO: aponta para o banco antigo até o projeto próprio "galtherdara" ser criado.
 window.GALTHERDARA = {
-  url: 'https://bfommmrznwqhxnkpfjla.supabase.co',
-  chave: 'sb_publishable_U3KwXKnyb92OQyEjYwSBHA_qs9nfImW'
+  url: 'https://iugyedrswozgaucrddbu.supabase.co',
+  chave: 'sb_publishable_CKSKFiCkYLMwZKVS1ogM6A_fMa2S9Rt'
 };
