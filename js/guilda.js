@@ -50,7 +50,11 @@ async function carregar() {
 }
 
 // ---------- Lista ----------
-const perfilDe = p => Object.assign({layout: 'direita', fundo: 'escuro', estilo: 'moldura', bio: '', zoom: 1, px: 50, py: 50}, p.perfil || {});
+const perfilDe = p => Object.assign({layout: 'direita', fundo: 'escuro', estilo: 'moldura', bio: '', zoom: 1, px: 50, py: 50,
+  arte_fmt: 'inteira', az: 1, ax: 50, ay: 30, fundo_img: '', fz: 1, fx: 50, fy: 50, fesc: 55, fblur: 0, ffixo: true}, p.perfil || {});
+// Recorte com zoom e posição (mesma lógica do token)
+const corte = (z, x, y) => `object-position:${+x}% ${+y}%;transform:scale(${Math.max(1, +z || 1)});transform-origin:${+x}% ${+y}%`;
+const FORMATOS = {retrato: '3/4', alta: '2/3', quadrada: '1/1'};
 // Molduras disponíveis (arquivos em arte/molduras/). As de Aço, Mithral, Arcanium e Celestita entram aqui quando chegarem.
 const MOLDURAS = {Ferro: 'arte/molduras/ferro.webp'};
 const ESTILOS = [['moldura', 'Simples (na cor)'], ['patente', 'Da patente'], ...Object.keys(MOLDURAS).map(k => ['m:' + k, k]), ['token', 'Token, sem moldura']];
@@ -87,9 +91,19 @@ function escolher(p) { if (vista !== 'pers') trocarVista('pers'); atual = p; his
 const logado = () => atual && !!senhas[atual.id];
 
 // ---------- Ficha ----------
+function aplicarFundo(pf) {
+  const fd = $('.g-fundo-img'), tem = !!(pf && pf.fundo_img);
+  fd.hidden = !tem; $('#g-ficha').classList.toggle('com-fundo', tem);
+  if (!tem) return;
+  const im = fd.querySelector('img');
+  if (im.getAttribute('src') !== pf.fundo_img) im.src = pf.fundo_img;
+  im.style.cssText = corte(+pf.fz * (pf.fblur ? 1.04 : 1), pf.fx, pf.fy) + `;filter:blur(${+pf.fblur}px)`;
+  fd.querySelector('i').style.opacity = (+pf.fesc) / 100;
+  fd.classList.toggle('fixo', pf.ffixo !== false);
+}
 function mostrar() {
   if (vista === 'quadro') return;
-  if (!atual) { $('#g-vazio').hidden = false; $('#g-conteudo').hidden = true; return; }
+  if (!atual) { aplicarFundo(null); $('#g-vazio').hidden = false; $('#g-conteudo').hidden = true; return; }
   const p = atual, s = saldos[p.id] || {carregado: 0, banco: 0};
   $('#g-vazio').hidden = true; $('#g-conteudo').hidden = false;
   const pf = perfilDe(p);
@@ -98,7 +112,14 @@ function mostrar() {
   const cont = $('#g-conteudo'), arte = p.arte || '';
   cont.className = 'lay-' + pf.layout + (arte ? '' : ' sem-arte');
   $('#g-ficha').className = 'fundo-' + pf.fundo; $('#g-ficha').style.setProperty('--cor-p', p.cor);
-  if (arte) { $('.g-arte img').src = arte; $('.g-banner').style.backgroundImage = `url("${arte.replace(/"/g, '')}")`; }
+  if (arte) {
+    const im = $('.g-arte img'), q = $('.g-arte-q'), fmt = FORMATOS[pf.arte_fmt];
+    im.src = arte; q.style.aspectRatio = fmt || ''; q.classList.toggle('recorte', !!fmt);
+    im.style.cssText = fmt ? corte(pf.az, pf.ax, pf.ay) : '';
+    $('.g-banner').style.backgroundImage = `url("${arte.replace(/"/g, '')}")`;
+    $('.g-banner').style.backgroundPosition = `${+pf.ax}% ${+pf.ay}%`;
+  }
+  aplicarFundo(pf);
   $('.g-bio').hidden = !pf.bio; $('.g-bio').textContent = pf.bio;
   $('.g-jogador').textContent = p.jogador ? 'Jogador: ' + p.jogador : '';
   $('.g-nome').textContent = p.nome;
@@ -366,14 +387,37 @@ async function enviarImg(file, max) {
   if (error) throw error;
   return sb.storage.from('galtherdara').getPublicUrl(nome).data.publicUrl;
 }
-let imgNova = {token: null, arte: null}, edPf = null, tokenURL = '';
-function tokenSrc() { return imgNova.token ? tokenURL : $('#imToken').value.trim(); }
+let imgNova = {token: null, arte: null, fundo: null}, edPf = null, urlTmp = {token: '', arte: '', fundo: ''};
+function arquivoUrl(k, f) { if (urlTmp[k]) URL.revokeObjectURL(urlTmp[k]); urlTmp[k] = f ? URL.createObjectURL(f) : ''; }
+function tokenSrc() { return imgNova.token ? urlTmp.token : $('#imToken').value.trim(); }
+function arteSrc() { return imgNova.arte ? urlTmp.arte : $('#imArte').value.trim(); }
+function fundoSrc() { return imgNova.fundo ? urlTmp.fundo : $('#fuLink').value.trim(); }
+function prevCorte(box, src, z, x, y, extra = '') {
+  const im = box.querySelector('img');
+  box.classList.toggle('vazio', !src);
+  if (!src) { im.removeAttribute('src'); return; }
+  if (im.getAttribute('src') !== src) im.src = src;
+  im.style.cssText = corte(z, x, y) + extra;
+}
 function prevImagens() {
+  // Token
   $('#edToken').innerHTML = avatarHtml(atual, 220, {...edPf, src: tokenSrc()});
-  const a = imgNova.arte ? URL.createObjectURL(imgNova.arte) : $('#imArte').value.trim();
-  $('.arte-prev').style.backgroundImage = a ? `url("${a}")` : '';
   $('#imZoom').value = edPf.zoom;
   document.querySelectorAll('#imMolduras input').forEach(r => r.checked = r.value === edPf.estilo);
+  // Arte lateral
+  const fmt = FORMATOS[edPf.arte_fmt], ea = $('#edArte');
+  ea.style.aspectRatio = fmt || '3/4'; ea.classList.toggle('inteira', !fmt);
+  prevCorte(ea, arteSrc(), fmt ? edPf.az : 1, fmt ? edPf.ax : 50, fmt ? edPf.ay : 50);
+  $('#arZoom').value = edPf.az; $('#arZoom').disabled = !fmt; $('#arReset').disabled = !fmt;
+  $('#arDica').textContent = fmt ? 'Arraste para enquadrar; o controle aproxima.' : 'No formato "Inteira" a imagem aparece sem cortes. Escolha outro formato para enquadrar.';
+  document.querySelectorAll('input[name="arFmt"]').forEach(r => r.checked = r.value === edPf.arte_fmt);
+  // Plano de fundo (o desfoque é proporcional ao tamanho da prévia)
+  const ef = $('#edFundo'), prop = ef.clientWidth / Math.max(320, innerWidth - (innerWidth < 760 ? 0 : 300));
+  prevCorte(ef, fundoSrc(), edPf.fz * (edPf.fblur ? 1.04 : 1), edPf.fx, edPf.fy, `;filter:blur(${(edPf.fblur * (prop || .5)).toFixed(1)}px)`);
+  ef.querySelector('.ed-veu').style.opacity = edPf.fesc / 100;
+  ef.querySelector('.ed-amostra b').style.background = atual.cor;
+  $('#fuZoom').value = edPf.fz; $('#fuEsc').value = edPf.fesc; $('#fuBlur').value = edPf.fblur; $('#fuFixo').checked = edPf.ffixo !== false;
+  $('#fuEscV').textContent = edPf.fesc + '%'; $('#fuBlurV').textContent = edPf.fblur + ' px';
 }
 function montarMolduras() {
   const box = $('#imMolduras'); box.innerHTML = '';
@@ -385,43 +429,71 @@ function montarMolduras() {
     box.appendChild(l);
   });
 }
-$('#imTokenArq').onchange = e => { imgNova.token = e.target.files[0] || null; if (imgNova.token) { tokenURL = URL.createObjectURL(imgNova.token); edPf.zoom = 1; edPf.px = 50; edPf.py = 50; } montarMolduras(); prevImagens(); };
-$('#imArteArq').onchange = e => { imgNova.arte = e.target.files[0] || null; prevImagens(); };
+function abaImagem(k) {
+  document.querySelectorAll('.im-abas button').forEach(b => b.classList.toggle('ativa', b.dataset.im === k));
+  document.querySelectorAll('.im-sec').forEach(s => s.classList.toggle('ativa', s.dataset.im === k));
+  prevImagens();
+}
+document.querySelectorAll('.im-abas button').forEach(b => b.onclick = () => abaImagem(b.dataset.im));
+// Token
+$('#imTokenArq').onchange = e => { imgNova.token = e.target.files[0] || null; arquivoUrl('token', imgNova.token); if (imgNova.token) { edPf.zoom = 1; edPf.px = 50; edPf.py = 50; } montarMolduras(); prevImagens(); };
 $('#imToken').oninput = () => { imgNova.token = null; montarMolduras(); prevImagens(); };
-$('#imArte').oninput = () => { imgNova.arte = null; prevImagens(); };
-$('#imArteTirar').onclick = () => { imgNova.arte = null; $('#imArte').value = ''; prevImagens(); };
 $('#imZoom').oninput = e => { edPf.zoom = +e.target.value; prevImagens(); };
 $('#imReset').onclick = () => { edPf.zoom = 1; edPf.px = 50; edPf.py = 50; prevImagens(); };
-// Arrastar para posicionar, roda do mouse para zoom
-(() => {
-  const el = $('#edToken'); let ini = null;
-  el.addEventListener('pointerdown', e => { ini = {x: e.clientX, y: e.clientY, px: +edPf.px, py: +edPf.py}; el.setPointerCapture(e.pointerId); });
+// Arte
+$('#imArteArq').onchange = e => { imgNova.arte = e.target.files[0] || null; arquivoUrl('arte', imgNova.arte); if (imgNova.arte) { edPf.az = 1; edPf.ax = 50; edPf.ay = 30; } prevImagens(); };
+$('#imArte').oninput = () => { imgNova.arte = null; prevImagens(); };
+$('#imArteTirar').onclick = () => { imgNova.arte = null; $('#imArte').value = ''; $('#imArteArq').value = ''; prevImagens(); };
+document.querySelectorAll('input[name="arFmt"]').forEach(r => r.onchange = () => { edPf.arte_fmt = r.value; prevImagens(); });
+$('#arZoom').oninput = e => { edPf.az = +e.target.value; prevImagens(); };
+$('#arReset').onclick = () => { edPf.az = 1; edPf.ax = 50; edPf.ay = 30; prevImagens(); };
+// Fundo
+$('#fuArq').onchange = e => { imgNova.fundo = e.target.files[0] || null; arquivoUrl('fundo', imgNova.fundo); if (imgNova.fundo) { edPf.fz = 1; edPf.fx = 50; edPf.fy = 50; } prevImagens(); };
+$('#fuLink').oninput = () => { imgNova.fundo = null; prevImagens(); };
+$('#fuTirar').onclick = () => { imgNova.fundo = null; $('#fuLink').value = ''; $('#fuArq').value = ''; prevImagens(); };
+$('#fuZoom').oninput = e => { edPf.fz = +e.target.value; prevImagens(); };
+$('#fuReset').onclick = () => { edPf.fz = 1; edPf.fx = 50; edPf.fy = 50; prevImagens(); };
+$('#fuEsc').oninput = e => { edPf.fesc = +e.target.value; prevImagens(); };
+$('#fuBlur').oninput = e => { edPf.fblur = +e.target.value; prevImagens(); };
+$('#fuFixo').onchange = e => { edPf.ffixo = e.target.checked; prevImagens(); };
+// Arrastar para posicionar, roda do mouse para zoom (serve para os três editores)
+function arrastavel(el, kz, kx, ky, zmax, pode = () => true) {
+  let ini = null;
+  el.addEventListener('pointerdown', e => { if (!pode()) return; ini = {x: e.clientX, y: e.clientY, px: +edPf[kx], py: +edPf[ky]}; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', e => {
     if (!ini) return;
-    const k = 100 / (220 * Math.max(1, edPf.zoom - 0.5));
-    edPf.px = Math.max(0, Math.min(100, ini.px - (e.clientX - ini.x) * k));
-    edPf.py = Math.max(0, Math.min(100, ini.py - (e.clientY - ini.y) * k));
+    const r = el.getBoundingClientRect(), z = Math.max(1, edPf[kz] - 0.5);
+    edPf[kx] = Math.max(0, Math.min(100, ini.px - (e.clientX - ini.x) * 100 / (r.width * z)));
+    edPf[ky] = Math.max(0, Math.min(100, ini.py - (e.clientY - ini.y) * 100 / (r.height * z)));
     prevImagens();
   });
   const fim = () => { ini = null; };
   el.addEventListener('pointerup', fim); el.addEventListener('pointercancel', fim);
-  el.addEventListener('wheel', e => { e.preventDefault(); edPf.zoom = Math.max(1, Math.min(4, edPf.zoom - e.deltaY * 0.002)); prevImagens(); }, {passive: false});
-})();
+  el.addEventListener('wheel', e => { if (!pode()) return; e.preventDefault(); edPf[kz] = Math.max(1, Math.min(zmax, edPf[kz] - e.deltaY * 0.002)); prevImagens(); }, {passive: false});
+}
+arrastavel($('#edToken'), 'zoom', 'px', 'py', 4);
+arrastavel($('#edArte'), 'az', 'ax', 'ay', 4, () => !!FORMATOS[edPf.arte_fmt]);
+arrastavel($('#edFundo'), 'fz', 'fx', 'fy', 3);
+const arred = (o, ks, d = 0) => ks.forEach(k => o[k] = +(+o[k]).toFixed(d));
 async function editarImagens() {
   if (!logado()) return;
   const p = atual;
-  imgNova = {token: null, arte: null}; edPf = {...perfilDe(p)};
+  imgNova = {token: null, arte: null, fundo: null}; ['token', 'arte', 'fundo'].forEach(k => arquivoUrl(k, null));
+  edPf = {...perfilDe(p)};
   const ok = await abrir('#dImagem', () => {
-    $('#imToken').value = p.retrato || ''; $('#imArte').value = p.arte || ''; $('#imTokenArq').value = ''; $('#imArteArq').value = '';
-    montarMolduras(); prevImagens();
+    $('#imToken').value = p.retrato || ''; $('#imArte').value = p.arte || ''; $('#fuLink').value = edPf.fundo_img || '';
+    $('#imTokenArq').value = ''; $('#imArteArq').value = ''; $('#fuArq').value = '';
+    montarMolduras(); abaImagem('token');
   });
   if (!ok) return;
   try {
-    aviso('Salvando imagens…', 8000);
+    aviso('Salvando imagens…', 10000);
     const retrato = imgNova.token ? await enviarImg(imgNova.token, 900) : $('#imToken').value.trim();
     const arte = imgNova.arte ? await enviarImg(imgNova.arte, 1800) : $('#imArte').value.trim();
-    const pf = perfilDe(p);
-    await rpc('guilda_editar', {...sess(), p: {retrato, arte, perfil: {...pf, estilo: edPf.estilo, zoom: +(+edPf.zoom).toFixed(2), px: Math.round(edPf.px), py: Math.round(edPf.py)}}});
+    const fundo_img = imgNova.fundo ? await enviarImg(imgNova.fundo, 2200) : $('#fuLink').value.trim();
+    const pf = {...perfilDe(p), ...edPf, fundo_img};
+    arred(pf, ['zoom', 'az', 'fz'], 2); arred(pf, ['px', 'py', 'ax', 'ay', 'fx', 'fy', 'fesc', 'fblur']);
+    await rpc('guilda_editar', {...sess(), p: {retrato, arte, perfil: pf}});
     aviso('Imagens atualizadas.'); carregar();
   } catch (e) { aviso(erroMsg(e), 4000); }
 }
@@ -432,7 +504,7 @@ $('#btImagem').onclick = editarImagens;
 function previaPerfil() {
   const p = atual, lay = document.querySelector('input[name="peLayout"]:checked').value, fundo = document.querySelector('input[name="peFundo"]:checked').value;
   $('#g-conteudo').className = 'lay-' + lay + (p.arte ? '' : ' sem-arte');
-  $('#g-ficha').className = 'fundo-' + fundo;
+  $('#g-ficha').className = 'fundo-' + fundo + (perfilDe(p).fundo_img ? ' com-fundo' : '');
   const bio = $('#peBio').value; $('.g-bio').hidden = !bio; $('.g-bio').textContent = bio;
 }
 document.querySelectorAll('input[name="peLayout"],input[name="peFundo"]').forEach(r => r.addEventListener('change', previaPerfil));
@@ -469,7 +541,7 @@ function trocarVista(v) {
   vista = v;
   document.querySelectorAll('.g-vista button').forEach(b => b.classList.toggle('ativo', b.dataset.vista === v));
   $('#g-quadro').hidden = v !== 'quadro';
-  if (v === 'quadro') { $('#g-vazio').hidden = true; $('#g-conteudo').hidden = true; $('#g-ficha').className = ''; history.replaceState(null, '', '#quadro'); mostrarQuadro(); }
+  if (v === 'quadro') { $('#g-vazio').hidden = true; $('#g-conteudo').hidden = true; $('#g-ficha').className = ''; aplicarFundo(null); history.replaceState(null, '', '#quadro'); mostrarQuadro(); }
   else { mostrar(); if (atual) history.replaceState(null, '', '#' + encodeURIComponent(atual.nome)); }
 }
 document.querySelectorAll('.g-vista button').forEach(b => b.onclick = () => trocarVista(b.dataset.vista));

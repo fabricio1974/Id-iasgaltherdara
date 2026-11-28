@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/guilda.css?v=5">
+<link rel="stylesheet" href="css/guilda.css?v=6">
 </head>
 <body class="pg-guilda">
 
@@ -27,6 +27,7 @@
   </aside>
 
   <section id="g-ficha">
+    <div class="g-fundo-img" aria-hidden="true"><img alt="" referrerpolicy="no-referrer"><i></i></div>
     <div id="g-vazio" class="g-vazio">
       <h2>Registro da Guilda</h2>
       <p>Escolha um personagem à esquerda ou crie o seu.</p>
@@ -78,7 +79,7 @@
       <div id="g-extrato" class="g-aba"></div>
       <div id="g-inventario" class="g-aba"></div>
       </div>
-      <aside class="g-arte"><img alt="" referrerpolicy="no-referrer"></aside>
+      <aside class="g-arte"><div class="g-arte-q"><img alt="" referrerpolicy="no-referrer"></div></aside>
      </div>
     </div>
 
@@ -231,28 +232,74 @@
 </dialog>
 
 <!-- Imagens -->
-<dialog id="dImagem">
+<dialog id="dImagem" class="d-largo">
   <form method="dialog">
     <h3>Imagens do personagem</h3>
-    <div class="img-grade">
-      <div>
-        <p class="rot">Token / retrato (aparece na lista e no topo)</p>
-        <div class="ed-token" id="edToken" title="Arraste para centralizar"></div>
-        <div class="ed-zoom"><span>−</span><input id="imZoom" type="range" min="1" max="4" step="0.05" value="1" aria-label="Zoom"><span>+</span><button type="button" id="imReset" class="bt bt-mini">Centralizar</button></div>
-        <p class="dica ed-dica">Arraste a imagem para posicionar o rosto; use o controle para aproximar.</p>
-        <label class="bt bt-arquivo">Enviar imagem<input id="imTokenArq" type="file" accept="image/*" hidden></label>
-        <label>ou link<input id="imToken" maxlength="500" placeholder="https://…"></label>
-        <p class="rot">Moldura</p>
-        <div class="opcoes molduras" id="imMolduras"></div>
-      </div>
-      <div>
-        <p class="rot">Arte grande (ao lado da ficha)</p>
-        <div class="img-prev arte-prev"></div>
-        <label class="bt bt-arquivo">Enviar imagem<input id="imArteArq" type="file" accept="image/*" hidden></label>
-        <label>ou link<input id="imArte" maxlength="500" placeholder="https://…"></label>
-        <button type="button" id="imArteTirar" class="bt bt-mini">Tirar arte</button>
-      </div>
+    <div class="im-abas" role="tablist">
+      <button type="button" class="ativa" data-im="token">Token</button>
+      <button type="button" data-im="arte">Arte lateral</button>
+      <button type="button" data-im="fundo">Plano de fundo</button>
     </div>
+
+    <section class="im-sec ativa" data-im="token">
+      <div class="img-grade">
+        <div>
+          <div class="ed-token" id="edToken" title="Arraste para centralizar"></div>
+          <div class="ed-zoom"><span>−</span><input id="imZoom" type="range" min="1" max="4" step="0.05" value="1" aria-label="Zoom do token"><span>+</span><button type="button" id="imReset" class="bt bt-mini">Centralizar</button></div>
+          <p class="dica ed-dica">Arraste para posicionar o rosto; use o controle (ou a roda do mouse) para aproximar.</p>
+        </div>
+        <div>
+          <p class="rot">Imagem (aparece na lista e no topo)</p>
+          <label class="bt bt-arquivo">Enviar imagem<input id="imTokenArq" type="file" accept="image/*" hidden></label>
+          <label>ou link<input id="imToken" maxlength="500" placeholder="https://…"></label>
+          <p class="rot">Moldura</p>
+          <div class="opcoes molduras" id="imMolduras"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="im-sec" data-im="arte">
+      <div class="img-grade">
+        <div>
+          <div class="ed-corte ed-arte" id="edArte" title="Arraste para enquadrar"><img alt="" draggable="false" referrerpolicy="no-referrer"><span class="ed-vazio">Sem arte</span></div>
+          <div class="ed-zoom"><span>−</span><input id="arZoom" type="range" min="1" max="4" step="0.05" value="1" aria-label="Zoom da arte"><span>+</span><button type="button" id="arReset" class="bt bt-mini">Centralizar</button></div>
+          <p class="dica ed-dica" id="arDica">Arraste para enquadrar; o controle aproxima.</p>
+        </div>
+        <div>
+          <p class="rot">Imagem grande (ao lado da ficha ou como faixa)</p>
+          <label class="bt bt-arquivo">Enviar imagem<input id="imArteArq" type="file" accept="image/*" hidden></label>
+          <label>ou link<input id="imArte" maxlength="500" placeholder="https://…"></label>
+          <p class="rot">Formato do quadro</p>
+          <div class="opcoes formatos" id="arFormato">
+            <label><input type="radio" name="arFmt" value="inteira"><span><i class="mini-fmt f-inteira"></i>Inteira</span></label>
+            <label><input type="radio" name="arFmt" value="retrato"><span><i class="mini-fmt f-retrato"></i>Retrato 3:4</span></label>
+            <label><input type="radio" name="arFmt" value="alta"><span><i class="mini-fmt f-alta"></i>Alta 2:3</span></label>
+            <label><input type="radio" name="arFmt" value="quadrada"><span><i class="mini-fmt f-quadrada"></i>Quadrada</span></label>
+          </div>
+          <button type="button" id="imArteTirar" class="bt bt-mini">Tirar arte</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="im-sec" data-im="fundo">
+      <div class="ed-corte ed-fundo" id="edFundo" title="Arraste para enquadrar"><img alt="" draggable="false" referrerpolicy="no-referrer"><i class="ed-veu"></i><span class="ed-vazio">Sem plano de fundo</span>
+        <div class="ed-amostra"><b></b><i></i><i></i><i></i></div></div>
+      <div class="ed-zoom"><span>−</span><input id="fuZoom" type="range" min="1" max="3" step="0.05" value="1" aria-label="Zoom do fundo"><span>+</span><button type="button" id="fuReset" class="bt bt-mini">Centralizar</button></div>
+      <div class="img-grade">
+        <div>
+          <label class="bt bt-arquivo">Enviar imagem<input id="fuArq" type="file" accept="image/*" hidden></label>
+          <label>ou link<input id="fuLink" maxlength="500" placeholder="https://…"></label>
+          <button type="button" id="fuTirar" class="bt bt-mini">Tirar fundo</button>
+        </div>
+        <div>
+          <label class="faixa">Escurecer <output id="fuEscV">55%</output><input id="fuEsc" type="range" min="0" max="90" step="5" value="55"></label>
+          <label class="faixa">Desfocar <output id="fuBlurV">0 px</output><input id="fuBlur" type="range" min="0" max="12" step="1" value="0"></label>
+          <label class="check"><input type="checkbox" id="fuFixo" checked> Fundo fixo ao rolar a página</label>
+        </div>
+      </div>
+      <p class="dica">O fundo fica atrás da ficha inteira. Escurecer ajuda a manter o texto legível.</p>
+    </section>
+
     <p class="dica">Imagens enviadas são reduzidas no navegador (até 2 MB). PNG com fundo transparente funciona para tokens.</p>
     <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
   </form>
@@ -274,6 +321,7 @@
       <label><input type="radio" name="peFundo" value="pergaminho"><span><i class="mini-fundo mf-pergaminho"></i>Pergaminho</span></label>
       <label><input type="radio" name="peFundo" value="cor"><span><i class="mini-fundo mf-cor"></i>Na cor do personagem</span></label>
     </div>
+    <p class="dica">Quer uma imagem como plano de fundo? Use <b>Imagens → Plano de fundo</b>; ela fica por cima destas cores.</p>
     <p class="dica">A página atrás desta janela já mostra como vai ficar.</p>
     <label>Apresentação (aparece abaixo do nome)<textarea id="peBio" maxlength="1500" rows="5" placeholder="Quem é o personagem, de onde veio, o que busca…"></textarea></label>
     <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
@@ -347,6 +395,6 @@
 
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=2"></script>
-<script src="js/guilda.js?v=4"></script>
+<script src="js/guilda.js?v=5"></script>
 </body>
 </html>
