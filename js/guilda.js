@@ -50,19 +50,32 @@ async function carregar() {
 }
 
 // ---------- Lista ----------
-const perfilDe = p => Object.assign({layout: 'direita', fundo: 'escuro', estilo: 'moldura', bio: ''}, p.perfil || {});
-function retratoHtml(p, classe) {
-  const tk = perfilDe(p).estilo === 'token' ? ' token' : '';
-  return p.retrato ? `<img class="${classe}${tk}" src="${esc(p.retrato)}" alt="" referrerpolicy="no-referrer" style="border-color:${esc(p.cor)}">`
-    : `<span class="${classe}" style="border-color:${esc(p.cor)};background:${esc(p.cor)}">${esc((p.nome[0] || '?').toUpperCase())}</span>`;
+const perfilDe = p => Object.assign({layout: 'direita', fundo: 'escuro', estilo: 'moldura', bio: '', zoom: 1, px: 50, py: 50}, p.perfil || {});
+// Molduras disponíveis (arquivos em arte/molduras/). As de Aço, Mithral, Arcanium e Celestita entram aqui quando chegarem.
+const MOLDURAS = {Ferro: 'arte/molduras/ferro.webp'};
+const ESTILOS = [['moldura', 'Simples (na cor)'], ['patente', 'Da patente'], ...Object.keys(MOLDURAS).map(k => ['m:' + k, k]), ['token', 'Token, sem moldura']];
+function molduraDe(p, est) {
+  if (est === 'patente') return MOLDURAS[p.patente] || null;
+  if (est && est.startsWith('m:')) return MOLDURAS[est.slice(2)] || null;
+  return null;
 }
+// Avatar: imagem com zoom e posição, dentro de círculo simples, de moldura ou como token
+function avatarHtml(p, tam, sobre = {}) {
+  const pf = Object.assign(perfilDe(p), sobre), src = sobre.src !== undefined ? sobre.src : p.retrato;
+  const mold = molduraDe(p, pf.estilo), token = pf.estilo === 'token' && src;
+  const z = Math.max(1, +pf.zoom || 1), x = +pf.px, y = +pf.py;
+  const img = src ? `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer" draggable="false" style="object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%">`
+    : `<span class="av-letra">${esc((p.nome[0] || '?').toUpperCase())}</span>`;
+  return `<span class="av${token ? ' av-token' : ''}${mold ? ' av-frame' : ''}" style="--tam:${tam}px;--cor:${esc(p.cor)}"><span class="av-circ">${img}</span>${mold ? `<img class="av-frame-img" src="${esc(mold)}" alt="">` : ''}</span>`;
+}
+function retratoHtml(p) { return avatarHtml(p, 42); }
 function listar() {
   const q = $('#busca').value.trim().toLowerCase();
   const ul = $('#listaG'); ul.innerHTML = '';
   pers.filter(p => !q || (p.nome + ' ' + p.jogador + ' ' + p.classe).toLowerCase().includes(q)).forEach(p => {
     const s = saldos[p.id] || {carregado: 0, banco: 0};
     const li = document.createElement('li'); if (atual && atual.id === p.id) li.className = 'sel';
-    li.innerHTML = `${retratoHtml(p, 'mini-ret')}<span class="info"><b>${esc(p.nome)}</b><small>${esc(p.classe || 'Sem classe')} · nível ${p.nivel} · ${esc(p.patente)}${p.exemplo ? ' · exemplo' : ''}</small></span><span class="t">${po(s.carregado + s.banco)}</span>`;
+    li.innerHTML = `${retratoHtml(p)}<span class="info"><b>${esc(p.nome)}</b><small>${esc(p.classe || 'Sem classe')} · nível ${p.nivel} · ${esc(p.patente)}${p.exemplo ? ' · exemplo' : ''}</small></span><span class="t">${po(s.carregado + s.banco)}</span>`;
     li.onclick = () => escolher(p);
     ul.appendChild(li);
   });
@@ -81,12 +94,7 @@ function mostrar() {
   $('#g-vazio').hidden = true; $('#g-conteudo').hidden = false;
   const pf = perfilDe(p);
   document.body.classList.toggle('logado', logado());
-  const r = $('.g-retrato');
-  r.classList.toggle('token', pf.estilo === 'token' && !!p.retrato);
-  r.style.borderColor = p.cor;
-  r.querySelector('.g-letra')?.remove();
-  if (p.retrato) { r.style.background = ''; r.style.backgroundImage = `url("${p.retrato.replace(/"/g, '')}")`; r.style.backgroundSize = pf.estilo === 'token' ? 'contain' : 'cover'; r.style.backgroundPosition = 'center'; }
-  else { r.style.backgroundImage = ''; r.style.background = p.cor; r.insertAdjacentHTML('afterbegin', `<span class="g-letra">${esc((p.nome[0] || '?').toUpperCase())}</span>`); }
+  $('.g-retrato').innerHTML = avatarHtml(p, innerWidth < 760 ? 84 : 110) + '<span class="g-trocar">Trocar imagem</span>';
   const cont = $('#g-conteudo'), arte = p.arte || '';
   cont.className = 'lay-' + pf.layout + (arte ? '' : ' sem-arte');
   $('#g-ficha').className = 'fundo-' + pf.fundo; $('#g-ficha').style.setProperty('--cor-p', p.cor);
@@ -108,7 +116,7 @@ function mostrar() {
   const box = $('#g-missoes');
   box.innerHTML = ms.length ? `<table class="tabela"><thead><tr><th>Data</th><th>Missão</th><th>Mestre</th><th class="num">Recompensa</th><th class="num">PM</th><th></th></tr></thead><tbody>${ms.map(m => `
     <tr><td>${dataBR(m.data)}</td><td>${esc(m.nome)}<small>${esc(m.tipo)} · ${esc(m.patente)}${m.quadro_id ? ' · do quadro' : ''}${m.participantes ? ' · ' + linkarNomes(m.participantes) : ''}</small></td><td>${esc(m.mestre)}</td>
-    <td class="num">${po(m.recompensa)}</td><td class="num">${m.pontos}</td><td><button class="bt bt-mini" data-log="${m.id}">Log</button></td></tr>`).join('')}</tbody></table>`
+    <td class="num">${po(m.recompensa)}</td><td class="num">${m.pontos}</td><td class="inv-acoes"><button class="bt bt-mini" data-log="${m.id}">Log</button>${logado() ? `<button class="bt-x" data-apagar-missao="${m.id}" title="Apagar esta missão (desfaz recompensa e PM)" aria-label="Apagar missão">✕</button>` : ''}</td></tr>`).join('')}</tbody></table>`
     : '<p class="vazio-tab">Nenhuma missão registrada ainda.</p>';
   box.querySelectorAll('[data-log]').forEach(b => b.onclick = () => mostrarLog(logMissao(missoes.find(m => m.id === b.dataset.log))));
   // Extrato
@@ -117,14 +125,22 @@ function mostrar() {
   const sinal = v => v ? `<span class="${v > 0 ? 'pos' : 'neg'}">${v > 0 ? '+' : ''}${po(v)}</span>` : '—';
   $('#g-extrato').innerHTML = mv.length ? `<table class="tabela"><thead><tr><th>Quando</th><th>O quê</th><th class="num">Carregado</th><th class="num">Banco</th><th></th></tr></thead><tbody>${mv.map(m => `
     <tr><td>${dataBR(m.criado)}</td><td>${esc(NOMES[m.tipo] || m.tipo)}<small>${esc(m.descricao)}${(m.itens || []).length ? ': ' + m.itens.map(i => (i.qtd > 1 ? i.qtd + 'x ' : '') + esc(i.pt)).join(', ') : ''}</small></td>
-    <td class="num">${sinal(m.carregado)}</td><td class="num">${sinal(m.banco)}</td><td>${(m.itens || []).length ? `<button class="bt bt-mini" data-reg="${m.id}">Registro</button>` : ''}</td></tr>`).join('')}</tbody></table>`
+    <td class="num">${sinal(m.carregado)}</td><td class="num">${sinal(m.banco)}</td><td class="inv-acoes">${(m.itens || []).length ? `<button class="bt bt-mini" data-reg="${m.id}">Registro</button>` : ''}${logado() && m.tipo !== 'inicial' ? `<button class="bt-x" data-desfazer="${m.id}" title="Apagar este lançamento" aria-label="Apagar lançamento">✕</button>` : ''}</td></tr>`).join('')}</tbody></table>`
     : '<p class="vazio-tab">Sem movimentos.</p>';
   $('#g-extrato').querySelectorAll('[data-reg]').forEach(b => b.onclick = () => mostrarLog(logLoja(movs.find(m => m.id === b.dataset.reg))));
+  $('#g-extrato').querySelectorAll('[data-desfazer]').forEach(b => b.onclick = () => desfazer({p_mov: b.dataset.desfazer}, 'Apagar este lançamento do extrato? Compras devolvem os itens, vendas trazem os itens de volta e recompensas tiram a missão.'));
+  box.querySelectorAll('[data-apagar-missao]').forEach(b => b.onclick = () => desfazer({p_missao: b.dataset.apagarMissao}, 'Apagar esta missão? A recompensa e os Pontos de Missão saem da ficha.'));
   // Inventário
   const it = inv.filter(i => i.personagem_id === p.id);
-  $('#g-inventario').innerHTML = it.length ? `<table class="tabela"><thead><tr><th>Item</th><th class="num">Qtd</th><th>Origem</th></tr></thead><tbody>${it.map(i => `
-    <tr><td>${esc(i.nome)}${i.nota ? `<small>${esc(i.nota)}</small>` : ''}</td><td class="num">${i.qtd}</td><td>${i.origem === 'compra' ? 'Compra' : i.origem === 'missao' ? 'Missão' : 'Outro'}</td></tr>`).join('')}</tbody></table>`
+  const ORIG = {compra: 'Loja', missao: 'Missão', outro: 'Outro'};
+  $('#g-inventario').innerHTML = it.length ? `<table class="tabela"><thead><tr><th>Item</th><th class="num">Qtd</th><th>Origem</th><th></th></tr></thead><tbody>${it.map(i => `
+    <tr><td>${esc(i.nome)}${i.nota ? `<small>${esc(i.nota)}</small>` : ''}</td><td class="num">${i.qtd}</td><td>${esc(ORIG[i.origem] || i.origem)}</td>
+    <td class="inv-acoes">${logado() ? `<button class="bt-x" data-inv="${esc(i.nome)}" data-d="-1" title="Tirar um" aria-label="Tirar um">−</button><button class="bt-x" data-inv="${esc(i.nome)}" data-d="1" title="Somar um" aria-label="Somar um">+</button><button class="bt-x" data-inv="${esc(i.nome)}" data-d="${-i.qtd}" title="Remover do inventário" aria-label="Remover">✕</button>` : ''}</td></tr>`).join('')}</tbody></table>`
     : '<p class="vazio-tab">Inventário vazio.</p>';
+  $('#g-inventario').querySelectorAll('[data-inv]').forEach(b => b.onclick = async () => {
+    const d = +b.dataset.d; if (d < -1 && !confirm('Remover "' + b.dataset.inv + '" do inventário?')) return;
+    try { await mudarInventario(b.dataset.inv, d, '', 'outro'); carregar(); } catch (e) { aviso(erroMsg(e), 4000); }
+  });
 }
 document.querySelectorAll('.g-abas button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.g-abas button').forEach(x => x.classList.toggle('ativa', x === b));
@@ -307,13 +323,27 @@ $('#btBanco').onclick = async () => {
   catch (e) { aviso(erroMsg(e), 4000); }
 };
 
-// Item manual
+// Item manual, com origem livre
+async function mudarInventario(nome, qtd, nota, origem) {
+  try { return await rpc('guilda_inventario_mudar', {...sess(), p_nome: nome, p_qtd: qtd, p_nota: nota, p_origem: origem}); }
+  catch (e) {   // banco ainda sem a origem livre: grava sem ela
+    if (/PGRST202|Could not find the function/.test((e && (e.code + ' ' + e.message)) || '')) return rpc('guilda_inventario_mudar', {...sess(), p_nome: nome, p_qtd: qtd, p_nota: (origem && origem !== 'outro' ? '[' + origem + '] ' : '') + nota});
+    throw e;
+  }
+}
+$('#iOrigem').onchange = () => { $('#iOrigemOutraRot').hidden = $('#iOrigem').value !== '__outra'; };
 $('#btItem').onclick = async () => {
-  const ok = await abrir('#dItem', () => { $('#iNome').value = ''; $('#iQtd').value = 1; $('#iNota').value = ''; });
+  const ok = await abrir('#dItem', () => { $('#iNome').value = ''; $('#iQtd').value = 1; $('#iNota').value = ''; $('#iOrigem').value = 'Missão'; $('#iOrigemOutra').value = ''; $('#iOrigemOutraRot').hidden = true; });
   if (!ok) return;
-  try { await rpc('guilda_inventario_mudar', {...sess(), p_nome: $('#iNome').value, p_qtd: parseInt($('#iQtd').value, 10) || 0, p_nota: $('#iNota').value}); aviso('Inventário atualizado.'); carregar(); }
+  const origem = $('#iOrigem').value === '__outra' ? ($('#iOrigemOutra').value.trim() || 'Outro') : $('#iOrigem').value;
+  try { await mudarInventario($('#iNome').value, parseInt($('#iQtd').value, 10) || 0, $('#iNota').value, origem); aviso('Inventário atualizado.'); carregar(); }
   catch (e) { aviso(erroMsg(e), 4000); }
 };
+async function desfazer(args, pergunta) {
+  if (!confirm(pergunta)) return;
+  try { await rpc('guilda_desfazer', {...sess(), ...args}); aviso('Apagado.'); carregar(); }
+  catch (e) { aviso(/PGRST202|Could not find the function/.test((e.code || '') + ' ' + (e.message || '')) ? 'Apagar lançamentos ainda está sendo ligado no banco. Tente mais tarde.' : erroMsg(e), 5000); }
+}
 
 // ---------- Imagens ----------
 function reduzirImg(file, max) {
@@ -336,37 +366,62 @@ async function enviarImg(file, max) {
   if (error) throw error;
   return sb.storage.from('galtherdara').getPublicUrl(nome).data.publicUrl;
 }
-let imgNova = {token: null, arte: null};
+let imgNova = {token: null, arte: null}, edPf = null, tokenURL = '';
+function tokenSrc() { return imgNova.token ? tokenURL : $('#imToken').value.trim(); }
 function prevImagens() {
-  const est = document.querySelector('input[name="imEstilo"]:checked').value;
-  const t = imgNova.token ? URL.createObjectURL(imgNova.token) : $('#imToken').value.trim();
+  $('#edToken').innerHTML = avatarHtml(atual, 220, {...edPf, src: tokenSrc()});
   const a = imgNova.arte ? URL.createObjectURL(imgNova.arte) : $('#imArte').value.trim();
-  const tp = $('.token-prev'); tp.classList.toggle('token', est === 'token');
-  tp.querySelector('span').style.backgroundImage = t ? `url("${t}")` : ''; tp.querySelector('span').style.borderColor = atual.cor;
   $('.arte-prev').style.backgroundImage = a ? `url("${a}")` : '';
+  $('#imZoom').value = edPf.zoom;
+  document.querySelectorAll('#imMolduras input').forEach(r => r.checked = r.value === edPf.estilo);
 }
-$('#imTokenArq').onchange = e => { imgNova.token = e.target.files[0] || null; prevImagens(); };
+function montarMolduras() {
+  const box = $('#imMolduras'); box.innerHTML = '';
+  ESTILOS.forEach(([v, rot]) => {
+    if (v === 'patente' && !MOLDURAS[atual.patente]) rot += ' (sem arte ainda)';
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="radio" name="imEstilo" value="${esc(v)}"><span>${avatarHtml(atual, 36, {...edPf, estilo: v, src: tokenSrc()})}${esc(rot)}</span>`;
+    l.querySelector('input').onchange = () => { edPf.estilo = v; prevImagens(); };
+    box.appendChild(l);
+  });
+}
+$('#imTokenArq').onchange = e => { imgNova.token = e.target.files[0] || null; if (imgNova.token) { tokenURL = URL.createObjectURL(imgNova.token); edPf.zoom = 1; edPf.px = 50; edPf.py = 50; } montarMolduras(); prevImagens(); };
 $('#imArteArq').onchange = e => { imgNova.arte = e.target.files[0] || null; prevImagens(); };
-$('#imToken').oninput = () => { imgNova.token = null; prevImagens(); };
+$('#imToken').oninput = () => { imgNova.token = null; montarMolduras(); prevImagens(); };
 $('#imArte').oninput = () => { imgNova.arte = null; prevImagens(); };
-document.querySelectorAll('input[name="imEstilo"]').forEach(r => r.onchange = prevImagens);
 $('#imArteTirar').onclick = () => { imgNova.arte = null; $('#imArte').value = ''; prevImagens(); };
+$('#imZoom').oninput = e => { edPf.zoom = +e.target.value; prevImagens(); };
+$('#imReset').onclick = () => { edPf.zoom = 1; edPf.px = 50; edPf.py = 50; prevImagens(); };
+// Arrastar para posicionar, roda do mouse para zoom
+(() => {
+  const el = $('#edToken'); let ini = null;
+  el.addEventListener('pointerdown', e => { ini = {x: e.clientX, y: e.clientY, px: +edPf.px, py: +edPf.py}; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (!ini) return;
+    const k = 100 / (220 * Math.max(1, edPf.zoom - 0.5));
+    edPf.px = Math.max(0, Math.min(100, ini.px - (e.clientX - ini.x) * k));
+    edPf.py = Math.max(0, Math.min(100, ini.py - (e.clientY - ini.y) * k));
+    prevImagens();
+  });
+  const fim = () => { ini = null; };
+  el.addEventListener('pointerup', fim); el.addEventListener('pointercancel', fim);
+  el.addEventListener('wheel', e => { e.preventDefault(); edPf.zoom = Math.max(1, Math.min(4, edPf.zoom - e.deltaY * 0.002)); prevImagens(); }, {passive: false});
+})();
 async function editarImagens() {
   if (!logado()) return;
-  const p = atual, pf = perfilDe(p);
-  imgNova = {token: null, arte: null};
+  const p = atual;
+  imgNova = {token: null, arte: null}; edPf = {...perfilDe(p)};
   const ok = await abrir('#dImagem', () => {
     $('#imToken').value = p.retrato || ''; $('#imArte').value = p.arte || ''; $('#imTokenArq').value = ''; $('#imArteArq').value = '';
-    document.querySelector(`input[name="imEstilo"][value="${pf.estilo}"]`).checked = true;
-    prevImagens();
+    montarMolduras(); prevImagens();
   });
   if (!ok) return;
   try {
     aviso('Salvando imagens…', 8000);
-    const retrato = imgNova.token ? await enviarImg(imgNova.token, 700) : $('#imToken').value.trim();
+    const retrato = imgNova.token ? await enviarImg(imgNova.token, 900) : $('#imToken').value.trim();
     const arte = imgNova.arte ? await enviarImg(imgNova.arte, 1800) : $('#imArte').value.trim();
-    const estilo = document.querySelector('input[name="imEstilo"]:checked').value;
-    await rpc('guilda_editar', {...sess(), p: {retrato, arte, perfil: {...pf, estilo}}});
+    const pf = perfilDe(p);
+    await rpc('guilda_editar', {...sess(), p: {retrato, arte, perfil: {...pf, estilo: edPf.estilo, zoom: +(+edPf.zoom).toFixed(2), px: Math.round(edPf.px), py: Math.round(edPf.py)}}});
     aviso('Imagens atualizadas.'); carregar();
   } catch (e) { aviso(erroMsg(e), 4000); }
 }
@@ -374,14 +429,24 @@ $('.g-retrato').onclick = editarImagens;
 $('#btImagem').onclick = editarImagens;
 
 // ---------- Personalizar página ----------
+function previaPerfil() {
+  const p = atual, lay = document.querySelector('input[name="peLayout"]:checked').value, fundo = document.querySelector('input[name="peFundo"]:checked').value;
+  $('#g-conteudo').className = 'lay-' + lay + (p.arte ? '' : ' sem-arte');
+  $('#g-ficha').className = 'fundo-' + fundo;
+  const bio = $('#peBio').value; $('.g-bio').hidden = !bio; $('.g-bio').textContent = bio;
+}
+document.querySelectorAll('input[name="peLayout"],input[name="peFundo"]').forEach(r => r.addEventListener('change', previaPerfil));
+$('#peBio').addEventListener('input', previaPerfil);
 $('#btPerfil').onclick = async () => {
   const pf = perfilDe(atual);
+  $('#dPerfil').style.setProperty('--cor-prev', atual.cor);
+  if (!atual.arte) aviso('Dica: ponha uma arte grande em "Imagens" para ver as disposições com arte.', 4500);
   const ok = await abrir('#dPerfil', () => {
     document.querySelector(`input[name="peLayout"][value="${pf.layout}"]`).checked = true;
     document.querySelector(`input[name="peFundo"][value="${pf.fundo}"]`).checked = true;
     $('#peBio').value = pf.bio || '';
   });
-  if (!ok) return;
+  if (!ok) { mostrar(); return; }
   const novo = {...pf, layout: document.querySelector('input[name="peLayout"]:checked').value, fundo: document.querySelector('input[name="peFundo"]:checked').value, bio: $('#peBio').value.slice(0, 1500)};
   try { await rpc('guilda_editar', {...sess(), p: {perfil: novo}}); aviso('Página atualizada.'); carregar(); }
   catch (e) { aviso(erroMsg(e), 4000); }

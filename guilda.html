@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/guilda.css?v=4">
+<link rel="stylesheet" href="css/guilda.css?v=5">
 </head>
 <body class="pg-guilda">
 
@@ -191,8 +191,10 @@
     <label>Item<input id="iNome" maxlength="120" required placeholder="Ex.: Espada longa +1"></label>
     <div class="grade2">
       <label>Quantidade (+ soma, − tira)<input id="iQtd" type="number" value="1" required></label>
-      <label>Nota<input id="iNota" maxlength="200" placeholder="De onde veio"></label>
+      <label>Origem<select id="iOrigem"><option>Missão</option><option>Loja</option><option>Presente</option><option>Saque</option><option>Herança</option><option>Criado</option><option value="__outra">Outra…</option></select></label>
     </div>
+    <label id="iOrigemOutraRot" hidden>Qual origem?<input id="iOrigemOutra" maxlength="40"></label>
+    <label>Nota<input id="iNota" maxlength="200" placeholder="Detalhes: quem deu, onde achou…"></label>
     <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
   </form>
 </dialog>
@@ -235,12 +237,13 @@
     <div class="img-grade">
       <div>
         <p class="rot">Token / retrato (aparece na lista e no topo)</p>
-        <div class="img-prev token-prev"><span></span></div>
+        <div class="ed-token" id="edToken" title="Arraste para centralizar"></div>
+        <div class="ed-zoom"><span>−</span><input id="imZoom" type="range" min="1" max="4" step="0.05" value="1" aria-label="Zoom"><span>+</span><button type="button" id="imReset" class="bt bt-mini">Centralizar</button></div>
+        <p class="dica ed-dica">Arraste a imagem para posicionar o rosto; use o controle para aproximar.</p>
         <label class="bt bt-arquivo">Enviar imagem<input id="imTokenArq" type="file" accept="image/*" hidden></label>
         <label>ou link<input id="imToken" maxlength="500" placeholder="https://…"></label>
-        <p class="rot">Como mostrar</p>
-        <label class="lin"><input type="radio" name="imEstilo" value="moldura" checked> Dentro da moldura redonda</label>
-        <label class="lin"><input type="radio" name="imEstilo" value="token"> Token: fundo transparente, sem moldura</label>
+        <p class="rot">Moldura</p>
+        <div class="opcoes molduras" id="imMolduras"></div>
       </div>
       <div>
         <p class="rot">Arte grande (ao lado da ficha)</p>
@@ -261,16 +264,17 @@
     <h3>Personalizar a página</h3>
     <p class="rot">Disposição</p>
     <div class="opcoes" id="peLayout">
-      <label><input type="radio" name="peLayout" value="direita" checked><span>Arte grande à direita</span></label>
-      <label><input type="radio" name="peLayout" value="banner"><span>Arte como faixa no topo</span></label>
-      <label><input type="radio" name="peLayout" value="compacto"><span>Compacta (sem arte)</span></label>
+      <label><input type="radio" name="peLayout" value="direita" checked><span><i class="mini-lay ml-direita"><b class="c"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="a"></b></i>Arte grande à direita</span></label>
+      <label><input type="radio" name="peLayout" value="banner"><span><i class="mini-lay ml-banner"><b class="a"></b><b class="c"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b></i>Arte como faixa no topo</span></label>
+      <label><input type="radio" name="peLayout" value="compacto"><span><i class="mini-lay ml-compacto"><b class="c"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b></i>Compacta (sem arte)</span></label>
     </div>
     <p class="rot">Fundo</p>
     <div class="opcoes" id="peFundo">
-      <label><input type="radio" name="peFundo" value="escuro" checked><span>Escuro</span></label>
-      <label><input type="radio" name="peFundo" value="pergaminho"><span>Pergaminho</span></label>
-      <label><input type="radio" name="peFundo" value="cor"><span>Na cor do personagem</span></label>
+      <label><input type="radio" name="peFundo" value="escuro" checked><span><i class="mini-fundo mf-escuro"></i>Escuro</span></label>
+      <label><input type="radio" name="peFundo" value="pergaminho"><span><i class="mini-fundo mf-pergaminho"></i>Pergaminho</span></label>
+      <label><input type="radio" name="peFundo" value="cor"><span><i class="mini-fundo mf-cor"></i>Na cor do personagem</span></label>
     </div>
+    <p class="dica">A página atrás desta janela já mostra como vai ficar.</p>
     <label>Apresentação (aparece abaixo do nome)<textarea id="peBio" maxlength="1500" rows="5" placeholder="Quem é o personagem, de onde veio, o que busca…"></textarea></label>
     <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
   </form>
@@ -343,6 +347,6 @@
 
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=2"></script>
-<script src="js/guilda.js?v=3"></script>
+<script src="js/guilda.js?v=4"></script>
 </body>
 </html>
