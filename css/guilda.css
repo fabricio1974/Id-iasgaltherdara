@@ -77,7 +77,12 @@ pre#logTxt{white-space:pre-wrap;background:var(--fundo);border:1px solid var(--l
 .loja-saldo{font-size:14px;color:var(--texto2);margin:0 0 10px}
 .largo{width:100%}
 @media (max-width:760px){
-  #guilda{grid-template-columns:1fr}
+  #guilda{grid-template-columns:minmax(0,1fr)}
+  .g-aba{overflow-x:auto}
+  .tabela{font-size:15px}
+  #g-missoes .tabela th:nth-child(3),#g-missoes .tabela td:nth-child(3){display:none}
+  .g-cab{gap:14px}.g-retrato{width:84px;height:84px;font-size:32px}
+  body.pg-guilda{overflow-x:hidden}
   #g-lista{border-right:none;border-bottom:1px solid var(--linha);max-height:38vh;overflow:auto}
   #g-ficha{padding:16px}
   .g-cartoes{grid-template-columns:repeat(2,1fr)}
