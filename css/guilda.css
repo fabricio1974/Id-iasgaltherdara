@@ -297,7 +297,7 @@ small.plus{display:inline-block;font-size:9px;letter-spacing:.1em;background:var
 .g-livre .g-acoes{margin:0}
 .g-livre .g-abas{max-width:none;margin-top:0}
 .g-livre [data-b="abas"]{overflow-x:auto}
-.g-livre .g-arte{display:block!important;position:static!important;height:100%}
+.g-livre .g-arte{display:block!important;position:relative!important;top:auto!important;height:100%}
 .g-livre .g-arte.lv-sem{display:none!important}
 .g-livre .g-arte .g-arte-q{height:100%}
 .g-livre .g-arte .g-arte-q img{height:100%;max-height:none;object-fit:cover}

@@ -683,7 +683,7 @@ function aplicarLivre(pf) {
   // a arte, no livre, preenche o bloco
   const arteEl = document.querySelector('[data-b="arte"]');
   arteEl.classList.toggle('lv-sem', !atual.arte);
-  if (lv) montarControles();
+  if (lv) queueMicrotask(montarControles); // depois que mostrar() terminar de preencher os blocos
 }
 
 // ---- Edição ----
@@ -733,7 +733,7 @@ function arrastarBloco(alvo, b, tamanho) {
     const grade = $('.g-livre'), larg = (grade.clientWidth - (LV_COLS - 1) * LV_GAP) / LV_COLS + LV_GAP, alt = LV_LIN + LV_GAP;
     const ini = {x: e.clientX, y: e.clientY, bx: b.x, by: b.y, bw: b.w, bh: b.h};
     const el = alvo.closest('[data-b],[data-lv]'); el.classList.add('lv-movendo');
-    alvo.setPointerCapture(e.pointerId);
+    try { alvo.setPointerCapture(e.pointerId); } catch (_) {}
     const mover = ev => {
       const dx = Math.round((ev.clientX - ini.x) / larg), dy = Math.round((ev.clientY - ini.y) / alt);
       if (tamanho) { b.w = Math.max(1, Math.min(LV_COLS - b.x, ini.bw + dx)); b.h = Math.max(1, Math.min(60, ini.bh + dy)); }
@@ -741,8 +741,8 @@ function arrastarBloco(alvo, b, tamanho) {
       posicionar(el, b);
       const guias = grade.querySelector('.lv-guias'); guias.style.gridRow = `1 / span ${fundoDaGrade() + 6}`;
     };
-    const fim = () => { alvo.removeEventListener('pointermove', mover); alvo.removeEventListener('pointerup', fim); alvo.removeEventListener('pointercancel', fim); el.classList.remove('lv-movendo'); };
-    alvo.addEventListener('pointermove', mover); alvo.addEventListener('pointerup', fim); alvo.addEventListener('pointercancel', fim);
+    const fim = () => { window.removeEventListener('pointermove', mover); window.removeEventListener('pointerup', fim); window.removeEventListener('pointercancel', fim); el.classList.remove('lv-movendo'); };
+    window.addEventListener('pointermove', mover); window.addEventListener('pointerup', fim); window.addEventListener('pointercancel', fim);
   });
 }
 function novoBloco(tipo) {
