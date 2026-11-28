@@ -24,7 +24,7 @@ const paraCp = v => Math.round((parseFloat(String(v).replace(',', '.')) || 0) * 
 const dataBR = d => new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('pt-BR');
 
 // ---------- Estado ----------
-let pers = [], saldos = {}, missoes = [], movs = [], inv = [], itens = [], quadro = [], mestres = [];
+let pers = [], saldos = {}, missoes = [], movs = [], inv = [], itens = [], quadro = [], mestres = [], album = [], albumOk = false;
 let vista = 'pers';
 let atual = null;
 const senhas = {};   // senha por personagem, só nesta aba (sessionStorage)
@@ -32,18 +32,21 @@ try { Object.assign(senhas, JSON.parse(sessionStorage.getItem('guilda.senhas') |
 const guardarSenhas = () => { try { sessionStorage.setItem('guilda.senhas', JSON.stringify(senhas)); } catch (e) {} };
 
 async function carregar() {
-  const [a, b, c, d, e, f, g] = await Promise.all([
+  const [a, b, c, d, e, f, g, h] = await Promise.all([
     sb.from('guilda_personagens').select('*').order('nome'),
     sb.from('guilda_saldos').select('*'),
     sb.from('guilda_missoes').select('*').order('data', {ascending: false}).order('criado', {ascending: false}),
     sb.from('guilda_movimentos').select('*').order('criado'),
     sb.from('guilda_inventario').select('*').order('nome'),
     sb.from('guilda_quadro').select('*').order('data', {ascending: false}).order('criado', {ascending: false}),
-    sb.from('guilda_mestres').select('*').order('nome')
+    sb.from('guilda_mestres').select('*').order('nome'),
+    sb.from('guilda_album').select('*').order('criado', {ascending: false})
   ]);
+  // o álbum (h) é opcional: se a tabela ainda não existir, a guilda carrega igual
   const err = [a, b, c, d, e, f, g].find(x => x.error); if (err) { console.error(err.error); aviso('Não foi possível carregar a guilda.'); return; }
   pers = a.data; saldos = {}; b.data.forEach(s => saldos[s.personagem_id] = s);
   missoes = c.data; movs = d.data; inv = e.data; quadro = f.data; mestres = g.data;
+  albumOk = !h.error; album = albumOk ? h.data : [];
   listar(); if (vista === 'quadro') mostrarQuadro();
   if (atual) { atual = pers.find(p => p.id === atual.id) || null; mostrar(); }
   else { const h = decodeURIComponent(location.hash.slice(1)); if (h === 'quadro') trocarVista('quadro'); else { const p = pers.find(x => x.nome === h); if (p) escolher(p); } }
@@ -51,7 +54,8 @@ async function carregar() {
 
 // ---------- Lista ----------
 const perfilDe = p => Object.assign({layout: 'direita', fundo: 'escuro', estilo: 'moldura', bio: '', zoom: 1, px: 50, py: 50,
-  arte_fmt: 'inteira', az: 1, ax: 50, ay: 30, fundo_img: '', fz: 1, fx: 50, fy: 50, fesc: 55, fblur: 0, ffixo: true, fcor: '', fgrad: false, ftexto: 'auto', amescla: false, afade: 0, livre: null}, p.perfil || {});
+  arte_fmt: 'inteira', az: 1, ax: 50, ay: 30, fundo_img: '', fz: 1, fx: 50, fy: 50, fesc: 55, fblur: 0, ffixo: true, fcor: '', fgrad: false, ftexto: 'auto', amescla: false, afade: 0, livre: null,
+  cx: 'padrao', cantos: 'retos', borda: 'fina', cxcor: '', cxop: null, cxsombra: false, dest: '', fonteT: '', fonteX: '', album_modo: 'diario', album_tit: ''}, p.perfil || {});
 // Recorte com zoom e posição (mesma lógica do token)
 const corte = (z, x, y) => `object-position:${+x}% ${+y}%;transform:scale(${Math.max(1, +z || 1)});transform-origin:${+x}% ${+y}%`;
 const FORMATOS = {retrato: '3/4', alta: '2/3', quadrada: '1/1'};
@@ -115,6 +119,148 @@ function aplicarFundo(pf) {
   fd.querySelector('i').style.opacity = (+pf.fesc) / 100;
   fd.classList.toggle('fixo', pf.ffixo !== false);
 }
+// ---------- Caixas, destaque e letras ----------
+const FONTES = {fell: "'IM Fell English', Georgia, serif", uncial: "'Uncial Antiqua', Georgia, serif", mincho: "'Shippori Mincho', Georgia, serif",
+  cormorant: "'Cormorant Garamond', Georgia, serif", pirata: "'Pirata One', Georgia, serif", marck: "'Marck Script', cursive", lora: "'Lora', Georgia, serif"};
+const CX_OP = {solida: 92, vidro: 42, contorno: 0, pergaminho: 94, papel: 96, sem: 0};
+function aplicarCaixas(pf) {
+  const fi = $('#g-ficha'), s = fi.style, cx = pf.cx || 'padrao';
+  ['--cx-cor', '--cx-pct', '--cx-raio', '--cx-borda', '--cx-sombra', '--ouro', '--ouro2', '--ouro-esc', '--titulo', '--serif'].forEach(v => s.removeProperty(v));
+  fi.classList.remove('cx-on', 'cx-chanfro', 'cx-lateral'); delete fi.dataset.cx;
+  if (cx !== 'padrao') {
+    fi.classList.add('cx-on'); fi.dataset.cx = cx;
+    if (pf.cxcor) s.setProperty('--cx-cor', pf.cxcor);
+    s.setProperty('--cx-pct', (pf.cxop == null ? CX_OP[cx] : +pf.cxop) + '%');
+    s.setProperty('--cx-raio', {retos: '0', suaves: '8px', redondos: '18px', chanfro: '0'}[pf.cantos] || '0');
+    s.setProperty('--cx-borda', {fina: '1px solid var(--linha)', dourada: '1px solid var(--ouro)', dupla: '3px double var(--ouro-esc)', lateral: '0 solid transparent', nenhuma: '0 solid transparent'}[pf.borda] || '1px solid var(--linha)');
+    s.setProperty('--cx-sombra', pf.cxsombra ? 'var(--sombra)' : 'none');
+    fi.classList.toggle('cx-chanfro', pf.cantos === 'chanfro'); fi.classList.toggle('cx-lateral', pf.borda === 'lateral');
+  }
+  if (/^#[0-9a-f]{6}$/i.test(pf.dest || '')) {
+    const claro = fi.classList.contains('tema-claro');
+    s.setProperty('--ouro', pf.dest);
+    s.setProperty('--ouro2', `color-mix(in srgb, ${pf.dest} 70%, ${claro ? '#000' : '#fff'})`);
+    s.setProperty('--ouro-esc', `color-mix(in srgb, ${pf.dest} 65%, ${claro ? '#fff' : '#000'})`);
+  }
+  if (FONTES[pf.fonteT]) s.setProperty('--titulo', FONTES[pf.fonteT]);
+  if (FONTES[pf.fonteX]) s.setProperty('--serif', FONTES[pf.fonteX]);
+}
+
+// ---------- Álbum ----------
+const textoHtml = t => linkarNomes(t || '').replace(/\n/g, '<br>');
+let fotos = [], fotoI = 0;
+function abrirFoto(lista, i) {
+  fotos = lista; fotoI = i; verFoto();
+  const d = $('#dFoto'); if (!d.open) d.showModal();
+}
+function verFoto() {
+  const f = fotos[fotoI]; if (!f) return;
+  $('#fImg').src = f.src; $('#fLeg').innerHTML = f.leg ? esc(f.leg) + (fotos.length > 1 ? ` <small>${fotoI + 1}/${fotos.length}</small>` : '') : (fotos.length > 1 ? `<small>${fotoI + 1}/${fotos.length}</small>` : '');
+  document.querySelectorAll('#dFoto .foto-nav').forEach(b => b.hidden = fotos.length < 2);
+}
+$('#dFoto .foto-ant').onclick = () => { fotoI = (fotoI - 1 + fotos.length) % fotos.length; verFoto(); };
+$('#dFoto .foto-prox').onclick = () => { fotoI = (fotoI + 1) % fotos.length; verFoto(); };
+$('#dFoto').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') $('#dFoto .foto-ant').click(); if (e.key === 'ArrowRight') $('#dFoto .foto-prox').click(); });
+$('#dFoto').addEventListener('click', e => { if (e.target.id === 'dFoto') $('#dFoto').close(); });
+function imgsHtml(post) {
+  const im = post.imagens || [], n = Math.min(im.length, 5);
+  if (!im.length) return '';
+  return `<div class="al-imgs n${n}">${im.slice(0, 5).map((s, i) => `<button type="button" class="al-img" data-post="${esc(post.id)}" data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer">${i === 4 && im.length > 5 ? `<b class="al-mais">+${im.length - 5}</b>` : ''}</button>`).join('')}</div>`;
+}
+function acoesPost(post) {
+  if (!logado()) return '';
+  return `<div class="al-acoes"><button type="button" class="bt bt-mini" data-al="copiar" data-post="${esc(post.id)}" title="Copia o texto pronto para colar no canal de álbuns">Copiar para o Discord</button><button type="button" class="bt bt-mini" data-al="editar" data-post="${esc(post.id)}">Editar</button><button type="button" class="bt-x" data-al="apagar" data-post="${esc(post.id)}" title="Apagar entrada">✕</button></div>`;
+}
+function mostrarAlbum(pf) {
+  const sec = $('#g-album'), modo = pf.album_modo || 'diario';
+  const posts = album.filter(x => x.personagem_id === atual.id);
+  sec.hidden = !albumOk || modo === 'oculto' || (!posts.length && !logado());
+  if (sec.hidden) return;
+  sec.dataset.modo = modo;
+  $('#alTitulo').textContent = pf.album_tit || 'Álbum';
+  $('#alConta').textContent = posts.length ? `${posts.length} ${posts.length === 1 ? 'entrada' : 'entradas'}` : '';
+  $('#btAlbumNovo').hidden = !logado();
+  const L = $('#alLista');
+  if (!posts.length) { L.innerHTML = '<p class="dica al-vazio">Nenhuma entrada ainda. Use "＋ Nova entrada" para guardar imagens e o que aconteceu.</p>'; return; }
+  const meta = p => `<span class="al-meta">${p.data_jogo ? `<b>${esc(p.data_jogo)}</b> · ` : ''}${dataBR(p.criado)}</span>`;
+  if (modo === 'galeria') {
+    L.innerHTML = `<div class="al-mosaico">${posts.map(p => (p.imagens || []).length
+      ? (p.imagens.map((s, i) => `<button type="button" class="al-img al-tile" data-post="${esc(p.id)}" data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer">${i === 0 && p.titulo ? `<span class="al-tile-leg">${esc(p.titulo)}</span>` : ''}</button>`).join(''))
+      : `<div class="al-tile al-tile-txt"><b>${esc(p.titulo)}</b><p>${textoHtml((p.texto || '').slice(0, 280))}${(p.texto || '').length > 280 ? '…' : ''}</p></div>`).join('')}</div>`
+      + (logado() ? `<details class="al-gerir"><summary>Gerenciar entradas</summary>${posts.map(p => `<div class="al-gerir-l"><span>${esc(p.titulo || '(sem título)')}</span>${acoesPost(p)}</div>`).join('')}</details>` : '');
+  } else if (modo === 'linha') {
+    L.innerHTML = `<ol class="al-linha">${posts.map(p => `<li class="al-post"><i class="al-ponto"></i>${meta(p)}${p.titulo ? `<h3>${esc(p.titulo)}</h3>` : ''}${imgsHtml(p)}${p.texto ? `<p class="al-texto">${textoHtml(p.texto)}</p>` : ''}${acoesPost(p)}</li>`).join('')}</ol>`;
+  } else {
+    L.innerHTML = posts.map(p => `<article class="al-post">${p.titulo ? `<h3>${esc(p.titulo)}</h3>` : ''}${meta(p)}${imgsHtml(p)}${p.texto ? `<p class="al-texto">${textoHtml(p.texto)}</p>` : ''}${acoesPost(p)}</article>`).join('');
+  }
+}
+$('#alLista').addEventListener('click', async e => {
+  const im = e.target.closest('.al-img');
+  if (im) {
+    const posts = album.filter(x => x.personagem_id === atual.id), lista = [];
+    let ini = 0;
+    posts.forEach(p => (p.imagens || []).forEach((s, i) => { if (p.id === im.dataset.post && i === +im.dataset.i) ini = lista.length; lista.push({src: s, leg: p.titulo}); }));
+    abrirFoto(lista, ini); return;
+  }
+  const b = e.target.closest('[data-al]'); if (!b) return;
+  const post = album.find(x => x.id === b.dataset.post); if (!post) return;
+  if (b.dataset.al === 'editar') editarPost(post);
+  else if (b.dataset.al === 'apagar') {
+    if (!confirm('Apagar esta entrada do álbum? Isso não tem volta.')) return;
+    try { await rpc('guilda_album_apagar', {...sess(), p_post: post.id}); aviso('Entrada apagada.'); carregar(); } catch (er) { aviso(erroMsg(er), 4000); }
+  } else if (b.dataset.al === 'copiar') {
+    const txt = [`**📜 ${atual.nome}${post.titulo ? ' — ' + post.titulo : ''}**`, post.data_jogo ? `*${post.data_jogo}*` : '', post.texto || '', ...(post.imagens || []).map(s => new URL(s, location.href).href)].filter(Boolean).join('\n');
+    try { await navigator.clipboard.writeText(txt); aviso('Copiado! Cole no canal de álbuns do Discord.'); }
+    catch (er) { prompt('Copie o texto:', txt); }
+  }
+});
+// ---- editor de entrada ----
+let aImgs = [];
+function verAImgs() {
+  const box = $('#aImgs');
+  box.innerHTML = aImgs.length ? aImgs.map((x, i) => `<figure><img src="${esc(x.url || x.src)}" alt="" referrerpolicy="no-referrer"><span><button type="button" data-m="-1" data-i="${i}" title="Mover para a esquerda">←</button><button type="button" data-m="1" data-i="${i}" title="Mover para a direita">→</button><button type="button" data-m="x" data-i="${i}" title="Tirar">✕</button></span></figure>`).join('') : '<p class="dica">Sem imagens.</p>';
+}
+$('#aImgs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-m]'); if (!b) return;
+  const i = +b.dataset.i;
+  if (b.dataset.m === 'x') { const [r] = aImgs.splice(i, 1); if (r.url) URL.revokeObjectURL(r.url); }
+  else { const k = i + +b.dataset.m; if (k >= 0 && k < aImgs.length) [aImgs[i], aImgs[k]] = [aImgs[k], aImgs[i]]; }
+  verAImgs();
+});
+$('#aArq').onchange = e => {
+  [...e.target.files].forEach(f => { if (aImgs.length < 8) aImgs.push({file: f, url: URL.createObjectURL(f)}); });
+  if (e.target.files.length && aImgs.length >= 8) aviso('Máximo de 8 imagens por entrada.', 3000);
+  e.target.value = ''; verAImgs();
+};
+$('#aLink').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return; e.preventDefault();
+  const v = e.target.value.trim(); if (!/^https:\/\//.test(v)) { aviso('Cole um link que comece com https://', 3000); return; }
+  if (aImgs.length >= 8) { aviso('Máximo de 8 imagens por entrada.', 3000); return; }
+  aImgs.push({src: v}); e.target.value = ''; verAImgs();
+});
+$('#aTexto').addEventListener('input', e => { $('#aConta').textContent = e.target.value.length; });
+async function editarPost(post) {
+  if (!logado()) return;
+  aImgs = (post && post.imagens || []).map(s => ({src: s}));
+  const ok = await abrir('#dAlbum', () => {
+    $('#aTitulo').textContent = post ? 'Editar entrada do álbum' : 'Nova entrada no álbum';
+    $('#aTit').value = post ? post.titulo : ''; $('#aData').value = post ? post.data_jogo : '';
+    $('#aTexto').value = post ? post.texto : ''; $('#aConta').textContent = $('#aTexto').value.length; $('#aLink').value = '';
+    verAImgs();
+  });
+  if (!ok) { aImgs.forEach(x => x.url && URL.revokeObjectURL(x.url)); return; }
+  try {
+    const urls = [];
+    for (const [i, x] of aImgs.entries()) {
+      if (x.file) { aviso(`Enviando imagem ${i + 1} de ${aImgs.length}…`, 20000); urls.push(await enviarImg(x.file, 1800)); URL.revokeObjectURL(x.url); }
+      else urls.push(x.src);
+    }
+    await rpc('guilda_album_salvar', {...sess(), p_post: post ? post.id : null, p_titulo: $('#aTit').value, p_texto: $('#aTexto').value, p_imagens: urls, p_data: $('#aData').value});
+    aviso(post ? 'Entrada atualizada.' : 'Entrada adicionada ao álbum.'); carregar();
+  } catch (e) { aviso(/guilda_album/.test(e.message || '') && /schema cache|does not exist/.test(e.message || '') ? 'O álbum ainda está sendo ativado no banco. Tente mais tarde.' : erroMsg(e), 5000); }
+}
+$('#btAlbumNovo').onclick = () => editarPost(null);
+
 function mostrar() {
   if (vista === 'quadro') return;
   if (!atual) { aplicarFundo(null); $('#g-vazio').hidden = false; $('#g-conteudo').hidden = true; return; }
@@ -137,6 +283,7 @@ function mostrar() {
   aplicarFundo(pf);
   if (lv && lv.id !== p.id) sairLivre();
   aplicarLivre(lv ? {...pf, layout: 'livre', livre: {blocos: lv.blocos}} : pf);
+  aplicarCaixas(pf); mostrarAlbum(pf);
   $('.g-bio').hidden = !pf.bio; $('.g-bio').textContent = pf.bio;
   $('.g-jogador').textContent = p.jogador ? 'Jogador: ' + p.jogador : '';
   $('.g-nome').textContent = p.nome;
@@ -626,15 +773,44 @@ $('.g-retrato').onclick = editarImagens;
 $('#btImagem').onclick = editarImagens;
 
 // ---------- Personalizar página ----------
+const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+function lerPerfilDialog() {
+  const cx = radio('peCaixa') || 'padrao';
+  const op = $('#peCxOp').dataset.mexido ? +$('#peCxOp').value : null;
+  return {fundo: radio('peFundo'), bio: $('#peBio').value.slice(0, 1500), cx, cantos: radio('peCantos') || 'retos', borda: radio('peBorda') || 'fina',
+    cxcor: $('#peCxCorUsar').checked ? $('#peCxCor').value : '', cxop: op, cxsombra: $('#peCxSombra').checked,
+    dest: $('#peDestaqueUsar').checked ? $('#peDestaque').value : '', fonteT: $('#peFonteT').value, fonteX: $('#peFonteX').value,
+    album_modo: radio('peAlbum') || 'diario', album_tit: $('#peAlbumTit').value.trim().slice(0, 60)};
+}
 function previaPerfil() {
   // mostra a escolha na própria página, sem salvar
-  const lay = document.querySelector('input[name="peLayout"]:checked').value, fundo = document.querySelector('input[name="peFundo"]:checked').value;
+  const lay = radio('peLayout');
   $('#peLivreDica').hidden = lay !== 'livre';
+  const d = lerPerfilDialog();
+  $('#peCxOpV').textContent = d.cxop == null ? 'automática' : d.cxop + '%';
   const salvo = atual.perfil, pf = perfilDe(atual);
-  atual.perfil = {...pf, layout: lay === 'livre' && !(pf.livre && pf.livre.blocos) ? pf.layout : lay, fundo, bio: $('#peBio').value};
+  atual.perfil = {...pf, ...d, layout: lay === 'livre' && !(pf.livre && pf.livre.blocos) ? pf.layout : lay};
   mostrar(); atual.perfil = salvo;
 }
-document.querySelectorAll('input[name="peLayout"],input[name="peFundo"]').forEach(r => r.addEventListener('change', previaPerfil));
+document.querySelectorAll('.pe-abas button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.pe-abas button').forEach(x => x.classList.toggle('ativa', x === b));
+  document.querySelectorAll('.pe-sec').forEach(s => s.classList.toggle('ativa', s.dataset.pe === b.dataset.pe));
+});
+document.querySelectorAll('#dPerfil input[type=radio], #dPerfil input[type=checkbox], #dPerfil select').forEach(el => el.addEventListener('change', previaPerfil));
+['#peCxCor', '#peDestaque'].forEach(s => $(s).addEventListener('input', () => { $(s + 'Usar').checked = true; previaPerfil(); }));
+$('#peCxOp').addEventListener('input', e => { e.target.dataset.mexido = '1'; previaPerfil(); });
+$('#peAlbumTit').addEventListener('input', previaPerfil);
+async function paletaDestaque() {
+  const box = $('#peDestPaleta'); box.innerHTML = '';
+  const fontes = [atual.retrato, atual.arte, perfilDe(atual).fundo_img].filter(Boolean), vistos = new Set();
+  for (const src of fontes) {
+    const im = await carregarImgCors(src); if (!im) continue;
+    const {d} = lerPixels(im, 48, 48); if (!d) continue;
+    dominantes(d, 6).forEach(c => { if (vistos.has(c)) return; vistos.add(c);
+      const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.title = c;
+      b.onclick = () => { $('#peDestaque').value = c; $('#peDestaqueUsar').checked = true; previaPerfil(); }; box.appendChild(b); });
+  }
+}
 $('#peBio').addEventListener('input', previaPerfil);
 $('#peLivreAbrir').onclick = () => { $('#dPerfil').close('cancel'); setTimeout(entrarLivre, 50); };
 $('#btPerfil').onclick = async () => {
@@ -646,15 +822,25 @@ $('#btPerfil').onclick = async () => {
     $('#peLivreDica').hidden = pf.layout !== 'livre';
     document.querySelector(`input[name="peFundo"][value="${pf.fundo}"]`).checked = true;
     $('#peBio').value = pf.bio || '';
+    const marca = (n, v) => { const r = document.querySelector(`input[name="${n}"][value="${v}"]`); if (r) r.checked = true; };
+    marca('peCaixa', pf.cx || 'padrao'); marca('peCantos', pf.cantos || 'retos'); marca('peBorda', pf.borda || 'fina'); marca('peAlbum', pf.album_modo || 'diario');
+    $('#peCxCorUsar').checked = !!pf.cxcor; if (pf.cxcor) $('#peCxCor').value = pf.cxcor;
+    const op = $('#peCxOp'); delete op.dataset.mexido; op.value = pf.cxop == null ? 85 : pf.cxop; if (pf.cxop != null) op.dataset.mexido = '1';
+    $('#peCxOpV').textContent = pf.cxop == null ? 'automática' : pf.cxop + '%';
+    $('#peCxSombra').checked = !!pf.cxsombra;
+    $('#peDestaqueUsar').checked = !!pf.dest; if (pf.dest) $('#peDestaque').value = pf.dest;
+    $('#peFonteT').value = pf.fonteT || ''; $('#peFonteX').value = pf.fonteX || ''; $('#peAlbumTit').value = pf.album_tit || '';
+    document.querySelector('.pe-abas button').click();
+    paletaDestaque();
   });
   if (!ok) { mostrar(); return; }
   const lay = document.querySelector('input[name="peLayout"]:checked').value;
   if (lay === 'livre' && !(pf.livre && pf.livre.blocos)) {
     // primeira vez: entra direto no editor, já com fundo e apresentação escolhidos
-    atual.perfil = {...pf, fundo: document.querySelector('input[name="peFundo"]:checked').value, bio: $('#peBio').value.slice(0, 1500)};
+    atual.perfil = {...pf, ...lerPerfilDialog()};
     entrarLivre(); aviso('Monte a página e clique em "Salvar layout".', 4500); return;
   }
-  const novo = {...pf, layout: lay, fundo: document.querySelector('input[name="peFundo"]:checked').value, bio: $('#peBio').value.slice(0, 1500)};
+  const novo = {...pf, ...lerPerfilDialog(), layout: lay};
   try { await rpc('guilda_editar', {...sess(), p: {perfil: novo}}); aviso('Página atualizada.'); carregar(); }
   catch (e) { aviso(erroMsg(e), 4000); }
 };
@@ -716,7 +902,11 @@ function aplicarLivre(pf) {
   const usados = new Set();
   blocos.forEach(b => {
     let el;
-    if (FIXOS[b.b]) { el = document.querySelector(`[data-b="${b.b}"]`); usados.add(b.b); }
+    if (FIXOS[b.b]) {
+      el = document.querySelector(`[data-b="${b.b}"]`); usados.add(b.b);
+      el.classList.remove('est-nada', 'est-cartao', 'est-ouro', 'est-pergaminho', 'est-vidro', 'lv-fixo-est');
+      if (b.estilo && b.estilo !== 'herdar') el.classList.add('est-' + b.estilo, 'lv-fixo-est');
+    }
     else el = blocoExtraEl(b);
     posicionar(el, b); grade.appendChild(el);
   });
@@ -757,7 +947,7 @@ function montarControles() {
     if (!el) return;
     const c = document.createElement('div'); c.className = 'lv-ctrl';
     const nome = FIXOS[b.b] || (b.b === 'img' ? 'Imagem' : 'Texto');
-    c.innerHTML = `<span class="lv-nome">${esc(nome)}</span><span class="lv-bts">${FIXOS[b.b] ? '' : '<button type="button" data-a="cfg" title="Configurar">⚙</button>'}<button type="button" data-a="frente" title="Trazer para a frente">⤒</button>${FIXOS_OBRIG.includes(b.b) ? '' : '<button type="button" data-a="tirar" title="Tirar da página">✕</button>'}</span><span class="lv-tam" title="Arraste para mudar o tamanho">◢</span>`;
+    c.innerHTML = `<span class="lv-nome">${esc(nome)}</span><span class="lv-bts"><button type="button" data-a="cfg" title="${FIXOS[b.b] ? 'Estilo do bloco' : 'Configurar'}">⚙</button><button type="button" data-a="frente" title="Trazer para a frente">⤒</button>${FIXOS_OBRIG.includes(b.b) ? '' : '<button type="button" data-a="tirar" title="Tirar da página">✕</button>'}</span><span class="lv-tam" title="Arraste para mudar o tamanho">◢</span>`;
     el.appendChild(c);
     c.querySelector('[data-a="frente"]').onclick = () => { lv.blocos.splice(lv.blocos.indexOf(b), 1); lv.blocos.push(b); mostrar(); };
     const t = c.querySelector('[data-a="tirar"]'); if (t) t.onclick = () => { lv.blocos.splice(lv.blocos.indexOf(b), 1); mostrar(); };
@@ -830,16 +1020,17 @@ document.querySelectorAll('input[name="bAjuste"]').forEach(r => r.onchange = () 
 })();
 async function configurarBloco(b, novo = false) {
   edB = {...b}; bArqNovo = null;
-  const d = $('#dBloco'), img = b.b === 'img';
-  d.classList.toggle('modo-img', img); d.classList.toggle('modo-txt', !img);
+  const d = $('#dBloco'), fixo = !!FIXOS[b.b], img = b.b === 'img';
+  d.classList.toggle('modo-img', img); d.classList.toggle('modo-txt', b.b === 'txt'); d.classList.toggle('modo-fixo', fixo);
   const ok = await abrir('#dBloco', () => {
-    $('#bTitulo').textContent = img ? 'Bloco de imagem' : 'Bloco de texto';
-    document.querySelectorAll('input[name="bEstilo"]').forEach(r => r.checked = r.value === (b.estilo || 'nada'));
+    $('#bTitulo').textContent = fixo ? 'Estilo do bloco: ' + FIXOS[b.b] : img ? 'Bloco de imagem' : 'Bloco de texto';
+    document.querySelectorAll('input[name="bEstilo"]').forEach(r => r.checked = r.value === (b.estilo || (fixo ? 'herdar' : 'nada')));
     if (img) { $('#bLink').value = b.src || ''; $('#bArq').value = ''; $('#bLegenda').value = b.legenda || ''; document.querySelectorAll('input[name="bAjuste"]').forEach(r => r.checked = r.value === (b.ajuste || 'cobrir')); prevBloco(); }
     else { $('#bTit').value = b.tit || ''; $('#bTexto').value = b.texto || ''; document.querySelectorAll('input[name="bAlinha"]').forEach(r => r.checked = r.value === (b.alinha || 'left')); }
   });
   if (!ok || !lv) { if (novo && lv) { lv.blocos.splice(lv.blocos.indexOf(b), 1); mostrar(); } return; }
   const estilo = (document.querySelector('input[name="bEstilo"]:checked') || {}).value || 'nada';
+  if (fixo) { b.estilo = estilo; mostrar(); return; }
   if (img) {
     let src = $('#bLink').value.trim();
     if (bArqNovo) { try { aviso('Enviando imagem…', 8000); src = await enviarImg(bArqNovo, 1600); aviso('Imagem enviada.'); } catch (e) { aviso(erroMsg(e), 4000); return; } }
@@ -1014,12 +1205,14 @@ $('#lConfirmar').onclick = async () => {
 
 // ---------- Tempo real ----------
 let t;
-sb.channel('guilda')
+const canal = sb.channel('guilda')
   .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_movimentos'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); })
   .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_personagens'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); })
   .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_inventario'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); })
-  .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_quadro'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); })
-  .subscribe();
+  .on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_quadro'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); });
 
-carregar();
+carregar().then(() => {
+  if (albumOk) canal.on('postgres_changes', {event: '*', schema: 'public', table: 'guilda_album'}, () => { clearTimeout(t); t = setTimeout(carregar, 300); });
+  canal.subscribe();
+});
 })();

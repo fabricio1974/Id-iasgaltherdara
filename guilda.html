@@ -6,9 +6,9 @@
 <title>Guilda · Galtherdara</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&family=Shippori+Mincho:wght@500;700&family=Pirata+One&family=Marck+Script&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/guilda.css?v=11">
+<link rel="stylesheet" href="css/guilda.css?v=12">
 </head>
 <body class="pg-guilda">
 
@@ -98,6 +98,10 @@
      </div>
      <div class="g-livre" hidden><div class="lv-guias" aria-hidden="true"></div></div>
      <div class="g-guardado" hidden></div>
+     <section class="g-album" id="g-album" hidden>
+       <div class="al-cab"><h2 id="alTitulo">Álbum</h2><span class="al-conta" id="alConta"></span><span class="lv-esp"></span><button type="button" id="btAlbumNovo" class="bt bt-mini bt-ouro" hidden>＋ Nova entrada</button></div>
+       <div id="alLista" class="al-lista"></div>
+     </section>
     </div>
 
     <!-- Quadro de missões -->
@@ -352,6 +356,12 @@
 <dialog id="dPerfil">
   <form method="dialog">
     <h3>Personalizar a página</h3>
+    <div class="im-abas pe-abas" role="tablist">
+      <button type="button" class="ativa" data-pe="pagina">Página</button>
+      <button type="button" data-pe="caixas">Caixas e letras</button>
+      <button type="button" data-pe="album">Álbum</button>
+    </div>
+    <section class="pe-sec ativa" data-pe="pagina">
     <p class="rot">Disposição</p>
     <div class="opcoes" id="peLayout">
       <label><input type="radio" name="peLayout" value="direita" checked><span><i class="mini-lay ml-direita"><b class="c"></b><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="a"></b></i>Arte grande à direita</span></label>
@@ -369,7 +379,120 @@
     <p class="dica">Quer uma imagem como plano de fundo? Use <b>Imagens → Plano de fundo</b>; ela fica por cima destas cores.</p>
     <p class="dica">A página atrás desta janela já mostra como vai ficar.</p>
     <label>Apresentação (aparece abaixo do nome)<textarea id="peBio" maxlength="1500" rows="5" placeholder="Quem é o personagem, de onde veio, o que busca…"></textarea></label>
+    </section>
+
+    <section class="pe-sec" data-pe="caixas">
+      <p class="rot">Caixas (saldos, ações, abas, apresentação, álbum)</p>
+      <div class="opcoes cx-opcoes" id="peCaixa">
+        <label><input type="radio" name="peCaixa" value="padrao"><span><i class="mini-cx cx-m-padrao"></i>Padrão</span></label>
+        <label><input type="radio" name="peCaixa" value="solida"><span><i class="mini-cx cx-m-solida"></i>Sólida</span></label>
+        <label><input type="radio" name="peCaixa" value="vidro"><span><i class="mini-cx cx-m-vidro"></i>Vidro</span></label>
+        <label><input type="radio" name="peCaixa" value="contorno"><span><i class="mini-cx cx-m-contorno"></i>Só contorno</span></label>
+        <label><input type="radio" name="peCaixa" value="pergaminho"><span><i class="mini-cx cx-m-pergaminho"></i>Pergaminho</span></label>
+        <label><input type="radio" name="peCaixa" value="papel"><span><i class="mini-cx cx-m-papel"></i>Papel</span></label>
+        <label><input type="radio" name="peCaixa" value="sem"><span><i class="mini-cx cx-m-sem"></i>Sem caixa</span></label>
+      </div>
+      <div class="pe-duas">
+        <div>
+          <p class="rot">Cantos</p>
+          <div class="opcoes" id="peCantos">
+            <label><input type="radio" name="peCantos" value="retos"><span>Retos</span></label>
+            <label><input type="radio" name="peCantos" value="suaves"><span>Suaves</span></label>
+            <label><input type="radio" name="peCantos" value="redondos"><span>Redondos</span></label>
+            <label><input type="radio" name="peCantos" value="chanfro"><span>Chanfrados</span></label>
+          </div>
+        </div>
+        <div>
+          <p class="rot">Borda</p>
+          <div class="opcoes" id="peBorda">
+            <label><input type="radio" name="peBorda" value="fina"><span>Fina</span></label>
+            <label><input type="radio" name="peBorda" value="dourada"><span>Dourada</span></label>
+            <label><input type="radio" name="peBorda" value="dupla"><span>Dupla</span></label>
+            <label><input type="radio" name="peBorda" value="lateral"><span>Só à esquerda</span></label>
+            <label><input type="radio" name="peBorda" value="nenhuma"><span>Nenhuma</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="pe-duas">
+        <div>
+          <p class="rot">Cor das caixas</p>
+          <div class="cb-linha"><input type="color" id="peCxCor" value="#1f1b14"><label class="check"><input type="checkbox" id="peCxCorUsar"> Usar esta cor</label></div>
+          <label class="faixa">Transparência <output id="peCxOpV">—</output><input id="peCxOp" type="range" min="0" max="100" step="5" value="85"></label>
+          <label class="check"><input type="checkbox" id="peCxSombra"> Sombra</label>
+        </div>
+        <div>
+          <p class="rot">Cor de destaque (títulos, valores, bordas)</p>
+          <div class="cb-linha"><input type="color" id="peDestaque" value="#c9a45c"><label class="check"><input type="checkbox" id="peDestaqueUsar"> Usar esta cor</label></div>
+          <div class="cb-paleta" id="peDestPaleta" title="Cores das imagens do perfil"></div>
+        </div>
+      </div>
+      <div class="pe-duas">
+        <div>
+          <p class="rot">Letra dos títulos</p>
+          <select id="peFonteT">
+            <option value="">Cinzel (padrão)</option>
+            <option value="fell">IM Fell (livro antigo)</option>
+            <option value="uncial">Uncial (celta)</option>
+            <option value="mincho">Shippori Mincho (oriental)</option>
+            <option value="cormorant">Cormorant (elegante)</option>
+            <option value="pirata">Pirata One (gótica)</option>
+            <option value="marck">Marck Script (manuscrita)</option>
+          </select>
+        </div>
+        <div>
+          <p class="rot">Letra do texto</p>
+          <select id="peFonteX">
+            <option value="">EB Garamond (padrão)</option>
+            <option value="cormorant">Cormorant</option>
+            <option value="mincho">Shippori Mincho</option>
+            <option value="fell">IM Fell</option>
+            <option value="lora">Lora</option>
+          </select>
+        </div>
+      </div>
+      <p class="dica">No layout livre, cada bloco também pode ter estilo próprio (botão ⚙ do bloco).</p>
+    </section>
+
+    <section class="pe-sec" data-pe="album">
+      <p class="rot">Como mostrar o álbum</p>
+      <div class="opcoes" id="peAlbum">
+        <label><input type="radio" name="peAlbum" value="diario"><span><i class="mini-al al-m-diario"></i>Diário (relatos com fotos)</span></label>
+        <label><input type="radio" name="peAlbum" value="galeria"><span><i class="mini-al al-m-galeria"></i>Galeria (mosaico de fotos)</span></label>
+        <label><input type="radio" name="peAlbum" value="linha"><span><i class="mini-al al-m-linha"></i>Linha do tempo</span></label>
+        <label><input type="radio" name="peAlbum" value="oculto"><span><i class="mini-al al-m-oculto"></i>Esconder álbum</span></label>
+      </div>
+      <label>Título da seção<input id="peAlbumTit" maxlength="60" placeholder="Álbum"></label>
+    </section>
     <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
+  </form>
+</dialog>
+
+<!-- Entrada do álbum -->
+<dialog id="dAlbum">
+  <form method="dialog">
+    <h3 id="aTitulo">Nova entrada no álbum</h3>
+    <label>Título<input id="aTit" maxlength="120" placeholder="O que aconteceu"></label>
+    <label>Quando (no jogo)<input id="aData" maxlength="60" placeholder="ex.: após a missão em Arthrolatt, inverno"></label>
+    <p class="rot">Imagens (até 8)</p>
+    <div class="al-ed-imgs" id="aImgs"></div>
+    <div class="cb-linha">
+      <label class="bt bt-arquivo bt-mini">Enviar imagens<input id="aArq" type="file" accept="image/*" multiple hidden></label>
+      <input id="aLink" maxlength="500" placeholder="ou cole um link de imagem e tecle Enter" class="al-link">
+    </div>
+    <label>Relato<textarea id="aTexto" maxlength="4000" rows="8" placeholder="Conte o que aconteceu. Nomes de personagens viram links."></textarea></label>
+    <p class="dica"><span id="aConta">0</span>/4000 · Depois de salvar, use "Copiar para o Discord" na entrada para mandar no canal de álbuns.</p>
+    <menu><button value="cancel" class="bt" formnovalidate>Cancelar</button><button value="ok" class="bt bt-ouro">Salvar</button></menu>
+  </form>
+</dialog>
+
+<!-- Foto ampliada -->
+<dialog id="dFoto" class="d-foto">
+  <form method="dialog">
+    <button value="cancel" class="foto-x" aria-label="Fechar">✕</button>
+    <button type="button" class="foto-nav foto-ant" aria-label="Anterior">‹</button>
+    <img id="fImg" alt="" referrerpolicy="no-referrer">
+    <button type="button" class="foto-nav foto-prox" aria-label="Próxima">›</button>
+    <p id="fLeg"></p>
   </form>
 </dialog>
 
@@ -401,7 +524,9 @@
     </div>
     <p class="rot">Estilo do bloco</p>
     <div class="opcoes" id="bEstilo">
+      <label class="so-fixo"><input type="radio" name="bEstilo" value="herdar"><span>Como as outras caixas</span></label>
       <label><input type="radio" name="bEstilo" value="nada"><span>Sem fundo</span></label>
+      <label><input type="radio" name="bEstilo" value="vidro"><span>Vidro</span></label>
       <label><input type="radio" name="bEstilo" value="cartao"><span>Cartão</span></label>
       <label><input type="radio" name="bEstilo" value="ouro"><span>Moldura dourada</span></label>
       <label><input type="radio" name="bEstilo" value="pergaminho"><span>Pergaminho</span></label>
@@ -478,6 +603,6 @@
 
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=2"></script>
-<script src="js/guilda.js?v=9"></script>
+<script src="js/guilda.js?v=10"></script>
 </body>
 </html>
