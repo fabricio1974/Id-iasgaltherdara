@@ -8,7 +8,7 @@ const cfg = window.GALTHERDARA || {};
 const sb = supabase.createClient(cfg.url, cfg.chave, {auth: {persistSession: false}});
 
 function aviso(txt, ms = 2800) { const a = $('#aviso'); a.textContent = txt; a.classList.add('mostra'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('mostra'), ms); }
-const erroMsg = e => { const m = (e && (e.message || e.details)) || ''; if (/senha incorreta/.test(m)) return 'Senha incorreta.'; if (/saldo insuficiente/.test(m)) return 'Saldo insuficiente.'; if (/duplicate key|guilda_personagens_nome/.test(m)) return 'Já existe um personagem com esse nome.'; if (/senha curta/.test(m)) return 'A senha precisa ter pelo menos 4 caracteres.'; if (/fora do inventário/.test(m)) return m.replace(/^.*?item/, 'Item'); if (/explique/.test(m)) return 'Explique o motivo do ajuste.'; if (/já está na sua ficha/.test(m)) return 'Essa missão já está na sua ficha.'; if (/ainda não foi concluída/.test(m)) return 'O mestre ainda não concluiu essa missão.'; if (/guilda_mestres_nome/.test(m)) return 'Já existe um mestre com esse nome.'; if (/outro mestre/.test(m)) return 'Essa missão é de outro mestre.'; if (/valor inválido/.test(m)) return 'Valor inválido para o saldo atual.'; return 'Não deu certo: ' + m; };
+const erroMsg = e => { const m = (e && (e.message || e.details)) || ''; if (/senha incorreta/.test(m)) return 'Senha incorreta.'; if (/saldo insuficiente/.test(m)) return 'Saldo insuficiente.'; if (/duplicate key|guilda_personagens_nome/.test(m)) return 'Já existe um personagem com esse nome.'; if (/senha curta/.test(m)) return 'A senha precisa ter pelo menos 4 caracteres.'; if (/fora do inventário/.test(m)) return m.replace(/^.*?item/, 'Item'); if (/explique/.test(m)) return 'Explique o motivo do ajuste.'; if (/já está na sua ficha/.test(m)) return 'Essa missão já está na sua ficha.'; if (/ainda não foi concluída/.test(m)) return 'O mestre ainda não concluiu essa missão.'; if (/guilda_mestres_nome/.test(m)) return 'Já existe um mestre com esse nome.'; if (/outro mestre/.test(m)) return 'Essa missão é de outro mestre.'; if (/valor inválido/.test(m)) return 'Valor inválido para o saldo atual.'; if (/entrada vazia/.test(m)) return 'Escreva algo ou ponha uma imagem na entrada.'; if (/imagem inválida/.test(m)) return 'Uma das imagens tem um link inválido (use https://).'; if (/grande demais/.test(m)) return 'Imagem grande demais, mesmo reduzida. Tente outra.'; if (/ilegível/.test(m)) return 'Não consegui ler essa imagem. Tente PNG, JPG ou WebP.'; if (/Failed to fetch|NetworkError|Load failed/.test(m)) return 'Sem conexão com o servidor. Tente de novo.'; return 'Não deu certo: ' + m; };
 
 // Dinheiro: tudo em peças de cobre (100 pc = 1 po)
 function po(cp) {
@@ -21,6 +21,7 @@ function po(cp) {
 }
 const poNum = cp => (Math.round(cp) / 100).toLocaleString('pt-BR', {maximumFractionDigits: 2});
 const paraCp = v => Math.round((parseFloat(String(v).replace(',', '.')) || 0) * 100);
+const hoje = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const dataBR = d => new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('pt-BR');
 
 // ---------- Estado ----------
@@ -159,7 +160,8 @@ function abrirFoto(lista, i) {
 }
 function verFoto() {
   const f = fotos[fotoI]; if (!f) return;
-  $('#fImg').src = f.src; $('#fLeg').innerHTML = f.leg ? esc(f.leg) + (fotos.length > 1 ? ` <small>${fotoI + 1}/${fotos.length}</small>` : '') : (fotos.length > 1 ? `<small>${fotoI + 1}/${fotos.length}</small>` : '');
+  $('#fImg').src = f.src;
+  $('#fLeg').innerHTML = (f.leg ? `<b>${esc(f.leg)}</b>` : '') + (fotos.length > 1 ? ` <small>${fotoI + 1}/${fotos.length}</small>` : '') + (f.txt ? `<span class="f-txt">${textoHtml(f.txt)}</span>` : '');
   document.querySelectorAll('#dFoto .foto-nav').forEach(b => b.hidden = fotos.length < 2);
 }
 $('#dFoto .foto-ant').onclick = () => { fotoI = (fotoI - 1 + fotos.length) % fotos.length; verFoto(); };
@@ -174,6 +176,12 @@ function imgsHtml(post) {
 function acoesPost(post) {
   if (!logado()) return '';
   return `<div class="al-acoes"><button type="button" class="bt bt-mini" data-al="copiar" data-post="${esc(post.id)}" title="Copia o texto pronto para colar no canal de álbuns">Copiar para o Discord</button><button type="button" class="bt bt-mini" data-al="editar" data-post="${esc(post.id)}">Editar</button><button type="button" class="bt-x" data-al="apagar" data-post="${esc(post.id)}" title="Apagar entrada">✕</button></div>`;
+}
+function mostrarRelato(p) {
+  $('#rTit').textContent = p.titulo || 'Relato';
+  $('#rMeta').innerHTML = `${p.data_jogo ? `<b>${esc(p.data_jogo)}</b> · ` : ''}${dataBR(p.criado)}`;
+  $('#rTexto').innerHTML = textoHtml(p.texto);
+  $('#dRelato').showModal();
 }
 function mostrarAlbum(pf) {
   const sec = $('#g-album'), modo = pf.album_modo || 'diario';
@@ -190,7 +198,7 @@ function mostrarAlbum(pf) {
   if (modo === 'galeria') {
     L.innerHTML = `<div class="al-mosaico">${posts.map(p => (p.imagens || []).length
       ? (p.imagens.map((s, i) => `<button type="button" class="al-img al-tile" data-post="${esc(p.id)}" data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer">${i === 0 && p.titulo ? `<span class="al-tile-leg">${esc(p.titulo)}</span>` : ''}</button>`).join(''))
-      : `<div class="al-tile al-tile-txt"><b>${esc(p.titulo)}</b><p>${textoHtml((p.texto || '').slice(0, 280))}${(p.texto || '').length > 280 ? '…' : ''}</p></div>`).join('')}</div>`
+      : `<div class="al-tile al-tile-txt" data-txt="${esc(p.id)}" tabindex="0" role="button" title="Ler o relato inteiro"><b>${esc(p.titulo)}</b><p>${textoHtml((p.texto || '').slice(0, 280))}${(p.texto || '').length > 280 ? '…' : ''}</p></div>`).join('')}</div>`
       + (logado() ? `<details class="al-gerir"><summary>Gerenciar entradas</summary>${posts.map(p => `<div class="al-gerir-l"><span>${esc(p.titulo || '(sem título)')}</span>${acoesPost(p)}</div>`).join('')}</details>` : '');
   } else if (modo === 'linha') {
     L.innerHTML = `<ol class="al-linha">${posts.map(p => `<li class="al-post"><i class="al-ponto"></i>${meta(p)}${p.titulo ? `<h3>${esc(p.titulo)}</h3>` : ''}${imgsHtml(p)}${p.texto ? `<p class="al-texto">${textoHtml(p.texto)}</p>` : ''}${acoesPost(p)}</li>`).join('')}</ol>`;
@@ -203,9 +211,11 @@ $('#alLista').addEventListener('click', async e => {
   if (im) {
     const posts = album.filter(x => x.personagem_id === atual.id), lista = [];
     let ini = 0;
-    posts.forEach(p => (p.imagens || []).forEach((s, i) => { if (p.id === im.dataset.post && i === +im.dataset.i) ini = lista.length; lista.push({src: s, leg: p.titulo}); }));
+    posts.forEach(p => (p.imagens || []).forEach((s, i) => { if (p.id === im.dataset.post && i === +im.dataset.i) ini = lista.length; lista.push({src: s, leg: p.titulo, txt: i === 0 && sec_galeria() ? p.texto : ''}); }));
     abrirFoto(lista, ini); return;
   }
+  const tt = e.target.closest('[data-txt]');
+  if (tt) { const p = album.find(x => x.id === tt.dataset.txt); if (p) mostrarRelato(p); return; }
   const b = e.target.closest('[data-al]'); if (!b) return;
   const post = album.find(x => x.id === b.dataset.post); if (!post) return;
   if (b.dataset.al === 'editar') editarPost(post);
@@ -218,6 +228,7 @@ $('#alLista').addEventListener('click', async e => {
     catch (er) { prompt('Copie o texto:', txt); }
   }
 });
+const sec_galeria = () => $('#g-album').dataset.modo === 'galeria';
 // ---- editor de entrada ----
 let aImgs = [];
 function verAImgs() {
@@ -337,13 +348,17 @@ document.querySelectorAll('.g-abas button').forEach(b => b.onclick = () => {
 });
 
 // Nomes de personagens da guilda viram links
+let reNomes = null, reNomesDe = '';
 function linkarNomes(txt) {
-  let h = esc(txt);
-  [...pers].sort((a, b) => b.nome.length - a.nome.length).forEach(p => {
-    const n = esc(p.nome); if (!n) return;
-    h = h.split(n).join(`<a href="#${encodeURIComponent(p.nome)}" class="pers-link" data-pers="${esc(p.id)}">${n}</a>`);
-  });
-  return h;
+  const chave = pers.map(p => p.id + p.nome).join('|');
+  if (chave !== reNomesDe) {
+    reNomesDe = chave;
+    const ns = pers.map(p => p.nome).filter(Boolean).sort((a, b) => b.length - a.length).map(n => esc(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    reNomes = ns.length ? new RegExp(`(?<![\\p{L}\\p{N}])(${ns.join('|')})(?![\\p{L}\\p{N}])`, 'gu') : null;
+  }
+  const h = esc(txt);
+  if (!reNomes) return h;
+  return h.replace(reNomes, n => { const p = pers.find(x => esc(x.nome) === n); return p ? `<a href="#${encodeURIComponent(p.nome)}" class="pers-link" data-pers="${esc(p.id)}">${n}</a>` : n; });
 }
 document.addEventListener('click', e => { const a = e.target.closest('a.pers-link'); if (!a) return; e.preventDefault(); const p = pers.find(x => x.id === a.dataset.pers); if (p) { escolher(p); window.scrollTo({top: 0, behavior: 'smooth'}); } });
 
@@ -473,7 +488,7 @@ $('#btMissao').onclick = async () => {
   quadroEscolhido = null; chipsSel = new Set();
   const ok = await abrir('#dMissao', () => {
     ['mNome', 'mMestre', 'mPart'].forEach(i => $('#' + i).value = ''); $('#mTipo').value = 'Comum'; $('#mPatente').value = atual.patente;
-    $('#mRecompensa').value = 0; $('#mPM').value = 1; $('#mData').value = new Date().toISOString().slice(0, 10);
+    $('#mRecompensa').value = 0; $('#mPM').value = 1; $('#mData').value = hoje();
     const ul = $('#mQuadroLista'); ul.innerHTML = '';
     if (!disponiveis.length) ul.innerHTML = '<li class="vazio-tab">Nenhuma missão concluída disponível. Use "Personalizada".</li>';
     disponiveis.forEach(q => {
@@ -537,21 +552,28 @@ async function desfazer(args, pergunta) {
 // ---------- Imagens ----------
 function reduzirImg(file, max) {
   return new Promise((res, rej) => {
-    const img = new Image();
+    const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
+      URL.revokeObjectURL(url);
       const k = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      c.toBlob(b => b ? res(b) : rej(new Error('imagem')), 'image/webp', 0.86);
+      // o Safari (iPhone) não gera WebP e devolveria PNG pesado: nesse caso usa JPEG
+      c.toBlob(b => {
+        if (b && b.type === 'image/webp') return res(b);
+        c.toBlob(j => j ? res(j) : rej(new Error('imagem')), 'image/jpeg', 0.86);
+      }, 'image/webp', 0.86);
     };
-    img.onerror = rej; img.src = URL.createObjectURL(file);
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('imagem ilegível')); }; img.src = url;
   });
 }
 async function enviarImg(file, max) {
-  const blob = await reduzirImg(file, max);
+  let blob = await reduzirImg(file, max);
+  if (blob.size > 2 * 1024 * 1024) blob = await reduzirImg(file, Math.round(max * .7));
   if (blob.size > 2 * 1024 * 1024) throw new Error('imagem grande demais');
-  const nome = `retratos/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.webp`;
-  const {error} = await sb.storage.from('galtherdara').upload(nome, blob, {contentType: 'image/webp'});
+  const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+  const nome = `retratos/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
+  const {error} = await sb.storage.from('galtherdara').upload(nome, blob, {contentType: blob.type});
   if (error) throw error;
   return sb.storage.from('galtherdara').getPublicUrl(nome).data.publicUrl;
 }
@@ -872,7 +894,8 @@ function posicionar(el, b) {
   el.style.gridColumn = `${b.x + 1} / span ${b.w}`;
   el.style.gridRow = `${b.y + 1} / span ${b.h}`;
   el.style.order = b.y * LV_COLS + b.x;
-  el.style.minHeight = (b.h * LV_LIN + (b.h - 1) * LV_GAP) + 'px';
+  // na visualização, blocos da ficha têm a altura do próprio conteúdo; imagens e textos extras respeitam o tamanho escolhido
+  el.style.minHeight = (lv || !FIXOS[b.b]) ? (b.h * LV_LIN + (b.h - 1) * LV_GAP) + 'px' : '';
 }
 function blocoExtraEl(b) {
   const el = document.createElement('div');
@@ -904,7 +927,16 @@ function aplicarLivre(pf) {
   cont.className = 'lay-livre' + (atual.arte ? '' : ' sem-arte');
   $('.g-layout').hidden = true; grade.hidden = false;
   const usados = new Set();
-  blocos.forEach(b => {
+  // para quem só está vendo: linhas ocupadas apenas por blocos escondidos (ações sem login, apresentação vazia) somem
+  let ajuste = b => b;
+  if (!lv) {
+    const oculto = b => (b.b === 'acoes' && !logado()) || (b.b === 'bio' && !pf.bio) || (b.b === 'arte' && !atual.arte);
+    const vis = blocos.filter(b => !oculto(b)), tiradas = [];
+    blocos.filter(oculto).forEach(b => { for (let r = b.y; r < b.y + b.h; r++) if (!vis.some(v => r >= v.y && r < v.y + v.h) && !tiradas.includes(r)) tiradas.push(r); });
+    if (tiradas.length) ajuste = b => { const antes = tiradas.filter(r => r < b.y).length, dentro = tiradas.filter(r => r >= b.y && r < b.y + b.h).length; return {...b, y: b.y - antes, h: Math.max(1, b.h - dentro)}; };
+  }
+  blocos.forEach(b0 => {
+    const b = ajuste(b0);
     let el;
     if (FIXOS[b.b]) {
       el = document.querySelector(`[data-b="${b.b}"]`); usados.add(b.b);
@@ -1112,7 +1144,7 @@ $('#btMestreEntrar').onclick = async () => {
 };
 $('#btMestreSair').onclick = () => { mestreAtual = null; sessionStorage.removeItem('guilda.mestre'); mostrarQuadro(); };
 $('#btQuadroNova').onclick = async () => {
-  const ok = await abrir('#dQuadro', () => { ['qNome', 'qDesc'].forEach(i => $('#' + i).value = ''); $('#qTipo').value = 'Comum'; $('#qRecompensa').value = 0; $('#qPM').value = 1; $('#qData').value = new Date().toISOString().slice(0, 10); });
+  const ok = await abrir('#dQuadro', () => { ['qNome', 'qDesc'].forEach(i => $('#' + i).value = ''); $('#qTipo').value = 'Comum'; $('#qRecompensa').value = 0; $('#qPM').value = 1; $('#qData').value = hoje(); });
   if (!ok) return;
   try {
     await rpc('guilda_quadro_criar', {p_mestre: mestreAtual.id, p_senha: mestreAtual.senha, p_nome: $('#qNome').value, p_tipo: $('#qTipo').value, p_patente: $('#qPatente').value,
@@ -1163,7 +1195,10 @@ function listarLoja() {
     const preco = modoLoja === 'compra' ? i.cp : Math.floor(i.cp / 4);
     const li = document.createElement('li');
     li.innerHTML = `<span class="nm">${esc(i.pt)}<small>${esc(i.en)} · ${esc(i.tipo)} · ${esc(i.fonte)}${modoLoja === 'venda' ? ' · você tem ' + temNoInv(i).qtd : ''}</small></span><span class="pr">${po(preco)}</span><button type="button" aria-label="Adicionar">+</button>`;
-    li.querySelector('button').onclick = () => { carrinho[i.en] = (carrinho[i.en] || 0) + 1; desenharCarrinho(); };
+    li.querySelector('button').onclick = () => {
+      if (modoLoja === 'venda' && (carrinho[i.en] || 0) >= temNoInv(i).qtd) return aviso('Você só tem ' + temNoInv(i).qtd + '.');
+      carrinho[i.en] = (carrinho[i.en] || 0) + 1; desenharCarrinho();
+    };
     ul.appendChild(li);
   });
 }

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&family=Shippori+Mincho:wght@500;700&family=Pirata+One&family=Marck+Script&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/guilda.css?v=13">
+<link rel="stylesheet" href="css/guilda.css?v=15">
 </head>
 <body class="pg-guilda">
 
@@ -485,6 +485,16 @@
   </form>
 </dialog>
 
+<!-- Relato do álbum (na galeria) -->
+<dialog id="dRelato">
+  <form method="dialog">
+    <h3 id="rTit"></h3>
+    <p class="al-meta" id="rMeta"></p>
+    <p class="al-texto" id="rTexto"></p>
+    <menu><button value="cancel" class="bt bt-ouro">Fechar</button></menu>
+  </form>
+</dialog>
+
 <!-- Foto ampliada -->
 <dialog id="dFoto" class="d-foto">
   <form method="dialog">
@@ -603,6 +613,6 @@
 
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=2"></script>
-<script src="js/guilda.js?v=10"></script>
+<script src="js/guilda.js?v=12"></script>
 </body>
 </html>
