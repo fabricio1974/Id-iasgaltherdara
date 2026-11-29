@@ -1,0 +1,20 @@
+{
+"Purple Worm Poison": "<b>Ferimento.</b> Teste de resistência de Constituição CD 21. Se falhar, a criatura sofre 35 (10d6) de dano de Veneno; se passar, metade.",
+"Midnight Tears": "<b>Ingestão.</b> Quem bebe não sente nada até a meia-noite em ponto. Qualquer efeito que encerre a condição Envenenado neutraliza o veneno antes disso. Se não for neutralizado, à meia-noite a criatura faz um teste de Constituição CD 17: se falhar, sofre 31 (9d6) de dano de Veneno; se passar, metade.",
+"Wyvern Poison": "<b>Ferimento.</b> Teste de Constituição CD 14. Se falhar, sofre 24 (7d6) de dano de Veneno; se passar, metade.",
+"Torpor": "<b>Ingestão.</b> Teste de Constituição CD 15. Se falhar, a criatura fica Envenenada por 4d6 horas, com o Deslocamento pela metade.",
+"Burnt Othur Fumes": "<b>Inalação.</b> Teste de Constituição CD 13. Se falhar, sofre 10 (3d6) de dano de Veneno e repete o teste no início de cada turno. Cada nova falha causa mais 3 (1d6). O veneno acaba depois de três sucessos.",
+"Oil of Taggit": "<b>Contato.</b> Teste de Constituição CD 13. Se falhar, a criatura fica Envenenada e Inconsciente por 24 horas. Ela acorda se sofrer dano.",
+"Essence of Ether": "<b>Inalação.</b> Teste de Constituição CD 15. Se falhar, a criatura fica Envenenada e Inconsciente por 8 horas. Ela acorda se sofrer dano ou se alguém usar uma ação para sacudi-la.",
+"Pale Tincture": "<b>Ingestão.</b> Teste de Constituição CD 16. Se falhar, sofre 3 (1d6) de dano de Veneno e fica Envenenada. Repete o teste a cada 24 horas, e cada falha causa mais 3 (1d6). Enquanto estiver Envenenada, esse dano não pode ser curado por nenhum meio. O veneno acaba depois de sete sucessos.",
+"Malice": "<b>Inalação.</b> Teste de Constituição CD 15. Se falhar, a criatura fica Envenenada e Cega por 1 hora.",
+"Serpent Venom": "<b>Ferimento.</b> Teste de Constituição CD 11. Se falhar, sofre 10 (3d6) de dano de Veneno; se passar, metade.",
+"Lolth's Sting": "<b>Ferimento.</b> Teste de Constituição CD 13. Se falhar, a criatura fica Envenenada por 1 hora. Se falhar por 5 ou mais, também fica Inconsciente nesse tempo. Ela acorda se sofrer dano ou se alguém usar uma ação para sacudi-la.",
+"Carrion Crawler Mucus": "<b>Contato.</b> Teste de Constituição CD 13. Se falhar, a criatura fica Envenenada e Paralisada por 1 minuto. Ela repete o teste no fim de cada turno e se livra se passar.",
+"Truth Serum": "<b>Ingestão.</b> Teste de Constituição CD 11. Se falhar, a criatura fica Envenenada por 1 hora e não consegue contar uma mentira de propósito.",
+"Assassin's Blood": "<b>Ingestão.</b> Teste de Constituição CD 10. Se falhar, sofre 6 (1d12) de dano de Veneno e fica Envenenada por 24 horas. Se passar, sofre só metade do dano.",
+"Basic Poison": "Com uma Ação Bônus, você cobre uma arma ou até três munições. Quem sofrer dano Perfurante ou Cortante delas sofre mais 1d4 de dano de Veneno. O efeito dura 1 minuto ou até causar o dano, o que vier primeiro.",
+"Crampons": "Placas de metal com cravos presas à sola da bota. Quem usa não cai ao andar sobre gelo escorregadio.",
+"Snowshoes": "Calçados largos que diminuem a chance de ficar atolado em neve funda.",
+"Clothing, cold weather": "Casaco ou capa de pele sobre camadas de lã, gorro forrado, óculos de proteção, botas e luvas forradas. Enquanto estiverem secas, quem as veste passa automaticamente nos testes de resistência contra frio extremo."
+}

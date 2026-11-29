@@ -1174,27 +1174,31 @@ async function concluirQuadro(q) {
 }
 
 // ---------- Loja ----------
-let modoLoja = 'compra', carrinho = {};
+let modoLoja = 'compra', carrinho = {}, descItens = {};
 async function carregarItens() {
   if (itens.length) return;
   const {data, error} = await sb.from('guilda_itens').select('*').order('pt');
   if (error) { aviso('Não foi possível carregar a loja.'); return; }
   itens = data;
+  try { descItens = await (await fetch('dados/itens_descricoes.json?v=1')).json(); } catch (e) { descItens = {}; }
   const tipos = [...new Set(itens.map(i => i.tipo))].sort();
   $('#lTipo').innerHTML = '<option value="">Todos os tipos</option>' + tipos.map(t => `<option>${esc(t)}</option>`).join('');
 }
 const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function listarLoja() {
-  const q = semAcento($('#lBusca').value.trim()), t = $('#lTipo').value;
+  const q = semAcento($('#lBusca').value.trim()), t = $('#lTipo').value, f = $('#lFonte').value;
   const meuInv = inv.filter(i => i.personagem_id === atual.id);
   const temNoInv = i => meuInv.find(x => x.nome.toLowerCase() === i.pt.toLowerCase());
-  const lista = itens.filter(i => (!t || i.tipo === t) && (!q || semAcento(i.pt + ' ' + i.en).includes(q)) && (modoLoja === 'compra' || temNoInv(i)));
+  const lista = itens.filter(i => (!t || i.tipo === t) && (!f || i.fonte === f) && (!q || semAcento(i.pt + ' ' + i.en).includes(q)) && (modoLoja === 'compra' || temNoInv(i)));
   const ul = $('#lLista'); ul.innerHTML = '';
   if (!lista.length) ul.innerHTML = `<li class="vazio-tab">${modoLoja === 'venda' ? 'Nenhum item do catálogo no seu inventário.' : 'Nada encontrado.'}</li>`;
   lista.slice(0, 300).forEach(i => {
     const preco = modoLoja === 'compra' ? i.cp : Math.floor(i.cp / 4);
     const li = document.createElement('li');
-    li.innerHTML = `<span class="nm">${esc(i.pt)}<small>${esc(i.en)} · ${esc(i.tipo)} · ${esc(i.fonte)}${modoLoja === 'venda' ? ' · você tem ' + temNoInv(i).qtd : ''}</small></span><span class="pr">${po(preco)}</span><button type="button" aria-label="Adicionar">+</button>`;
+    const desc = descItens[i.en];
+    li.innerHTML = `<span class="nm${desc ? ' tem-desc' : ''}"${desc ? ' role="button" tabindex="0" title="Ver o que faz"' : ''}>${esc(i.pt)}${desc ? ' <i class="seta">▸</i>' : ''}${i.fonte === 'Servidor' ? ' <em class="tag-serv">servidor</em>' : ''}<small>${esc(i.en)} · ${esc(i.tipo)} · ${esc(i.fonte)}${modoLoja === 'venda' ? ' · você tem ' + temNoInv(i).qtd : ''}</small>${desc ? `<span class="desc" hidden>${desc}</span>` : ''}</span><span class="pr">${po(preco)}</span><button type="button" aria-label="Adicionar">+</button>`;
+    if (desc) { const n = li.querySelector('.nm'), abre = () => { const d = n.querySelector('.desc'); d.hidden = !d.hidden; n.querySelector('.seta').textContent = d.hidden ? '▸' : '▾'; };
+      n.onclick = abre; n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } }; }
     li.querySelector('button').onclick = () => {
       if (modoLoja === 'venda' && (carrinho[i.en] || 0) >= temNoInv(i).qtd) return aviso('Você só tem ' + temNoInv(i).qtd + '.');
       carrinho[i.en] = (carrinho[i.en] || 0) + 1; desenharCarrinho();
@@ -1225,7 +1229,7 @@ document.querySelectorAll('#dLoja .seg button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#dLoja .seg button').forEach(x => x.classList.toggle('ativo', x === b));
   listarLoja(); desenharCarrinho();
 });
-$('#lBusca').oninput = listarLoja; $('#lTipo').onchange = listarLoja; $('#lConta').onchange = desenharCarrinho;
+$('#lBusca').oninput = listarLoja; $('#lTipo').onchange = listarLoja; $('#lFonte').onchange = listarLoja; $('#lConta').onchange = desenharCarrinho;
 $('#dLoja .fechar-d').onclick = () => $('#dLoja').close();
 $('#btLoja').onclick = async () => {
   await carregarItens(); carrinho = {}; $('#lBusca').value = '';

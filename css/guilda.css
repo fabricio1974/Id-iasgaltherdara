@@ -507,3 +507,14 @@ body:not(.lv-editando) .g-livre{grid-auto-rows:minmax(0,auto);row-gap:0}
 body:not(.lv-editando) .g-livre>[data-b],body:not(.lv-editando) .g-livre>.lv-extra{margin-bottom:12px}
 body:not(.lv-editando) .g-livre .g-arte .g-arte-q{height:100%;min-height:240px}
 body:not(.lv-editando) .g-livre .g-arte .g-arte-q img{object-position:center top}
+
+/* v9: loja com itens do servidor e descrição */
+#lLista .nm.tem-desc{cursor:pointer}
+#lLista .seta{font-style:normal;color:var(--ouro);font-size:12px}
+#lLista .desc{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--texto);border-left:2px solid var(--ouro-esc);padding-left:10px}
+#lLista .desc[hidden]{display:none}
+.tag-serv{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--ouro);color:#1a140a;padding:1px 5px;margin-left:4px;vertical-align:middle}
+@media (max-width:760px){.loja-filtros{flex-wrap:wrap}.loja-filtros select{flex:1}}
+.loja-filtros{flex-wrap:wrap}
+.loja-filtros input{flex:1 1 220px;min-width:0}
+.loja-filtros select{flex:0 1 auto;width:auto;max-width:190px}

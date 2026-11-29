@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&family=Shippori+Mincho:wght@500;700&family=Pirata+One&family=Marck+Script&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/guilda.css?v=15">
+<link rel="stylesheet" href="css/guilda.css?v=17">
 </head>
 <body class="pg-guilda">
 
@@ -227,10 +227,10 @@
     <div class="seg"><button type="button" data-modo="compra" class="ativo">Comprar</button><button type="button" data-modo="venda">Vender</button></div>
     <button type="button" class="fechar-d" aria-label="Fechar">×</button>
   </div>
-  <p class="dica loja-dica">Itens mundanos do Player's Handbook (2024) e do Heroes of Faerûn, com os preços oficiais. Venda a NPC: 25% do preço. Itens mágicos não podem ser vendidos.</p>
+  <p class="dica loja-dica">Itens mundanos do Player's Handbook (2024), do Heroes of Faerûn e os itens fixos do servidor, com os preços oficiais. Toque no nome para ver o que o item faz. Venda a NPC: 25% do preço. Itens mágicos não podem ser vendidos.</p>
   <div class="loja">
     <div class="loja-itens">
-      <div class="loja-filtros"><input id="lBusca" type="search" placeholder="Buscar (português ou inglês)…"><select id="lTipo"></select></div>
+      <div class="loja-filtros"><input id="lBusca" type="search" placeholder="Buscar (português ou inglês)…"><select id="lTipo"></select><select id="lFonte" aria-label="Fonte"><option value="">Todas as fontes</option><option value="PHB24">PHB 2024</option><option value="HoF">Heroes of Faerûn</option><option value="Servidor">Servidor</option></select></div>
       <ul id="lLista"></ul>
     </div>
     <div class="loja-carrinho">
@@ -613,6 +613,6 @@
 
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js?v=2"></script>
-<script src="js/guilda.js?v=12"></script>
+<script src="js/guilda.js?v=13"></script>
 </body>
 </html>
