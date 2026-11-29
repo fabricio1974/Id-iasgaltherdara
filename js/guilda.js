@@ -1180,7 +1180,7 @@ async function carregarItens() {
   const {data, error} = await sb.from('guilda_itens').select('*').order('pt');
   if (error) { aviso('Não foi possível carregar a loja.'); return; }
   itens = data;
-  try { descItens = await (await fetch('dados/itens_descricoes.json?v=1')).json(); } catch (e) { descItens = {}; }
+  try { descItens = await (await fetch('dados/itens_descricoes.json?v=2')).json(); } catch (e) { descItens = {}; }
   const tipos = [...new Set(itens.map(i => i.tipo))].sort();
   $('#lTipo').innerHTML = '<option value="">Todos os tipos</option>' + tipos.map(t => `<option>${esc(t)}</option>`).join('');
 }
