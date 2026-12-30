@@ -14,6 +14,7 @@ import {
 const STORAGE_EXCLUDED_KEY = 'alchemy_canon_excluded_v1';
 const STORAGE_POSITIONS_KEY = 'alchemy_node_positions_v1';
 const STORAGE_USER_NOTES_KEY = 'alchemy_user_notes_v1';
+const STORAGE_READER_PREFS_KEY = 'alchemy_reader_prefs_v1';
 
 const CLUSTER_TAB_LABELS = {
   'cluster-history': 'I. História',
@@ -139,6 +140,14 @@ const dom = {
 
   // Academic Reader Modal
   readerModal: document.getElementById('reader-modal'),
+  readerPanel: document.getElementById('reader-panel'),
+  readerFullscreenBtn: document.getElementById('reader-fullscreen-btn'),
+  readerFontDec: document.getElementById('reader-font-dec'),
+  readerFontReset: document.getElementById('reader-font-reset'),
+  readerFontInc: document.getElementById('reader-font-inc'),
+  readerFontFamily: document.getElementById('reader-font-family'),
+  readerWidthBtn: document.getElementById('reader-width-btn'),
+  readerThemeBtn: document.getElementById('reader-theme-btn'),
   readerCategoryBadge: document.getElementById('reader-category-badge'),
   readerUnicodeBadge: document.getElementById('reader-unicode-badge'),
   readerTitle: document.getElementById('reader-title'),
@@ -2669,6 +2678,139 @@ function bindEvents() {
       const target = document.getElementById(btn.dataset.close);
       if (target) target.classList.add('hidden');
     });
+  });
+
+  // Academic Reader Preferences (Fullscreen, Font Scale, Font Family, Width, Theme)
+  const readerPrefs = {
+    scale: 1,
+    font: 'sans',     // 'sans' | 'serif'
+    width: 'normal',  // 'normal' | 'wide' | 'full'
+    theme: 'dark',    // 'dark' | 'sepia' | 'light'
+    fullscreen: false,
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_READER_PREFS_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      if (typeof saved.scale === 'number') readerPrefs.scale = clamp(saved.scale, 0.85, 1.65);
+      if (saved.font === 'sans' || saved.font === 'serif') readerPrefs.font = saved.font;
+      if (['normal', 'wide', 'full'].includes(saved.width)) readerPrefs.width = saved.width;
+      if (['dark', 'sepia', 'light'].includes(saved.theme)) readerPrefs.theme = saved.theme;
+      if (typeof saved.fullscreen === 'boolean') readerPrefs.fullscreen = saved.fullscreen;
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  function applyReaderPrefs() {
+    if (!dom.readerPanel) return;
+    dom.readerPanel.style.setProperty('--reader-scale', String(readerPrefs.scale));
+    dom.readerPanel.classList.toggle('is-fullscreen', readerPrefs.fullscreen);
+    dom.readerModal.classList.toggle('is-fullscreen', readerPrefs.fullscreen);
+    dom.readerPanel.classList.toggle('font-serif', readerPrefs.font === 'serif');
+    dom.readerPanel.classList.toggle('width-wide', readerPrefs.width === 'wide');
+    dom.readerPanel.classList.toggle('width-full', readerPrefs.width === 'full');
+    dom.readerPanel.classList.toggle('theme-sepia', readerPrefs.theme === 'sepia');
+    dom.readerPanel.classList.toggle('theme-light', readerPrefs.theme === 'light');
+
+    if (dom.readerFontReset) dom.readerFontReset.textContent = `${Math.round(readerPrefs.scale * 100)}%`;
+    if (dom.readerFontFamily) {
+      dom.readerFontFamily.textContent = readerPrefs.font === 'serif' ? 'Aa Serif' : 'Aa Sans';
+      dom.readerFontFamily.classList.toggle('is-active', readerPrefs.font === 'serif');
+    }
+    if (dom.readerWidthBtn) {
+      const wLabels = { normal: '↔ Normal', wide: '↔ Larga', full: '↔ Total' };
+      dom.readerWidthBtn.textContent = wLabels[readerPrefs.width] || '↔ Normal';
+      dom.readerWidthBtn.classList.toggle('is-active', readerPrefs.width !== 'normal');
+    }
+    if (dom.readerThemeBtn) {
+      const tLabels = { dark: '🌙 Escuro', sepia: '📜 Sépia', light: '☀ Claro' };
+      dom.readerThemeBtn.textContent = tLabels[readerPrefs.theme] || '🌙 Escuro';
+      dom.readerThemeBtn.classList.toggle('is-active', readerPrefs.theme !== 'dark');
+    }
+    if (dom.readerFullscreenBtn) {
+      dom.readerFullscreenBtn.textContent = readerPrefs.fullscreen ? '❐ Janela' : '⛶ Tela cheia';
+      dom.readerFullscreenBtn.classList.toggle('is-active', readerPrefs.fullscreen);
+    }
+
+    try {
+      localStorage.setItem(STORAGE_READER_PREFS_KEY, JSON.stringify(readerPrefs));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  applyReaderPrefs();
+
+  if (dom.readerFullscreenBtn) {
+    dom.readerFullscreenBtn.addEventListener('click', () => {
+      readerPrefs.fullscreen = !readerPrefs.fullscreen;
+      applyReaderPrefs();
+    });
+  }
+  if (dom.readerFontInc) {
+    dom.readerFontInc.addEventListener('click', () => {
+      readerPrefs.scale = Math.round(clamp(readerPrefs.scale + 0.1, 0.85, 1.65) * 100) / 100;
+      applyReaderPrefs();
+    });
+  }
+  if (dom.readerFontDec) {
+    dom.readerFontDec.addEventListener('click', () => {
+      readerPrefs.scale = Math.round(clamp(readerPrefs.scale - 0.1, 0.85, 1.65) * 100) / 100;
+      applyReaderPrefs();
+    });
+  }
+  if (dom.readerFontReset) {
+    dom.readerFontReset.addEventListener('click', () => {
+      readerPrefs.scale = 1;
+      applyReaderPrefs();
+    });
+  }
+  if (dom.readerFontFamily) {
+    dom.readerFontFamily.addEventListener('click', () => {
+      readerPrefs.font = readerPrefs.font === 'sans' ? 'serif' : 'sans';
+      applyReaderPrefs();
+    });
+  }
+  if (dom.readerWidthBtn) {
+    dom.readerWidthBtn.addEventListener('click', () => {
+      const order = ['normal', 'wide', 'full'];
+      readerPrefs.width = order[(order.indexOf(readerPrefs.width) + 1) % order.length];
+      applyReaderPrefs();
+    });
+  }
+  if (dom.readerThemeBtn) {
+    dom.readerThemeBtn.addEventListener('click', () => {
+      const order = ['dark', 'sepia', 'light'];
+      readerPrefs.theme = order[(order.indexOf(readerPrefs.theme) + 1) % order.length];
+      applyReaderPrefs();
+    });
+  }
+
+  // Reader keyboard shortcuts when open (F = fullscreen, +/- = font size, 0 = reset font)
+  window.addEventListener('keydown', (e) => {
+    if (dom.readerModal.classList.contains('hidden')) return;
+    if (!dom.lightboxModal.classList.contains('hidden')) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+
+    if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      readerPrefs.fullscreen = !readerPrefs.fullscreen;
+      applyReaderPrefs();
+    } else if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      readerPrefs.scale = Math.round(clamp(readerPrefs.scale + 0.1, 0.85, 1.65) * 100) / 100;
+      applyReaderPrefs();
+    } else if (e.key === '-') {
+      e.preventDefault();
+      readerPrefs.scale = Math.round(clamp(readerPrefs.scale - 0.1, 0.85, 1.65) * 100) / 100;
+      applyReaderPrefs();
+    } else if (e.key === '0') {
+      e.preventDefault();
+      readerPrefs.scale = 1;
+      applyReaderPrefs();
+    }
   });
 
   [dom.canonModal, dom.readerModal, dom.lightboxModal].forEach((backdrop) => {

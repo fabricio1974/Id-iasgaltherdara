@@ -311,7 +311,7 @@
 
   <!-- Academic Reader Modal ("Leitor de Dossiê Acadêmico") -->
   <div class="modal-backdrop hidden" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title">
-    <article class="modal-panel reader-panel">
+    <article class="modal-panel reader-panel" id="reader-panel">
       <header class="reader-header">
         <div class="reader-header-main">
           <div class="reader-meta-row">
@@ -322,9 +322,22 @@
           <p class="reader-subtitle hidden" id="reader-subtitle"></p>
           <div class="reader-tags" id="reader-tags"></div>
         </div>
-        <div class="reader-header-actions">
-          <button class="btn-canon-toggle reader-canon-btn" id="reader-canon-btn" type="button"></button>
-          <button class="modal-close" type="button" data-close="reader-modal" aria-label="Fechar dossiê">✕</button>
+        <div class="reader-header-right">
+          <div class="reader-header-actions">
+            <button class="btn-canon-toggle reader-canon-btn" id="reader-canon-btn" type="button"></button>
+            <button class="reader-ctrl-btn" id="reader-fullscreen-btn" type="button" title="Alternar tela cheia (F)" aria-label="Tela cheia">⛶ Tela cheia</button>
+            <button class="modal-close" type="button" data-close="reader-modal" aria-label="Fechar dossiê">✕</button>
+          </div>
+          <div class="reader-controls" aria-label="Controles de leitura">
+            <div class="reader-ctrl-group" title="Tamanho da fonte (- / + / 0)">
+              <button class="reader-ctrl-btn" id="reader-font-dec" type="button" aria-label="Diminuir fonte">A−</button>
+              <button class="reader-ctrl-btn reader-font-readout" id="reader-font-reset" type="button" title="Resetar tamanho da fonte">100%</button>
+              <button class="reader-ctrl-btn" id="reader-font-inc" type="button" aria-label="Aumentar fonte">A+</button>
+            </div>
+            <button class="reader-ctrl-btn" id="reader-font-family" type="button" title="Alternar fonte Sans / Serif">Aa Sans</button>
+            <button class="reader-ctrl-btn" id="reader-width-btn" type="button" title="Alternar largura da coluna">↔ Normal</button>
+            <button class="reader-ctrl-btn" id="reader-theme-btn" type="button" title="Alternar tema de leitura (Escuro / Sépia / Claro)">🌙 Escuro</button>
+          </div>
         </div>
       </header>
 

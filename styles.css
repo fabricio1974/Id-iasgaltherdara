@@ -1856,11 +1856,95 @@ html, body {
    ========================================================================== */
 
 .reader-panel {
-  width: min(920px, 95vw);
-  max-height: 90vh;
+  --reader-scale: 1;
+  width: min(940px, 95vw);
+  max-height: 92vh;
   background: #13161f;
   border: 1px solid rgba(212, 168, 83, 0.28);
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+  transition: width 0.2s ease, height 0.2s ease, max-height 0.2s ease, border-radius 0.2s ease, background-color 0.2s ease;
+}
+
+#reader-modal.is-fullscreen {
+  padding: 0;
+}
+
+.reader-panel.is-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  border: none;
+}
+
+.reader-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.reader-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.reader-ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.reader-ctrl-group .reader-ctrl-btn {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.reader-ctrl-group .reader-ctrl-btn + .reader-ctrl-btn {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.reader-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.reader-ctrl-btn:hover {
+  background: rgba(212, 168, 83, 0.14);
+  border-color: rgba(212, 168, 83, 0.45);
+  color: var(--text-primary);
+}
+
+.reader-ctrl-btn.is-active {
+  background: rgba(212, 168, 83, 0.2);
+  border-color: rgba(212, 168, 83, 0.6);
+  color: #fae5b2;
+}
+
+.reader-font-readout {
+  min-width: 44px;
+  justify-content: center;
+  color: var(--gold);
 }
 
 .reader-header {
@@ -1970,14 +2054,100 @@ html, body {
 }
 
 .reader-content {
-  padding: 24px 32px 34px;
+  padding: 26px 34px 44px;
   max-width: 840px;
   margin: 0 auto;
   color: #cfd6e4;
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.72;
+  font-size: calc(15.5px * var(--reader-scale));
+  line-height: 1.75;
+  transition: max-width 0.2s ease, font-size 0.15s ease;
 }
+
+.reader-panel.font-serif .reader-content {
+  font-family: var(--font-serif);
+  font-size: calc(18.5px * var(--reader-scale));
+  line-height: 1.68;
+}
+
+.reader-panel.width-wide .reader-content {
+  max-width: 1120px;
+}
+
+.reader-panel.width-full .reader-content {
+  max-width: min(1480px, 94%);
+}
+
+/* Sepia & Light Reading Themes */
+.reader-panel.theme-sepia {
+  background: #f4ecd8;
+  border-color: rgba(120, 88, 42, 0.35);
+}
+
+.reader-panel.theme-sepia .reader-header {
+  background: linear-gradient(180deg, rgba(168, 128, 62, 0.12), rgba(244, 236, 216, 0));
+  border-bottom-color: rgba(120, 88, 42, 0.2);
+}
+
+.reader-panel.theme-sepia .reader-title { color: #241a10; }
+.reader-panel.theme-sepia .reader-subtitle { color: #7c561f; }
+.reader-panel.theme-sepia .reader-content,
+.reader-panel.theme-sepia .reader-section p,
+.reader-panel.theme-sepia .reader-section li { color: #2d2217; }
+.reader-panel.theme-sepia .reader-section strong { color: #140e08; }
+.reader-panel.theme-sepia .reader-section em { color: #5b3f17; }
+.reader-panel.theme-sepia .reader-section h3 { color: #6b4714; border-bottom-color: rgba(120, 88, 42, 0.22); }
+.reader-panel.theme-sepia .reader-abstract { background: rgba(168, 128, 62, 0.12); color: #2a1e12; border-left-color: #9e6f24; }
+.reader-panel.theme-sepia .reader-abstract-label,
+.reader-panel.theme-sepia .reader-block-heading { color: #875b17; }
+.reader-panel.theme-sepia .reader-generator-callout { background: rgba(24, 118, 150, 0.08); border-color: rgba(24, 118, 150, 0.3); }
+.reader-panel.theme-sepia .reader-callout-title { color: #0e6b8a; }
+.reader-panel.theme-sepia .reader-generator-callout p { color: #1b3640; }
+.reader-panel.theme-sepia .reader-glossary { background: rgba(120, 88, 42, 0.07); border-color: rgba(120, 88, 42, 0.22); }
+.reader-panel.theme-sepia .reader-term-card { background: rgba(255, 250, 238, 0.8); border-color: rgba(120, 88, 42, 0.2); }
+.reader-panel.theme-sepia .reader-term-name { color: #6b4714; }
+.reader-panel.theme-sepia .reader-term-def { color: #3d3022; }
+.reader-panel.theme-sepia .reader-tag,
+.reader-panel.theme-sepia .reader-ctrl-btn,
+.reader-panel.theme-sepia .modal-close { background: rgba(120, 88, 42, 0.09); border-color: rgba(120, 88, 42, 0.28); color: #4a3723; }
+.reader-panel.theme-sepia .reader-ctrl-btn:hover { background: rgba(120, 88, 42, 0.2); color: #1d140b; }
+.reader-panel.theme-sepia .reader-figure-caption { background: #e8dec5; color: #3e3020; border-top-color: rgba(120, 88, 42, 0.22); }
+.reader-panel.theme-sepia .reader-section code { background: rgba(120, 88, 42, 0.14); color: #5c370b; }
+
+.reader-panel.theme-light {
+  background: #f9fafc;
+  border-color: rgba(30, 41, 59, 0.18);
+}
+
+.reader-panel.theme-light .reader-header {
+  background: #ffffff;
+  border-bottom-color: rgba(30, 41, 59, 0.12);
+}
+
+.reader-panel.theme-light .reader-title { color: #0f172a; }
+.reader-panel.theme-light .reader-subtitle { color: #8c631c; }
+.reader-panel.theme-light .reader-content,
+.reader-panel.theme-light .reader-section p,
+.reader-panel.theme-light .reader-section li { color: #1e293b; }
+.reader-panel.theme-light .reader-section strong { color: #020617; }
+.reader-panel.theme-light .reader-section em { color: #475569; }
+.reader-panel.theme-light .reader-section h3 { color: #0f172a; border-bottom-color: rgba(30, 41, 59, 0.12); }
+.reader-panel.theme-light .reader-abstract { background: #f1f5f9; color: #1e293b; border-left-color: #b58731; }
+.reader-panel.theme-light .reader-abstract-label,
+.reader-panel.theme-light .reader-block-heading { color: #8c631c; }
+.reader-panel.theme-light .reader-generator-callout { background: #eff6ff; border-color: #bfdbfe; }
+.reader-panel.theme-light .reader-callout-title { color: #0369a1; }
+.reader-panel.theme-light .reader-generator-callout p { color: #1e3a5f; }
+.reader-panel.theme-light .reader-glossary { background: #f1f5f9; border-color: #cbd5e1; }
+.reader-panel.theme-light .reader-term-card { background: #ffffff; border-color: #e2e8f0; }
+.reader-panel.theme-light .reader-term-name { color: #8c631c; }
+.reader-panel.theme-light .reader-term-def { color: #334155; }
+.reader-panel.theme-light .reader-tag,
+.reader-panel.theme-light .reader-ctrl-btn,
+.reader-panel.theme-light .modal-close { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+.reader-panel.theme-light .reader-ctrl-btn:hover { background: #e2e8f0; color: #0f172a; }
+.reader-panel.theme-light .reader-figure-caption { background: #f1f5f9; color: #334155; border-top-color: #e2e8f0; }
+.reader-panel.theme-light .reader-section code { background: #e2e8f0; color: #0f172a; }
 
 /* Primary Figure Plate */
 .reader-primary-figure {
@@ -2001,10 +2171,16 @@ html, body {
 .reader-plate-paper img {
   display: block;
   max-width: 100%;
-  max-height: 400px;
+  max-height: 460px;
+  width: auto;
+  height: auto;
   object-fit: contain;
   border-radius: 4px;
   transition: transform 0.2s ease;
+}
+
+.reader-panel.is-fullscreen .reader-plate-paper img {
+  max-height: 62vh;
 }
 
 .reader-plate-paper:hover img {
@@ -2082,7 +2258,7 @@ html, body {
   background: rgba(212, 168, 83, 0.06);
   border-radius: 0 8px 8px 0;
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: calc(18.5px * var(--reader-scale));
   line-height: 1.62;
   color: #ebe6d8;
 }
@@ -2107,7 +2283,7 @@ html, body {
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border-hairline);
   font-family: var(--font-display);
-  font-size: 16.5px;
+  font-size: calc(17px * var(--reader-scale));
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #f2dfb1;
@@ -2178,7 +2354,7 @@ html, body {
 
 .reader-generator-callout p {
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: calc(14.5px * var(--reader-scale));
   line-height: 1.68;
   color: #d7e8f5;
 }
