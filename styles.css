@@ -1821,62 +1821,167 @@ html, body {
   text-align: center;
 }
 
-/* Lightbox Modal */
+/* Interactive Lightbox Inspector */
 .lightbox-panel {
-  width: min(980px, 94vw);
+  width: min(1240px, 96vw);
+  height: min(860px, 92vh);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: #11141c;
+  border: 1px solid rgba(212, 168, 83, 0.3);
+  transition: width 0.2s ease, height 0.2s ease, border-radius 0.2s ease;
+}
+
+#lightbox-modal.is-fullscreen {
+  padding: 0;
+}
+
+.lightbox-panel.is-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  border: none;
+}
+
+.lightbox-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  min-height: 48px;
+  background: #151822;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.lightbox-toolbar-left,
+.lightbox-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lightbox-toolbar a.reader-ctrl-btn {
+  text-decoration: none;
+}
+
+.lb-zoom-slider {
+  width: 120px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.lightbox-body-grid {
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.85fr);
-  max-height: 88vh;
+  grid-template-columns: minmax(0, 1fr) 310px;
 }
 
-.lightbox-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 5;
+.lightbox-body-grid.info-hidden {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.lightbox-media {
-  background: #0a0c11;
+.lightbox-body-grid.info-hidden .lightbox-info {
+  display: none;
+}
+
+.lightbox-stage {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #141824 0%, #090b10 80%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  overflow: auto;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
   border-right: 1px solid var(--border-subtle);
 }
 
+.lightbox-stage.is-panning {
+  cursor: grabbing;
+}
+
+.lightbox-media {
+  transform-origin: center center;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
 .lightbox-media img {
-  max-width: 100%;
-  max-height: 76vh;
+  display: block;
+  max-width: 78vw;
+  max-height: 74vh;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--archival-paper);
   padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
+  transition: filter 0.18s ease;
+}
+
+.lightbox-panel.is-fullscreen .lightbox-media img {
+  max-width: 90vw;
+  max-height: 84vh;
+}
+
+.lightbox-media.is-inverted img {
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.08);
+  background: #141720;
 }
 
 .lightbox-media svg {
-  max-width: 100%;
-  max-height: 78vh;
+  width: min(560px, 72vw);
+  height: auto;
+  max-height: 76vh;
   object-fit: contain;
   border-radius: 6px;
+  transition: filter 0.18s ease;
+}
+
+.lightbox-media.is-inverted svg {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+.lightbox-stage-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .lightbox-info {
-  padding: 22px;
+  padding: 20px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  background: #141721;
 }
 
 .lightbox-info h3 {
   margin: 0;
-  padding-right: 32px;
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -1892,7 +1997,7 @@ html, body {
 .lightbox-body {
   font-size: 13px;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .lightbox-sources {

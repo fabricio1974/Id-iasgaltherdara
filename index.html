@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <!-- Slim Milanote Top Bar (48px) -->
@@ -386,18 +386,61 @@
     </article>
   </div>
 
-  <!-- Image / SVG Lightbox Modal -->
+  <!-- Image / SVG Interactive Lightbox Inspector -->
   <div class="modal-backdrop hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="modal-panel lightbox-panel">
-      <button class="modal-close lightbox-close" type="button" data-close="lightbox-modal" aria-label="Fechar">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-      </button>
-      <div class="lightbox-media" id="lightbox-media"></div>
-      <div class="lightbox-info">
-        <h3 id="lightbox-title"></h3>
-        <p id="lightbox-caption" class="lightbox-caption"></p>
-        <div id="lightbox-body" class="lightbox-body"></div>
-        <div id="lightbox-sources" class="lightbox-sources"></div>
+    <div class="modal-panel lightbox-panel" id="lightbox-panel">
+      <header class="lightbox-toolbar">
+        <div class="lightbox-toolbar-left">
+          <div class="reader-ctrl-group" title="Zoom da imagem (- / + / 0 ou roda do mouse)">
+            <button class="reader-ctrl-btn" id="lb-zoom-out" type="button" aria-label="Diminuir zoom">−</button>
+            <button class="reader-ctrl-btn reader-font-readout" id="lb-zoom-reset" type="button" title="Resetar zoom e posição (0)">100%</button>
+            <button class="reader-ctrl-btn" id="lb-zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+          </div>
+          <input type="range" id="lb-zoom-slider" class="lb-zoom-slider" min="50" max="800" step="10" value="100" aria-label="Nível de zoom" />
+        </div>
+
+        <div class="lightbox-toolbar-right">
+          <button class="reader-ctrl-btn" id="lb-rotate-left" type="button" title="Girar 90° à esquerda">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><polyline points="3 3 3 8 8 8" /></svg>
+            <span>-90°</span>
+          </button>
+          <button class="reader-ctrl-btn" id="lb-rotate-right" type="button" title="Girar 90° à direita (R)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><polyline points="21 3 21 8 16 8" /></svg>
+            <span>+90°</span>
+          </button>
+          <button class="reader-ctrl-btn" id="lb-invert" type="button" title="Inverter cores para estudo de traço (I)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" /></svg>
+            <span>Inverter</span>
+          </button>
+          <button class="reader-ctrl-btn is-active" id="lb-toggle-info" type="button" title="Mostrar ou ocultar painel de detalhes">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="15" y1="3" x2="15" y2="21" /></svg>
+            <span>Info</span>
+          </button>
+          <a class="reader-ctrl-btn hidden" id="lb-open-original" href="#" target="_blank" rel="noopener noreferrer" title="Abrir imagem original em resolução máxima">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
+            <span>Original</span>
+          </a>
+          <button class="reader-ctrl-btn" id="lb-fullscreen" type="button" title="Alternar tela cheia (F)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            <span>Tela cheia</span>
+          </button>
+          <button class="modal-close" type="button" data-close="lightbox-modal" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="lightbox-body-grid" id="lightbox-body-grid">
+        <div class="lightbox-stage" id="lightbox-stage">
+          <div class="lightbox-media" id="lightbox-media"></div>
+          <div class="lightbox-stage-hint">Scroll para zoom (até 800%) • Arraste para mover • Duplo clique para dar zoom • R para girar</div>
+        </div>
+        <aside class="lightbox-info" id="lightbox-info">
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <div id="lightbox-body" class="lightbox-body"></div>
+          <div id="lightbox-sources" class="lightbox-sources"></div>
+        </aside>
       </div>
     </div>
   </div>
@@ -405,6 +448,6 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="./js/canvas.js?v=4"></script>
+  <script type="module" src="./js/canvas.js?v=5"></script>
 </body>
 </html>
