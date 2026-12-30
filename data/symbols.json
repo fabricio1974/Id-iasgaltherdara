@@ -12,22 +12,32 @@
     },
     {
       "id": "tria-prima",
-      "label": "Tria Prima & Substâncias",
+      "label": "Tria Prima & Fundamentos",
       "color": "#f59e0b"
     },
     {
+      "id": "substancias",
+      "label": "Substâncias & Aparatos",
+      "color": "#fb923c"
+    },
+    {
+      "id": "operacoes",
+      "label": "Operações & Zodíaco",
+      "color": "#2dd4bf"
+    },
+    {
       "id": "emblemas",
-      "label": "Emblemas & Operações",
+      "label": "Emblemas Alquímicos",
       "color": "#34d399"
     },
     {
       "id": "mitologias",
-      "label": "Mitologias & Geometria",
+      "label": "Mitologias & Geometria Sagrada",
       "color": "#a855f7"
     },
     {
       "id": "runas",
-      "label": "Runas & Tradições Arcaicas",
+      "label": "Runas & Grimórios",
       "color": "#f43f5e"
     }
   ],
@@ -655,7 +665,7 @@
       "latinName": "Monas Hieroglyphica",
       "glyph": "☿♈",
       "unicode": "Superglifo composto (1564)",
-      "symbolKey": "quintessence",
+      "symbolKey": "monas",
       "category": "emblemas",
       "origin": "John Dee — Antuérpia (1564)",
       "shortMeaning": "O superglifo matemático-hermético que condensa Lua, Sol, 4 Elementos e o Fogo de Áries em um único signo.",
@@ -1125,6 +1135,1286 @@
         "sowilo",
         "nordico",
         "grimorios"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Runic Block (U+16A0)",
+          "url": "https://www.unicode.org/charts/PDF/U16A0.pdf"
+        },
+        {
+          "label": "World History Encyclopedia — Runes",
+          "url": "https://www.worldhistory.org/Runes/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-aqua-regia",
+      "name": "Água-Régia / Aqua Regia",
+      "latinName": "Aqua Regia / Aqua Regis",
+      "glyph": "🜆",
+      "unicode": "U+1F706",
+      "symbolKey": "aqua_regia",
+      "category": "substancias",
+      "origin": "Pseudo-Geber (séc. XIV) & Tabelas Químicas de Bergman (1775)",
+      "shortMeaning": "A 'Água Real' (mistura de ácido nítrico e clorídrico) — único solvente capaz de dissolver o Ouro.",
+      "visualMotivation": "O símbolo da **Água-Régia** combina o **triângulo invertido da Água (🜄)** com a letra maiúscula **'R'** (de *Regia* / *Regis*, 'real') inscrita em seu interior ou sobreposta à sua face. Trata-se de um exemplo clássico de *notação híbrida ideográfico-alfabética*: o triângulo comunica imediatamente a natureza líquida e solvente da substância, enquanto a inicial latina especifica sua nobreza singular.\n\nVisualmente, a combinação da diagonal rígida do 'R' com o cálice triangular fechado gera uma tensão assimétrica sutil no centro do triângulo, distinguindo rapidamente este reagente soberano da água comum sem exigir traços ornamentais excessivos.",
+      "historicalContext": "Descrita pela primeira vez nos tratados latinos de **Pseudo-Geber** (*De inventione veritatis*, início do século XIV), a *Aqua Regia* é preparada misturando ácido nítrico (*aqua fortis*) com ácido clorídrico (ou sal amoníaco, NH₄Cl). Recebeu o título de 'Água Real' precisamente porque dissolvia o 'Rei dos Metais' — o ouro (☉) —, façanha impossível para qualquer ácido isolado conhecido na época.\n\nNa *chymistry* dos séculos XVI a XVIII (como nos manuais de Andreas Libavius, Nicolas Lémery e nas tabelas de afinidade de Étienne Geoffroy e Torbern Bergman), a Água-Régia era indispensável para purificar ouro, separar ligas de ouro e prata (*parting*) e preparar sais dourados medicinais como o *aurum potabile*.",
+      "circleUsage": "Empregue `aqua_regia` em círculos de **dissolução radical (*Solve*)** ou refino metálico, posicionando-o em oposição direta ao Sol/Ouro (☉) para narrar visualmente a capacidade de desconstruir até a matéria mais nobre. Funciona muito bem em medalhões triangulares invertidos no hemisfério inferior.",
+      "tags": [
+        "substancias",
+        "aqua-regia",
+        "acidos",
+        "solve",
+        "ouro",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-aqua-fortis",
+      "name": "Água-Forte / Ácido Nítrico",
+      "latinName": "Aqua Fortis / Spiritus Nitri",
+      "glyph": "🜅",
+      "unicode": "U+1F705",
+      "symbolKey": "aqua_fortis",
+      "category": "substancias",
+      "origin": "Alquimia Medieval Latina (Pseudo-Geber, c. 1300) & Gravura em Metal",
+      "shortMeaning": "A 'Água Forte' corrosiva (ácido nítrico) que dissolve a prata e grava chapas de cobre.",
+      "visualMotivation": "Seguindo o mesmo sistema modular da Água-Régia, o glifo da ***Aqua Fortis*** (🜅) inscreve a letra **'F'** (de *Fortis*, 'forte/corrosiva') — ou o monograma 'AF' em manuscritos barrocos — dentro do **triângulo descendente da Água (🜄)**. A ortogonalidade angular do 'F' contrasta nitidamente com os lados inclinados a 60° do triângulo, criando uma leitura instantânea de acidez e corte.\n\nEssa família de sinais triangulares com iniciais ('R', 'F', 'V') demonstra como a alquimia europeia desenvolveu uma proto-nomenclatura sistemática séculos antes da química moderna de Lavoisier.",
+      "historicalContext": "Obtida pela destilação conjunta de salitre (nitrato de potássio) e vitríolo (sulfato de ferro ou cobre) em retorta de vidro, a *Aqua Fortis* (ácido nítrico, HNO₃) foi descrita com clareza no *Corpus Pseudo-Geberianum* por volta de 1300. Como dissolvia a prata (☽) e o cobre (♀) mas deixava o ouro intacto, tornou-se o reagente-padrão das casas da moeda europeias para ensaios de pureza metálica.\n\nA partir do século XVI, a *Aqua Fortis* também revolucionou a história da arte ao dar origem à técnica da **água-forte** (*etching*), usada por mestres como Albrecht Dürer, Matthäus Merian (gravador da *Atalanta Fugiens*) e Rembrandt para corroer desenhos em chapas de cobre.",
+      "circleUsage": "Use `aqua_fortis` em círculos de **separação, gravação ou corrosão controlada**, pareado ao crescente lunar da Prata (☽) ou ao símbolo do Salitre (`nitre`). Seu contorno triangular com barras horizontais internas dialoga bem com estéticas de gravura em cobre (água-forte) monocromáticas.",
+      "tags": [
+        "substancias",
+        "aqua-fortis",
+        "acido-nitrico",
+        "gravura",
+        "separacao",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Metropolitan Museum of Art — Etching (Aqua Fortis)",
+          "url": "https://www.metmuseum.org/about-the-met/collection-areas/drawings-and-prints/materials-and-techniques/printmaking/etching"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-aqua-vitae",
+      "name": "Água da Vida / Aqua Vitae",
+      "latinName": "Aqua Vitae / Spiritus Vini",
+      "glyph": "🜈",
+      "unicode": "U+1F708",
+      "symbolKey": "aqua_vitae",
+      "category": "substancias",
+      "origin": "Escola de Salerno (séc. XII), Arnaldo de Vilanova & João de Rupescissa",
+      "shortMeaning": "O 'Espírito do Vinho' (etanol destilado), elixir de preservação e ponte entre Água e Fogo.",
+      "visualMotivation": "O símbolo da ***Aqua Vitae*** combina o **triângulo invertido da Água (🜄)** com o **'V'** (de *Vitae* / *Vini*) aninhado em paralelismo exato com as paredes do próprio triângulo, coroado por **três raios ou vapores ascendentes** acima da borda superior. Essa escolha gráfica traduz um paradoxo fascinante da natureza: um líquido claro como água que, ao tocar a chama, incendeia-se e sobe como vapor etéreo.\n\nO 'V' interno ecoa o próprio triângulo externo em escala menor (efeito de aninhamento concêntrico), enquanto os três traços no topo evocam a volatilidade sutil da destilação repetida.",
+      "historicalContext": "A destilação do álcool etílico a partir do vinho aparece documentada na Europa latina no século XII na Escola Médica de Salerno (*Mappae Clavicula*), sendo amplamente celebrada nos séculos XIII e XIV por **Taddeo Alderotti**, **Arnaldo de Vilanova** e **João de Rupescissa**. Este último identificou a *aqua ardens* ('água ardente') purificada por múltiplas destilações como a **Quintessência terrestre** — capaz de conservar carnes sem putrefação e extrair as virtudes medicinais de plantas.\n\nNos séculos XVI e XVII, o termo *Aqua Vitae* originou diretamente os nomes de destilados europeus como o *eau-de-vie* francês, o *akvavit* escandinavo e o *uisge beatha* gaélico (raiz da palavra *whisky*).",
+      "circleUsage": "Excelente para círculos de **cura, preservação, destilação ou síntese Fogo–Água**. Posicione `aqua_vitae` ao lado da `alembic` (Alambique) ou da `quintessence` para narrar a extração de uma essência pura a partir de matéria orgânica.",
+      "tags": [
+        "substancias",
+        "aqua-vitae",
+        "destilacao",
+        "quintessencia",
+        "elixir",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-arsenic",
+      "name": "Arsênico / Orpimento",
+      "latinName": "Arsenicum / Auripigmentum",
+      "glyph": "🜺",
+      "unicode": "U+1F73A",
+      "symbolKey": "arsenic",
+      "category": "substancias",
+      "origin": "Papiros Greco-Egípcios, Alquimia Árabe (Al-Razi) & Alberto Magno (séc. XIII)",
+      "shortMeaning": "O 'agente branqueador' do cobre, veneno volátil e mediador ambíguo entre enxofre e metal.",
+      "visualMotivation": "O símbolo tradicional do **Arsênico** (🜺) articula **dois círculos tangentes em eixo vertical** atravessados por **curvas sinuosas em 'S'** e unidos por um ponto focal central — silhueta que lembra um símbolo do infinito (`∞`) erguido verticalmente ou dois olhos de serpente ligados por fumaça.\n\nEssa dualidade circular expressa a reputação dúbia do arsênico no laboratório antigo: substância simultaneamente mineral e volátil (sublima diretamente de sólido para gás sem fundir), capaz tanto de branquear o cobre até imitar prata quanto de envenenar letalmente o operador.",
+      "historicalContext": "Desde a Antiguidade greco-egípcia, os sulfetos naturais de arsênico — o **orpimento** amarelo-ouro (*auripigmentum*, As₂S₃) e o **realgar** vermelho-rubi (As₄S₄) — eram classificados por Zósimo de Panópolis e pelo médico persa **Al-Razi** entre os 'espíritos' voláteis da alquimia, ao lado do enxofre, do mercúrio e do sal amoníaco.\n\nAcredita-se que **Alberto Magno** (c. 1250) tenha sido o primeiro a isolar o arsênico elementar aquecendo orpimento com sabão. Nos séculos XVI e XVII, o arsênico branco (As₂O₃) tornou-se infame como veneno cortesão, mas também era valorizado em ligas metálicas ('cobre branco') e na vidraria veneziana.",
+      "circleUsage": "Por seu formato vertical de dupla órbita com ondas tangentes, `arsenic` funciona muito bem em círculos de **transmutação perigosa, sublimação ou dualidade veneno/remédio**. Coloque-o em eixos laterais contrabalanceando `cinnabar` ou `antimony`.",
+      "tags": [
+        "substancias",
+        "arsenico",
+        "orpimento",
+        "sublimacao",
+        "al-razi",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Albert the Great",
+          "url": "https://plato.stanford.edu/entries/albert-great/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-bismuth",
+      "name": "Bismuto / Marcasita Branca",
+      "latinName": "Bismuthum / Wismuthum",
+      "glyph": "🜘",
+      "unicode": "U+1F718",
+      "symbolKey": "bismuth",
+      "category": "substancias",
+      "origin": "Mineração Saxônica (Georgius Agricola, 1546) & Torbern Bergman (1775)",
+      "shortMeaning": "O semimetal cristalino iridescente — ponte misteriosa entre o estanho, o chumbo e a prata.",
+      "visualMotivation": "O glifo histórico do **Bismuto** (🜘, codificado nas tabelas químicas do século XVIII e no bloco Unicode) consiste em um **semicírculo aberto voltado para cima** repousando diretamente sobre um **círculo completo** marcado por um traço horizontal interno. A silhueta remete imediatamente ao signo zodiacal de Touro (♉) ou a um cálice lunar pousado sobre o globo do Sal (🜔).\n\nGraficamente, a abertura superior em taça sugere receptividade e expansão cristalina — propriedade física real do bismuto, que, assim como a água, **expande de volume ao solidificar** formando cristais escalonados geométricos (*hopper crystals*).",
+      "historicalContext": "Durante séculos, o bismuto foi confundido com chumbo, estanho ou antimônio, sendo chamado pelos mineiros alemães de *Wismut* ('prado branco') ou *tectum argenti* ('prata em formação', por acreditarem que o metal ainda estava amadurecendo na terra rumo à prata). **Georgius Agricola** descreveu-o claramente em *De Natura Fossilium* (1546) e *De Re Metallica* (1556) como um metal distinto.\n\nNo século XVIII, **Claude François Geoffroy** (1753) demonstrou definitivamente que o bismuto era um elemento próprio distinto do chumbo, e **Torbern Bergman** (1775) fixou sua notação simbólica clássica usada até o advento das fórmulas literais de Berzelius.",
+      "circleUsage": "Com sua silhueta limpa em 'cálice sobre globo', `bismuth` é ideal para medalhões de **cristalização geométrica, ligas metálicas de baixo ponto de fusão ou síntese intermediária**. Combina perfeitamente com `sal` e `mercurius` em tríades cristalinas.",
+      "tags": [
+        "substancias",
+        "bismuto",
+        "semimetais",
+        "agricola",
+        "cristalizacao",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Internet Archive — De Re Metallica (Georgius Agricola, Hoover transl.)",
+          "url": "https://archive.org/details/deremetallica00agri"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-cinnabar",
+      "name": "Cinábrio / Vermelhão",
+      "latinName": "Cinnabaris / Minium",
+      "glyph": "🜓",
+      "unicode": "U+1F713",
+      "symbolKey": "cinnabar",
+      "category": "substancias",
+      "origin": "Alquimia Taoísta (Ge Hong, séc. IV) & Alquimia Greco-Árabe-Latina",
+      "shortMeaning": "Sulfeto de mercúrio vermelho-sangue (HgS) — prova material da união entre Enxofre e Mercúrio e símbolo da Rubedo.",
+      "visualMotivation": "O símbolo alquímico europeu do **Cinábrio** (🜓) desenha uma **dupla curva sinuosa em forma de '3'** sustentada por barras curtas nas extremidades e **cortada horizontalmente no ponto de inflexão central**. A forma evoca duas ondas ou dois ciclos ligados em um único eixo, refletindo a natureza dual do mineral: composto de dois princípios opostos (Mercúrio líquido e Enxofre sólido) fundidos em um único cristal escarlate.\n\nSua silhueta assimétrica voltada para a direita confere ritmo orgânico e caligráfico quando cercada por símbolos excessivamente rígidos como quadrados ou triângulos.",
+      "historicalContext": "O cinábrio (sulfeto de mercúrio, HgS) é o principal minério de onde se extrai o mercúrio metálico e um dos pigmentos mais preciosos da Antiguidade (o vermelhão). Na **China Antiga**, o cinábrio (*dān*, 丹) foi a pedra angular absoluta da alquimia operacional (*waidan*, literalmente 'alquimia do cinábrio externo'): no tratado *Baopuzi* de **Ge Hong** (c. 320 d.C.), a reversibilidade entre o cinábrio vermelho e o mercúrio prateado era vista como a chave da imortalidade.\n\nNo mundo islâmico e europeu, a síntese artificial de cinábrio a partir de enxofre e mercúrio fundamentou a teoria metálica de Jabir ibn Hayyan e tornou-se o modelo empírico da fase vermelha final da Grande Obra (*Rubedo*).",
+      "circleUsage": "Use `cinnabar` como ponto focal ou catalisador de círculos dedicados à **Rubedo (Obra em Vermelho)**, à síntese Enxofre–Mercúrio ou ao sincretismo entre alquimia europeia e *waidan* taoísta (combinado ao `bagua`).",
+      "tags": [
+        "substancias",
+        "cinabrio",
+        "rubedo",
+        "mercurio",
+        "enxofre",
+        "waidan"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-vitriol",
+      "name": "Vitríolo / V.I.T.R.I.O.L.",
+      "latinName": "Vitriolum (Sulfatos Metálicos)",
+      "glyph": "🜖",
+      "unicode": "U+1F716",
+      "symbolKey": "vitriol",
+      "category": "substancias",
+      "origin": "Basílio Valentim (Azoth, 1613) & Química Setecentista",
+      "shortMeaning": "Os cristais vítreos de sulfatos metálicos ('Leão Verde') e o famoso acrônimo hermético da busca interior.",
+      "visualMotivation": "O símbolo clássico do **Vitríolo** (🜖) apresenta um **círculo perfeito dividido em quatro quadrantes por uma cruz equilátera interna** com um núcleo central destacado — forma idêntica à roda dos quatro elementos contida dentro da unidade cósmica. Em variantes barrocas, o círculo também aparece acompanhado de um ponto ou pequeno triângulo central.\n\nEssa geometria de 'alvo quadripartido' comunica simultaneamente **centralidade, interioridade e estrutura cristalina**: ela dirige o olhar exatamente para o ponto de interseção no centro da terra (*Interiora Terrae*), materializando visualmente o lema *V.I.T.R.I.O.L.*",
+      "historicalContext": "Na prática laboratorial, 'vitríolo' (do latim *vitrum*, 'vidro', pela aparência vítrea de seus cristais) designava os sulfatos metálicos hidratados — especialmente o **vitríolo verde** (sulfato de ferro, FeSO₄, o célebre 'Leão Verde' capaz de gerar ácido sulfúrico/'óleo de vitríolo' por destilação seca) e o **vitríolo azul** (sulfato de cobre, CuSO₄).\n\nNo plano filosófico, o tratado *Azoth* (1613), atribuído a Basílio Valentim, imortalizou a palavra como acrônimo latino gravado em anel circular: ***Visita Interiora Terrae Rectificando Invenies Occultum Lapidem*** ('Visita o interior da terra e, retificando, encontrarás a pedra oculta') — um dos mottos mais icônicos da iconografia alquímica.",
+      "circleUsage": "Perfeito como **âncora central de simetria quaternária (N=4)** ou nos quatro nós cardeais de um círculo clássico da Proposta 1 com a inscrição latina *V.I.T.R.I.O.L.* no anel perimetral.",
+      "tags": [
+        "substancias",
+        "vitriolo",
+        "azoth",
+        "leao-verde",
+        "quatro-elementos",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-nitre",
+      "name": "Salitre / Nitro",
+      "latinName": "Nitrum / Sal Petrae",
+      "glyph": "🜕",
+      "unicode": "U+1F715",
+      "symbolKey": "nitre",
+      "category": "substancias",
+      "origin": "Tabelas Químicas Europeias (sécs. XVI–XVIII, Boyle, Mayow & Bergman)",
+      "shortMeaning": "O 'Sal de Pedra' (nitrato de potássio) — portador do 'espírito aéreo' ígneo e oposto geométrico exato do Sal.",
+      "visualMotivation": "O símbolo do **Salitre/Nitro** (🜕) é uma lição magistral de economia semiótica: um **círculo perfeito cortado ao meio por uma linha vertical** — exatamente uma rotação de 90° em relação ao símbolo do **Sal comum (🜔)**, cuja linha divisória é horizontal.\n\nPor que essa rotação de 90° faz tanto sentido? Porque, enquanto o Sal comum é fixo, incombustível e repousa horizontalmente na terra, o Salitre deflagra com violência vertical quando aquecido com carvão ou enxofre, liberando uma coluna de fogo e 'ar nitro-aéreo' (oxigênio). Uma única mudança de eixo comunica instantaneamente a transição do repouso para a ignição.",
+      "historicalContext": "Conhecido como *sal petrae* ('sal da rocha'), o nitrato de potássio (KNO₃) era colhido em eflorescências de cavernas e estábulos e constituiu um dos reagentes mais estratégicos da Idade Moderna — indispensável tanto para fabricar pólvora negra quanto para destilar ácido nítrico (*aqua fortis*).\n\nNo século XVII, químicos ingleses como **Robert Boyle** e **John Mayow** (*Tractatus Quinque*, 1674) e o polonês **Michael Sendivogius** (*Novum Lumen Chymicum*, 1604) desenvolveram a teoria do 'salitre aéreo' (*sal nitrum* invisível presente no ar), antecipando em mais de um século a descoberta do oxigênio como princípio vital da combustão e da respiração.",
+      "circleUsage": "Crie um **par dialético minimalista** colocando `sal` (divisão horizontal) e `nitre` (divisão vertical) em polos opostos do círculo para expressar tensão entre estabilidade e ignição explosiva. Também é o complemento histórico exato de `aqua_fortis` e `sulfur`.",
+      "tags": [
+        "substancias",
+        "salitre",
+        "nitro",
+        "combustao",
+        "sendivogius",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Robert Boyle",
+          "url": "https://plato.stanford.edu/entries/boyle/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-borax",
+      "name": "Bórax / Tincal",
+      "latinName": "Borax / Chrysocolla",
+      "glyph": "🜣",
+      "unicode": "U+1F723",
+      "symbolKey": "borax",
+      "category": "substancias",
+      "origin": "Alquimia Islâmica (Jabir / Al-Razi) & Metalurgia Renascentista (Agricola)",
+      "shortMeaning": "O sal fundente universal ('solda do ouro') que dissolve óxidos e une metais no cadinho.",
+      "visualMotivation": "Nos compêndios químicos dos séculos XVII e XVIII (como os de Johann Conrad Barchusen e Torbern Bergman), o **Bórax** é representado por uma **grade ortogonal simétrica de duas hastes verticais travadas por duas barras horizontais paralelas** (uma estrutura em 'H' duplo ou grade de fusão com ponto central).\n\nGraficamente, esse entrelaçamento em rede quadrada evoca a função exata do bórax na ourivesaria e na alquimia: agir como **ponte de soldagem e matriz vítrea** que mantém dois metais limpos e unidos durante a fusão em altíssima temperatura.",
+      "historicalContext": "Importado desde a Idade Média dos lagos salgados secos do Tibete e da Ásia Central através da Rota da Seda (sob o nome persa/árabe *būraq* ou *tinkal*), o borato de sódio hidratado era um insumo precioso para ourives, vidreiros e alquimistas europeus.\n\nNo tratado *De Re Metallica* (1556), Georgius Agricola explica como o bórax ('crisocola', literalmente 'cola de ouro') era indispensável para fundir metais refratários e soldar joias de ouro e prata sem que se oxidassem ao fogo — papel que hoje permanece idêntico nos fluxos de soldagem e na fabricação de vidro borossilicato.",
+      "circleUsage": "Por sua geometria estritamente ortogonal e gradeada, `borax` funciona como um **selo de ligação estrutural** em pontos de junção entre eixos ou em círculos voltados à forja, soldagem e transmutação metálica, ao lado de `crucible` e `amalgam`.",
+      "tags": [
+        "substancias",
+        "borax",
+        "metalurgia",
+        "fundente",
+        "agricola",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Internet Archive — De Re Metallica (Georgius Agricola)",
+          "url": "https://archive.org/details/deremetallica00agri"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-alembic",
+      "name": "Alambique / Cucúrbita",
+      "latinName": "Alembicus / Ambix",
+      "glyph": "🜪",
+      "unicode": "U+1F72A",
+      "symbolKey": "alembic",
+      "category": "substancias",
+      "origin": "Maria, a Judia & Zósimo de Panópolis (Alexandria, sécs. I–IV d.C.)",
+      "shortMeaning": "O aparato emblemático da destilação — vaso de subida do vapor e queda da essência purificada.",
+      "visualMotivation": "O símbolo do **Alambique** (🜪) é um pictograma técnico depurado ao extremo: um **bojo esférico inferior** (a *cucúrbita*, que recebe o calor), uma **cúpula arredondada superior** (o *ambix* ou elmo condensador) e um **bico longo inclinado para baixo e para a direita** culminando em uma gota condensada.\n\nEssa silhueta assimétrica é um verdadeiro diagrama de fluxo em miniatura: o olho sobe pelo bojo aquecido, contorna a abóbada e desce em diagonal pelo bico até a gota destilada — capturando em poucos traços o ciclo completo de evaporação e condensação.",
+      "historicalContext": "O alambique (do grego *ambix*, 'tampa/vaso', passado ao árabe como *al-inbīq*) representa uma das maiores invenções tecnológicas da história da química. Suas primeiras descrições e ilustrações detalhadas provêm de **Maria, a Judia** (a quem também se atribui o banho-maria e o *tribikos* de três bicos) e de **Zósimo de Panópolis** (c. 300 d.C.), preservadas nos manuscritos gregos do *Codex Marcianus gr. 299*.\n\nAperfeiçoado em vidro e cobre por alquimistas do mundo islâmico como Al-Razi e Jabir ibn Hayyan, o alambique possibilitou a produção de águas florais, óleos essenciais, ácidos minerais e álcool destilado, tornando-se o ícone visual universal do laboratório alquímico.",
+      "circleUsage": "Por possuir forte direcionalidade diagonal para a direita/baixo, `alembic` é um recurso excelente para a **Proposta 2 (Vetor Assimétrico & Fluxo Direcional)**: alinhe o bico do alambique apontando diretamente para um medalhão receptor (como `aqua_vitae` ou `quintessence`) para narrar o circuito de destilação.",
+      "tags": [
+        "substancias",
+        "aparatos",
+        "alambique",
+        "destilacao",
+        "zosimo",
+        "maria-a-judia"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-crucible",
+      "name": "Cadinho / Crucibulum",
+      "latinName": "Crucibulum / Tigillum",
+      "glyph": "🜮",
+      "unicode": "U+1F72E",
+      "symbolKey": "crucible",
+      "category": "substancias",
+      "origin": "Metalurgia Antiga & Laboratórios de Chymistry (Hesse / Renascimento)",
+      "shortMeaning": "O vaso refratário que suporta o fogo extremo para fundir, provar e purificar metais.",
+      "visualMotivation": "O glifo alquímico do **Cadinho** (🜮) une um **trapézio invertido em forma de taça** (o perfil clássico do vaso refratário de boca larga) a uma **cruz equilátera** na base (ou inscrita no centro, em variantes seiscentistas). A etimologia medieval (*crucibulum*, frequentemente associada pelos alquimistas a *crux*, 'cruz') reforçou essa ligação visual entre o recipiente de fundição e a 'provação pelo fogo'.\n\nGeometricamente, o vaso aberto no topo com cruz vertical na base cria uma silhueta altamente estável e simétrica, evocando tanto um cálice ritual quanto um altar de fusão.",
+      "historicalContext": "Os cadinhos de argila refratária — especialmente os célebres **cadinhos triangulares de Hesse** (Alemanha), fabricados a partir do século XV com argila rica em quartzo e caulim que resistia a choques térmicos brutais sem rachar — eram a peça mais essencial de qualquer laboratório alquímico ou ensaio metalúrgico.\n\nEscavações arqueológicas em laboratórios renascentistas (como o de Oberstockstall na Áustria e o de Tycho Brahe em Uraniborg) revelaram centenas de cadinhos triangulares preservando resíduos microscópicos de antimônio, chumbo, prata e ouro — testemunho material da rigorosa prática experimental da *chymistry*.",
+      "circleUsage": "Posicione `crucible` na base inferior (6 horas) de um círculo de forja ou calcinação, imediatamente acima de um triângulo do Fogo (`ignis`) ou abaixo do metal a ser purificado (`antimony` / `sol`), criando um eixo vertical narrativo de provação pelo fogo.",
+      "tags": [
+        "substancias",
+        "aparatos",
+        "cadinho",
+        "fundicao",
+        "fogo",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-retort",
+      "name": "Retorta / Vaso Curvo",
+      "latinName": "Retorta",
+      "glyph": "🜭",
+      "unicode": "U+1F72D",
+      "symbolKey": "retort",
+      "category": "substancias",
+      "origin": "Alquimia Islâmica (Al-Razi) & Química Europeia (sécs. XVI–XIX)",
+      "shortMeaning": "Vaso de vidro soprado em peça única com pescoço curvado para destilação seca e ácidos corrosivos.",
+      "visualMotivation": "O símbolo da **Retorta** (🜭) estiliza a forma orgânica inconfundível do frasco de vidro soprado em peça única: uma **esfera fechada** de cujo topo nasce um **pescoço tubular continuamente curvado para baixo** (do latim *retortus*, 'torcido para trás').\n\nDiferentemente do alambique de duas peças (cujo bico reto cria ângulo agudo), a retorta exibe uma curva contínua em 'C' invertido que lhe confere elegância hidrodinâmica e uma assimetria fluida perfeitamente legível mesmo em tamanhos reduzidos.",
+      "historicalContext": "Enquanto o alambique possuía junta encaixada entre a cucúrbita e o elmo (por onde vapores extremamente corrosivos podiam vazar), a **retorta** era soprada em um único corpo contínuo de vidro ou modelada em grés refratário. Essa inovação tornou-a o instrumento preferido a partir do século XVI para destilações em alta temperatura — como a preparação de ácido nítrico (*aqua fortis*), ácido sulfúrico (*óleo de vitríolo*) e a célebre descoberta do fósforo por Hennig Brand em 1669.\n\nNo século XVIII, Antoine Lavoisier utilizou retortas de pescoço de cisne em seus experimentos decisivos com óxido de mercúrio que inauguraram a química moderna.",
+      "circleUsage": "Use `retort` em composições assimétricas ou laboratoriais (Proposta 2) em par com `alembic` ou `distillation`, aproveitando a curva descendente do pescoço para acompanhar a curvatura interna de um anel concêntrico.",
+      "tags": [
+        "substancias",
+        "aparatos",
+        "retorta",
+        "destilacao",
+        "vidraria",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Instruments & Artifacts",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-calcination",
+      "name": "Calcinação / Calcinatio",
+      "latinName": "Calcinatio",
+      "glyph": "🝐",
+      "unicode": "U+1F750",
+      "symbolKey": "calcination",
+      "category": "operacoes",
+      "origin": "George Ripley (Compound of Alchymy, 1471) & Notação Operacional Barroca",
+      "shortMeaning": "A primeira porta da Grande Obra: redução pelo fogo intenso até restarem apenas cinzas brancas puras (calx).",
+      "visualMotivation": "O símbolo operacional da **Calcinação** deriva graficamente do signo zodiacal ígneo de **Áries (♈)** — os dois arcos convergentes do fogo iniciador — reforçado por **barras horizontais transversais** que representam a redução da substância ao leito plano de cinzas (*calx*).\n\nVisualmente, os dois ramos curvos descem como chamas convergindo para um foco inferior e assentam-se sobre a linha horizontal da base, traduzindo a transformação do sólido bruto em pó mineral refinado pelo calor.",
+      "historicalContext": "Nos tratados medievais e renascentistas sobre os estágios do *Magnum Opus* — especialmente nas *Doze Portas* de **George Ripley** (*The Compound of Alchymy*, 1471) e em Joseph Quercetanus —, a **Calcinação** inaugura o processo alquímico. No laboratório real, consistia em aquecer fortemente um metal ou mineral (como calcário, chumbo ou estanho) ao ar livre no forno de reverberação até convertê-lo em um óxido pulverulento (*calx*).\n\nSimbolicamente, a calcinação correspondia à destruição do ego e das impurezas superficiais pelo fogo da prova, abrindo caminho para a subsequente dissolução (*Solutio*) das cinzas purificadas.",
+      "circleUsage": "Coloque `calcination` na posição inicial (12 horas ou 1ª estação horária) de um círculo narrativo de operações alquímicas, combinado ao elemento Fogo (`ignis`) e ao signo de Áries (`aries_calc`).",
+      "tags": [
+        "operacoes",
+        "calcinacao",
+        "ripley",
+        "fogo",
+        "magnum-opus",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-sublimation",
+      "name": "Sublimação / Sublimatio",
+      "latinName": "Sublimatio",
+      "glyph": "🝞",
+      "unicode": "U+1F75E",
+      "symbolKey": "sublimation",
+      "category": "operacoes",
+      "origin": "Notação Alquímica Europeia (sécs. XVI–XVIII) & Tradição Zodiacal (Libra)",
+      "shortMeaning": "Passagem direta do sólido ao estado de vapor elevado — espiritualização e refinamento da matéria.",
+      "visualMotivation": "O símbolo tradicional da **Sublimação** (🝞) ecoa diretamente o glifo de **Libra (♎)** — um **arco semicircular erguendo-se acima de uma linha horizontal de base** — coroado por uma **seta vertical ascendente** que aponta para o zênite.\n\nEssa arquitetura visual é extraordinariamente clara: a linha inferior representa o corpo sólido depositado no fundo do vaso; o domo semicircular representa o desprendimento do vapor que se arqueia para fora do plano material; e a seta vertical confirma a elevação direta rumo ao alto (*sublimis*, 'elevado').",
+      "historicalContext": "Na prática química desde a Antiguidade (Jabir ibn Hayyan, Al-Razi, Pseudo-Geber), a **sublimação** era uma das técnicas mais admiradas de purificação: substâncias como enxofre, sal amoníaco, cânfora, arsênico e cloreto de mercúrio (sublimado corrosivo), quando aquecidas no vaso *aludel*, vaporizavam-se sem derreter e recristalizavam em cristais brancos puros na cúpula fria superior.\n\nNa filosofia hermética, sublimar significava literalmente 'dar asas ao fixo' — elevar a matéria densa ao plano do espírito antes de trazê-la de volta à terra em estado regenerado.",
+      "circleUsage": "Use `sublimation` no hemisfério superior de um círculo polarizado em oposição direta à `coagulation` (base inferior), estabelecendo o eixo vertical clássico de ascensão e descida (*Solve et Coagula* / *Ascendit a terra in coelum*).",
+      "tags": [
+        "operacoes",
+        "sublimacao",
+        "elevacao",
+        "vapor",
+        "magnum-opus",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Esoteric Archives — Emerald Tablet of Hermes",
+          "url": "https://www.esotericarchives.com/hermetica/emerald.htm"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-distillation",
+      "name": "Destilação / Destillatio",
+      "latinName": "Destillatio / Circulatio",
+      "glyph": "🝠",
+      "unicode": "U+1F760",
+      "symbolKey": "distillation",
+      "category": "operacoes",
+      "origin": "Tradição Alexandrina & Manuais Alquímicos Renascentistas (Brunschwig, 1500)",
+      "shortMeaning": "Ciclo contínuo de vaporização e condensação gota a gota que separa o sutil do espesso.",
+      "visualMotivation": "Nosso glifo de **Destilação** sintetiza a mecânica do processo em uma simetria vertical rigorosa: uma **haste axial com seta ascendente** atravessa **dois arcos opostos de condensação** (um domo superior que capta o vapor e uma bacia inferior que recolhe as gotas), com um **núcleo central** representando a gota destilada (*stilla*).\n\nA composição traduz visualmente a famosa instrução da *Tábua de Esmeralda*: *\"Separabis terram ab igne, subtile a spisso, suaviter, cum magno ingenio\"* ('Separarás a terra do fogo, o sutil do espesso, suavemente, com grande engenho').",
+      "historicalContext": "Embora a destilação já existisse na Alexandria greco-egípcia e no mundo islâmico medieval, foi no Renascimento alemão — com o monumental livro ilustrado ***Liber de Arte Distillandi*** (Estrasburgo, 1500) de **Hieronymus Brunschwig** — que a arte destilatória se popularizou por toda a Europa.\n\nNo laboratório alquímico, a destilação repetida no mesmo vaso fechado era chamada de **Circulação** (realizada no famoso vaso *Pelicano*, cujo formato de dois braços curvados devolvia o condensado ao fundo continuamente), servindo de metáfora perfeita para o aperfeiçoamento cíclico dentro de um círculo fechado.",
+      "circleUsage": "Ideal para **anéis de fluxo contínuo** ou no eixo vertical central de círculos de purificação e refino, conectando `alembic` (aparato) a `aqua_vitae` (produto).",
+      "tags": [
+        "operacoes",
+        "destilacao",
+        "circulacao",
+        "brunschwig",
+        "magnum-opus",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Hieronymus Brunschwig & Distillation",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-dissolution",
+      "name": "Dissolução / Solutio",
+      "latinName": "Solutio / Dissolutio",
+      "glyph": "🝓",
+      "unicode": "U+1F753",
+      "symbolKey": "dissolution",
+      "category": "operacoes",
+      "origin": "Tradição Alquímica Medieval & Notação Operacional (sécs. XVI–XVIII)",
+      "shortMeaning": "O polo 'Solve' da alquimia: dissolver corpos rígidos em meio líquido para liberar sua essência oculta.",
+      "visualMotivation": "O símbolo da **Dissolução** (*Solutio*) combina um **círculo superior** (o corpo sólido íntegro) suspenso diretamente sobre **duas ondas sinusoidais paralelas** (o solvente aquoso em movimento). Essa justaposição lembra tanto o Sol mergulhando no oceano quanto um cristal se desfazendo na água.\n\nA fluidez das ondas horizontais quebra a rigidez geométrica do círculo, criando uma leitura intuitiva de liquidez, imersão e desagregação controlada.",
+      "historicalContext": "Na máxima fundamental da alquimia ocidental — ***Solve et Coagula*** ('Dissolve e Coagula') —, a *Solutio* representa a primeira grande metade do trabalho: nenhuma matéria pode ser verdadeiramente transmutada enquanto permanecer presa em sua forma rígida anterior.\n\nNos tratados de George Ripley e no *Rosarium Philosophorum* (1550), a dissolução é frequentemente ilustrada pelo 'Banho do Rei' ou pela imersão do Sol e da Lua na fonte mercurial, enquanto na prática química correspondia à dissolução de metais e sais em água, vinagre destilado ou ácidos minerais.",
+      "circleUsage": "Combine `dissolution` (no flanco esquerdo ou anel externo) com `coagulation` (no flanco direito ou núcleo interno) para construir um circuito visual completo de ***Solve et Coagula***.",
+      "tags": [
+        "operacoes",
+        "dissolucao",
+        "solve",
+        "agua",
+        "magnum-opus",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-coagulation",
+      "name": "Coagulação / Coagulatio",
+      "latinName": "Coagulatio / Fixatio",
+      "glyph": "🝡",
+      "unicode": "U+1F761",
+      "symbolKey": "coagulation",
+      "category": "operacoes",
+      "origin": "Tradição Hermética Medieval & Renascentista (Ripley, Paracelso)",
+      "shortMeaning": "O polo 'Coagula' da alquimia: cristalização, fixação do volátil e materialização permanente.",
+      "visualMotivation": "Nosso glifo de **Coagulação** (*Coagulatio*) traduz a força da gravidade e da fixação com clareza arquitetônica: uma **seta vertical descendente** crava-se sobre **duas bases horizontais paralelas pesadas** (como estratos de rocha ou um pedestal de ancoragem).\n\nEnquanto a Sublimação aponta para o céu e a Dissolução ondula em fluido, a Coagulação desce e se estabiliza em linhas retas horizontais sólidas — expressando a passagem do vapor ou do líquido de volta ao cristal incorruptível.",
+      "historicalContext": "Na sequência clássica das operações alquímicas (Ripley, Basílio Valentim), a *Coagulatio* é o contraponto indispensável da *Solutio*: após dissolver e purificar a matéria, o alquimista precisa 'fixar o volátil' (*figere volatile*) para que a nova substância não se evapore nem se corrompa ao fogo.\n\nNo laboratório, a coagulação abrangia a cristalização de sais por evaporação, a precipitação de sólidos a partir de soluções e o endurecimento de amálgamas. Simbolicamente, marca a encarnação definitiva do espírito purificado em um corpo material glorificado — a própria Pedra Filosofal.",
+      "circleUsage": "Posicione `coagulation` na base (6 horas) ou no núcleo final de convergência de um círculo de criação/materialização, contrabalanceando `sublimation` no topo (12 horas) ou `dissolution` no polo oposto.",
+      "tags": [
+        "operacoes",
+        "coagulacao",
+        "coagula",
+        "fixacao",
+        "terra",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-putrefaction",
+      "name": "Putrefação / Putrefactio",
+      "latinName": "Putrefactio / Nigredo",
+      "glyph": "🝤",
+      "unicode": "U+1F764",
+      "symbolKey": "putrefaction",
+      "category": "operacoes",
+      "origin": "Alquimia Medieval & Barroca (Rosarium Philosophorum, 1550; Mylius, 1622)",
+      "shortMeaning": "Decomposição fértil na escuridão da Nigredo — a morte da semente necessária para o renascimento.",
+      "visualMotivation": "O símbolo da **Putrefação** (🝤) combina um **triângulo invertido descendente** (matéria úmida mergulhando na terra) cortado por uma **linha quebrada em zigue-zague descendente** (fratura e decomposição estrutural) e ancorado por uma **cruz inferior** (morte/sepultamento material).\n\nA quebra deliberada da linha reta em zigue-zague introduz uma tensão gráfica de desconstrução orgânica — distinta da limpeza geométrica dos elementos puros — evocando a fermentação obscura que precede a vida nova.",
+      "historicalContext": "Na biologia e na alquimia pré-modernas, a *Putrefactio* não era vista como um fim estéril, mas como a **matriz indispensável da geração**: citando a metáfora evangélica do grão de trigo que precisa morrer na terra para dar fruto (João 12:24), alquimistas como **Paracelso**, **Michael Maier** e **Johann Daniel Mylius** (*Philosophia Reformata*, 1622) descreviam a putrefação como a chave da fase negra (*Nigredo*).\n\nEm termos laboratoriais, correspondia à fermentação prolongada em calor brando (*fimum equinum*, esterco de cavalo em decomposição usado como incubadora térmica constante) ou ao escurecimento de sulfetos metálicos no vaso selado.",
+      "circleUsage": "Use `putrefaction` em círculos sombrios de **Nigredo, necromancia estilizada ou decomposição/renascimento**, pareado a `saturn` (Saturno/Chumbo) e `caput_mortuum` em paletas de alto contraste monocromático.",
+      "tags": [
+        "operacoes",
+        "putrefacao",
+        "nigredo",
+        "fermentacao",
+        "saturno",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Internet Archive — Philosophia Reformata (J. D. Mylius, 1622)",
+          "url": "https://archive.org/details/philosophiarefor00myli"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-caput-mortuum",
+      "name": "Caput Mortuum / Cabeça Morta",
+      "latinName": "Caput Mortuum / Terra Damnata",
+      "glyph": "🝎",
+      "unicode": "U+1F74E",
+      "symbolKey": "caput_mortuum",
+      "category": "operacoes",
+      "origin": "Alquimia Europeia & Química Setecentista (sécs. XVI–XVIII)",
+      "shortMeaning": "O resíduo escuro deixado no fundo da retorta após a destilação — crânio estilizado da Nigredo.",
+      "visualMotivation": "O símbolo do ***Caput Mortuum*** (🝎, literalmente 'Cabeça Morta') é um dos pictogramas mais expressivos e minimalistas de toda a notação alquímica: um **círculo simples contendo três pontos internos dispostos em triângulo invertido** — dois pontos superiores para as órbitas oculares e um ponto inferior para a cavidade nasal/bucal, formando um **crânio humano perfeitamente estilizado**.\n\nCom apenas quatro primitivas circulares, o glifo sintetiza simultaneamente o conceito de resíduo morto (*memento mori* da matéria esgotada) e a geometria de uma tríade invertida contida no vaso fechado.",
+      "historicalContext": "Na prática laboratorial dos séculos XVI a XVIII, *caput mortuum* (ou *terra damnata*, 'terra condenada') designava o resíduo sólido seco e aparentemente inerte que restava no fundo da retorta após a destilação seca de substâncias como o vitríolo de ferro. Curiosamente, esse resíduo de óxido férrico (Fe₂O₃) possuía uma cor púrpura-amarronzada tão bela e permanente que se tornou um famoso pigmento artístico — o **violeta *caput mortuum***, muito usado na pintura barroca para sombras de carnation e vestes.\n\nNa filosofia alquímica, porém, os mestres advertiam que não se deve desprezar o *Caput Mortuum*: é exatamente dessas cinzas escuras que, após lavagem e calcinação, extrai-se o Sal fixo indispensável à Pedra.",
+      "circleUsage": "Excelente como **selo de advertência, contenção ou fase inicial (Nigredo)** em círculos de estética gótica ou de grimório (Proposta 4). Sua silhueta limpa em 3 pontos internos mantém legibilidade absoluta mesmo em medalhões minúsculos.",
+      "tags": [
+        "operacoes",
+        "caput-mortuum",
+        "nigredo",
+        "cranio",
+        "pigmento",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-philosophical-sulfur",
+      "name": "Enxofre Filosófico / Enxofre Negro",
+      "latinName": "Sulfur Philosophorum / Sulfur Nigrum",
+      "glyph": "🜏",
+      "unicode": "U+1F70F",
+      "symbolKey": "philosophical_sulfur",
+      "category": "operacoes",
+      "origin": "Tradição Alquímica Barroca (sécs. XVII–XVIII, Barchusen & Bergman)",
+      "shortMeaning": "O princípio ígneo transmutado e duplicado — fogo secreto dos filósofos distinto do enxofre vulgar.",
+      "visualMotivation": "O símbolo do **Enxofre Filosófico** (🜏) toma o glifo clássico do Enxofre comum (🜍 — triângulo do Fogo sobre cruz simples) e **duplica a barra horizontal da base**, formando uma **Cruz Patriarcal / Cruz de Lorena** sob o triângulo ascendente.\n\nEssa duplicação da barra transversal comunica intensificação e elevação de grau: não se trata mais do enxofre mineral comum que arde e se consome, mas do 'Enxofre dos Filósofos' — o fogo interno incorruptível e duplamente fixado na matéria. (No século XX, essa variante histórica de cruz dupla sobre o infinito/triângulo também inspirou emblemas ocultistas modernos como a chamada 'Cruz de Leviatã'.)",
+      "historicalContext": "Os autores alquímicos do Renascimento e do Barroco insistiam repetidamente na advertência: *\"Nosso enxofre não é o enxofre vulgar\"* (*Sulfur nostrum non est sulfur vulgi*). Nos compêndios de notação química dos séculos XVII e XVIII — e registrado oficialmente no bloco Unicode Alchemical Symbols como `U+1F70F` (*Alchemical Symbol for Black Sulfur*) —, a variante de cruz dupla distinguia o enxofre sublimado, o enxofre negro (*sulfur caballinum*) ou o princípio sulfuroso filosófico do mineral amarelo ordinário.\n\nNa teoria da *Magnum Opus*, esse enxofre purificado atua como a 'semente masculina' solar que coagula o Mercúrio filosófico na fase da *Rubedo*.",
+      "circleUsage": "Use `philosophical_sulfur` como **versão hierarquicamente superior de `sulfur`** no núcleo central de círculos de fogo arcano, mantendo o enxofre comum (`sulfur`) nos medalhões periféricos para criar progressão simbólica do vulgar ao filosófico.",
+      "tags": [
+        "operacoes",
+        "enxofre-filosofico",
+        "enxofre",
+        "fogo",
+        "cruz-dupla",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-aries-calc",
+      "name": "Áries (Calcinação Alquímica)",
+      "latinName": "Aries / Calcinatio",
+      "glyph": "♈",
+      "unicode": "U+2648",
+      "symbolKey": "aries_calc",
+      "category": "operacoes",
+      "origin": "Astronomia Babilônico-Grega & Doze Portas Alquímicas (Ripley / Pernety)",
+      "shortMeaning": "Chifres do Carneiro e fogo cardinal do equinócio — signo zodiacal que inaugura a Calcinação na Grande Obra.",
+      "visualMotivation": "O glifo de **Áries (♈)** estiliza os **dois chifres curvados do carneiro** brotando de uma haste vertical central e abrindo-se simetricamente para os lados como uma fonte ígnea ou um broto germinando na primavera.\n\nEssa geometria minimalista em 'V' arqueado comunica simultaneamente **impulso inicial, ruptura e irradiação ascendente**. Foi exatamente essa qualidade de 'fogo ignitor' que levou **John Dee** (1564) a colocar os dois arcos de Áries na base da sua *Monas Hieroglyphica* como o 'fogo secreto' que aquece toda a transmutação.",
+      "historicalContext": "Na astronomia antiga (Ptolomeu, *Tetrabiblos*), Áries marca o **equinócio da primavera** (0° de longitude eclíptica), o ponto de partida absoluto do ano solar. Na correspondência clássica entre os **12 Signos do Zodíaco e as 12 Operações da Alquimia** (codificada no *Dictionnaire Mytho-Hermétique* de Antoine-Joseph Pernety e em tratados renascentistas inspirados em George Ripley), Áries preside a **Calcinação** — a primeira operação em que o fogo intenso desperta e purifica a matéria bruta.\n\nPor isso, muitos tratados alquímicos recomendavam iniciar a Grande Obra simbolicamente na primavera, 'sob o signo do Carneiro'.",
+      "circleUsage": "Use `aries_calc` na base ignitora de um eixo vertical (exatamente como John Dee na *Monas*) ou na posição inicial (0° / 12 horas) de anéis zodiacais de 12 estações para indicar o ponto de ignição do círculo.",
+      "tags": [
+        "operacoes",
+        "zodiaco",
+        "aries",
+        "calcinacao",
+        "john-dee",
+        "fogo"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Esoteric Archives — Monas Hieroglyphica (John Dee)",
+          "url": "https://www.esotericarchives.com/dee/monad.htm"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-leo-digestion",
+      "name": "Leão (Digestão & Leão Vermelho)",
+      "latinName": "Leo / Digestio",
+      "glyph": "♌",
+      "unicode": "U+264C",
+      "symbolKey": "leo_digestion",
+      "category": "operacoes",
+      "origin": "Manuscritos Astronômicos Gregos & Iconografia Alquímica (Rosarium Philosophorum)",
+      "shortMeaning": "O calor solar constante da Digestão — maturação lenta no vaso hermético e emblema do Leão Vermelho/Verde.",
+      "visualMotivation": "O glifo de **Leão (♌)** nasce paleograficamente de uma abreviatura cursiva da letra grega **Lambda (λ)** (inicial de *Leon*) nos papiros bizantinos, evoluindo para uma **linha contínua fluida** que parte de um **pequeno círculo solar fechado**, ergue-se em um grande arco (a juba ou dorso do leão) e termina em uma cauda curvada para cima.\n\nGraficamente, sua silhueta assimétrica em onda fechada expressa **vitalidade orgânica, calor sustentado e movimento circulatório**, sem ângulos agressivos.",
+      "historicalContext": "Na tabela zodiacal das doze operações alquímicas, **Leão** (signo fixo de Fogo regido pelo Sol) governa a **Digestão** (*Digestio*) — o aquecimento suave, contínuo e prolongado da matéria no vaso selado (*athanor* ou banho de areia), análogo à digestão estomacal ou à incubação de um ovo.\n\nAlém disso, o Leão ocupa lugar de destaque na emblemática alquímica: no *Rosarium Philosophorum* (1550) e na *Atalanta Fugiens* (1618), o **Leão Verde** simboliza o vitríolo ou o solvente corrosivo inicial que 'devora o Sol', enquanto o **Leão Vermelho** coroado representa o estágio final da tintura solar fixa (*Rubedo*).",
+      "circleUsage": "Excelente em anéis intermediários de **maturação, calor constante ou transmutação solar**, pareado ao Sol (`sol`) e ao `vitriol` (Leão Verde). Sua curva elegante ajuda a suavizar diagramas dominados por polígonos angulares.",
+      "tags": [
+        "operacoes",
+        "zodiaco",
+        "leao",
+        "digestao",
+        "leao-verde",
+        "sol"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Brown University — Furnace and Fugue (Atalanta Fugiens)",
+          "url": "https://furnaceandfugue.org/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-scorpio-sep",
+      "name": "Escorpião (Separação & Putrefação)",
+      "latinName": "Scorpius / Separatio",
+      "glyph": "♏",
+      "unicode": "U+264F",
+      "symbolKey": "scorpio_sep",
+      "category": "operacoes",
+      "origin": "Astronomia Greco-Bizantina & Doze Operações Alquímicas (Ripley / Pernety)",
+      "shortMeaning": "O ferrão penetrante da Separação — corte radical entre o puro e o impuro sob regência marcial e aquosa.",
+      "visualMotivation": "O símbolo de **Escorpião (♏)** é composto por **três arcos verticais rítmicos** (como a letra 'm', herdada das ligaduras cursivas gregas e compartilhada com Virgem ♍) cuja perna final projeta-se para fora terminando em uma **ponta de seta aguda** — o ferrão do escorpião.\n\nVisualmente, a repetição regular dos três arcos cria uma expectativa de calma que é subitamente **quebrada pelo vetor pontiagudo no extremo direito**, comunicando corte cirúrgico, veneno transformador e direcionalidade penetrante.",
+      "historicalContext": "Na astrologia alquímica clássica, Escorpião — signo fixo de Água tradicionalmente regido por Marte (♂) — preside a operação da **Separação** (*Separatio*, ou em certos tratados, da *Putrefactio*): o momento crítico em que o alquimista separa os componentes voláteis e puros das fezes escuras da matéria por decantação, filtração ou destilação.\n\nNa emblemática de Basílio Valentim e Michael Maier, o escorpião e a serpente representam o princípio corrosivo que, embora venenoso em estado bruto, 'cura a si mesmo' quando submetido ao fogo filosófico — ecoando o antigo aforismo médico *similia similibus curantur*.",
+      "circleUsage": "Use `scorpio_sep` em círculos de **separação química, corte ou transmutação de venenos**, aproveitando a seta final apontando para o exterior para conectar-se a um anel de saída ou a um nó satélite na Proposta 2.",
+      "tags": [
+        "operacoes",
+        "zodiaco",
+        "escorpiao",
+        "separacao",
+        "marte",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-conjunction-asp",
+      "name": "Conjunção Planetária (☌)",
+      "latinName": "Coniunctio (0°)",
+      "glyph": "☌",
+      "unicode": "U+260C",
+      "symbolKey": "conjunction_asp",
+      "category": "operacoes",
+      "origin": "Astronomia Helenística (Ptolomeu) & Johannes Kepler (Aspectos Planetários)",
+      "shortMeaning": "Alinhamento a 0° de dois astros na mesma longitude — fusão total de forças e emblema da Coniunctio alquímica.",
+      "visualMotivation": "O símbolo astronômico da **Conjunção (☌)** é uma das formas mais depuradas da notação celeste: um **círculo único** do qual parte um **raio reto diagonal a 45°** sem ponta de seta (o que o distingue imediatamente de Marte ♂). Graficamente, o círculo único representa dois corpos celestes alinhados sobre a **mesma linha de visada** a partir da Terra — tão próximos que se fundem em um só disco sobre um único raio.\n\nEssa assimetria diagonal limpa confere ao glifo um ar técnico de efeméride astronômica e astrolábio.",
+      "historicalContext": "Desde o *Tetrabiblos* de **Cláudio Ptolomeu** (séc. II d.C.) e os tratados árabes de Abu Ma'shar até as reformas matemáticas de **Johannes Kepler** (*Harmonices Mundi*, 1619), os aspectos planetários registravam os ângulos geométricos exatos entre planetas ao longo da eclíptica.\n\nNa alquimia hermética, a Conjunção (0°), especialmente a conjunção entre Sol e Lua (Lua Nova / eclipse), era o correlato celeste direto das **Bodas Químicas** (*Coniunctio*) no laboratório: o instante em que dois princípios complementares (Rei e Rainha, Enxofre e Mercúrio) unem-se em uma só natureza.",
+      "circleUsage": "Empregue `conjunction_asp` exatamente nos **pontos de tangência ou cruzamento entre dois círculos** (como em uma *Vesica Piscis* ou em órbitas excêntricas da Proposta 2), apontando o raio diagonal para o centro de convergência.",
+      "tags": [
+        "operacoes",
+        "aspectos",
+        "conjuncao",
+        "astronomia",
+        "kepler",
+        "coniunctio"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Johannes Kepler",
+          "url": "https://plato.stanford.edu/entries/kepler/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-opposition-asp",
+      "name": "Oposição Planetária (☍)",
+      "latinName": "Oppositio (180°)",
+      "glyph": "☍",
+      "unicode": "U+260D",
+      "symbolKey": "opposition_asp",
+      "category": "operacoes",
+      "origin": "Astronomia Helenística (Ptolomeu) & Efemérides Renascentistas",
+      "shortMeaning": "Separação angular máxima de 180° — tensão polar entre dois corpos opostos ligados por um mesmo eixo.",
+      "visualMotivation": "O símbolo da **Oposição (☍)** desenha **dois círculos iguais situados em extremidades opostas (180°) de um eixo diagonal** unidos por uma linha reta de ligação. É o desdobramento exato da Conjunção (☌): enquanto na Conjunção os dois discos coincidem em um só, na Oposição eles se afastam até o limite máximo do diâmetro celeste, mantendo-se porém amarrados pela mesma reta.\n\nVisualmente, cria uma silhueta de **haltere diagonal** de simetria rotacional C₂, expressando equilíbrio tenso e polaridade irreconciliável.",
+      "historicalContext": "Na astronomia posicional, a Oposição (180°) ocorre quando dois astros encontram-se em lados diametralmente opostos do céu vistos da Terra — como o Sol e a Lua durante a **Lua Cheia** (quando a face lunar está totalmente iluminada e sujeita a eclipses lunares).\n\nNa alquimia e na filosofia natural, o glifo ☍ servia tanto para registrar o momento ótimo de certas operações sob influência astral quanto para simbolizar a **polaridade dialética** entre opostos (Fogo vs. Água, Fixo vs. Volátil, Sol vs. Saturno) antes da síntese final.",
+      "circleUsage": "Coloque `opposition_asp` no **ponto médio de um diâmetro** que conecta dois símbolos antagônicos (ex.: `ignis` vs. `aqua`, ou `sol` vs. `saturn`), reforçando a leitura de tensão polar controlada a 180°.",
+      "tags": [
+        "operacoes",
+        "aspectos",
+        "oposicao",
+        "astronomia",
+        "polaridade",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Johannes Kepler",
+          "url": "https://plato.stanford.edu/entries/kepler/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-lunar-nodes",
+      "name": "Cabeça do Dragão / Nodo Lunar (☊)",
+      "latinName": "Caput Draconis (Nodo Norte)",
+      "glyph": "☊",
+      "unicode": "U+260A",
+      "symbolKey": "lunar_nodes",
+      "category": "operacoes",
+      "origin": "Astronomia Babilônica, Indiana (Rahu/Ketu) & Árabe-Latina Medieval",
+      "shortMeaning": "Ponto matemático onde a órbita da Lua cruza a eclíptica — portal dos eclipses e da ascensão do Dragão.",
+      "visualMotivation": "O símbolo da **Cabeça do Dragão (☊)** (Nodo Lunar Ascendente) apresenta um **grande arco em ferradura voltado para cima**, com as duas extremidades inferiores enrolando-se em **dois pequenos círculos simétricos** (como uma ômega grega estilizada `Ω` com laços fechados).\n\nGraficamente, a forma evoca tanto um **portal em arco** quanto a cabeça de uma serpente ou dragão erguendo-se acima da linha da eclíptica — e sua inversão vertical (☋, *Cauda Draconis*) forma o par espelhado perfeito do ciclo dos eclipses.",
+      "historicalContext": "Os **Nodos Lunares** não são corpos físicos, mas os dois pontos matemáticos exatos onde o plano inclinado da órbita lunar (cerca de 5°) intercepta o plano da eclíptica solar: somente quando a Lua Nova ou Cheia ocorre próxima a um desses nodos acontecem os **eclipses**.\n\nNa astronomia medieval islâmica (*al-Jawzahar*) e europeia — herdando a mitologia védica de *Rahu* e *Ketu* e a babilônica —, imaginava-se um **Dragão Celeste** estendido ao longo da eclíptica cuja cabeça (*Caput Draconis*, ☊) e cauda (*Cauda Draconis*, ☋) 'engoliam' o Sol e a Lua nos eclipses. Nos tratados de alquimia e nos livros de geomancia renascentistas, *Caput Draconis* tornou-se também o signo de aumento, entrada de energia e sublimação.",
+      "circleUsage": "Use `lunar_nodes` exatamente sobre os **dois pontos de interseção entre um anel concêntrico e uma órbita inclinada/excêntrica** (Proposta 2), transformando o círculo de transmutação em um verdadeiro mecanismo de eclipses.",
+      "tags": [
+        "operacoes",
+        "aspectos",
+        "nodo-lunar",
+        "caput-draconis",
+        "eclipses",
+        "astronomia"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "World History Encyclopedia — Astronomy in the Ancient World",
+          "url": "https://www.worldhistory.org/Astronomy/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-djed",
+      "name": "Pilar Djed (Coluna de Osíris)",
+      "latinName": "Columna Djed",
+      "glyph": "𓊽",
+      "unicode": "U+132BD",
+      "symbolKey": "djed",
+      "category": "mitologias",
+      "origin": "Egito Antigo (Período Pré-Dinástico & Culto de Ptah / Osíris, c. 3000 a.C.)",
+      "shortMeaning": "Estabilidade inabalável, coluna vertebral de Osíris, regeneração e sustentação do céu.",
+      "visualMotivation": "O hieróglifo do **Pilar *Djed*** (`𓊽`) ergue-se como uma **coluna vertical ligeiramente afunilada** coroada por **quatro barras horizontais escalonadas** empilhadas no topo. Egiptólogos associam sua origem visual a um feixe amarrado de juncos de papiro (arquitetura primitiva do Delta), a um tronco de cedro desgalhado ou, na interpretação teológica do Reino Novo, às **vértebras lombares/sacrais da coluna de Osíris**.\n\nA repetição rítmica das quatro travessas horizontais no ápice cria um capitel arquitetônico de altíssima legibilidade que transmite solidez estrutural, permanência e verticalidade serena.",
+      "historicalContext": "Um dos símbolos mais antigos e venerados do Egito Antigo, o *Djed* (que significa literalmente 'estabilidade' ou 'duração') era inicialmente associado ao deus criador **Ptah** em Mênfis antes de fundir-se intimamente ao culto de **Osíris** em Busíris e Abidos. O ritual anual de **'Erguer o Pilar Djed'** — no qual o faraó e os sacerdotes puxavam com cordas um grande pilar até colocá-lo na vertical — celebrava o triunfo da ordem cósmica (*Maat*) sobre o caos e a ressurreição de Osíris.\n\nAmuletos de *Djed* em faiança azul-turquesa ou lápis-lazúli eram colocados sobre a espinha dorsal das múmias conforme prescrito no Capítulo 155 do *Livro dos Mortos*, frequentemente combinados em tríade com o *Ankh* (vida) e o cetro *Was* (poder).",
+      "circleUsage": "Use `djed` como **coluna axial de ancoragem e proteção estrutural** no centro de círculos de simetria bilateral (Proposta 3), pareado ao `ankh` e ao `shen` para compor uma tríade egípcia de estabilidade, vida e eternidade.",
+      "tags": [
+        "mitologia",
+        "egito",
+        "djed",
+        "osiris",
+        "estabilidade",
+        "eixo-vertical"
+      ],
+      "sources": [
+        {
+          "label": "British Museum — Djed Pillar Amulets",
+          "url": "https://www.britishmuseum.org/collection/term/x6592"
+        },
+        {
+          "label": "World History Encyclopedia — Djed",
+          "url": "https://www.worldhistory.org/Djed/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-shen",
+      "name": "Anel Shen (Eternidade Egípcia)",
+      "latinName": "Anulus Shen",
+      "glyph": "𓍶",
+      "unicode": "U+13376",
+      "symbolKey": "shen",
+      "category": "mitologias",
+      "origin": "Egito Antigo (Reino Antigo, c. 2600 a.C.)",
+      "shortMeaning": "Corda atada em círculo perfeito sem início nem fim — proteção eterna e origem do cartucho real faraônico.",
+      "visualMotivation": "O ***Shen*** (`𓍶`, da raiz egípcia *šni*, 'cercar/envolver') representa um **anel de corda dupla perfeitamente circular** amarrado em sua base por um nó que projeta uma **linha horizontal tangente** de ambos os lados.\n\nEssa geometria é de uma clareza brilhante: o círculo fechado delimita tudo o que o Sol abarca em sua órbita (o universo inteiro), enquanto a barra horizontal tangente na base impede o círculo de rolar, ancorando a eternidade ao plano terrestre. Quando esticado horizontalmente para abrigar os hieróglifos do nome de um faraó, o *Shen* transforma-se literalmente no famoso **cartucho real (*shenu*)**.",
+      "historicalContext": "Na iconografia egípcia, o anel *Shen* era frequentemente segurado nas garras da deusa-abutre **Nekhbet** e do falcão **Hórus**, pairando sobre a cabeça do faraó em batalha ou coroação como selo de proteção absoluta e soberania eterna. A deusa-rã Heqet e o deus do tempo infinito **Heh** também aparecem ajoelhados ou empunhando anéis *Shen*.\n\nAo lado do Ouroboros, o *Shen* é uma das raízes visuais mais antigas da ideia do **círculo mágico protetor**: tudo o que está inscrito dentro da corda atada permanece protegido contra forças hostis.",
+      "circleUsage": "O *Shen* é um arquétipo natural para **molduras de selos e cartuchos de inscrição**: use `shen` como medalhão protetor nos pontos cardeais ou estique sua forma em cartucho oval para emoldurar nomes de poder no centro do círculo.",
+      "tags": [
+        "mitologia",
+        "egito",
+        "shen",
+        "cartucho",
+        "eternidade",
+        "protecao"
+      ],
+      "sources": [
+        {
+          "label": "Metropolitan Museum of Art — Shen Ring & Egyptian Amulets",
+          "url": "https://www.metmuseum.org/art/collection/search/544075"
+        },
+        {
+          "label": "World History Encyclopedia — Cartouche & Shen",
+          "url": "https://www.worldhistory.org/Cartouche/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-scarab",
+      "name": "Escaravelho Khepri",
+      "latinName": "Scarabaeus / Khepri",
+      "glyph": "𓆣",
+      "unicode": "U+131A3",
+      "symbolKey": "scarab",
+      "category": "mitologias",
+      "origin": "Egito Antigo (Reino Antigo ao Período Ptolomaico, c. 2500–30 a.C.)",
+      "shortMeaning": "Autogeração solar do amanhecer ('vir a ser'), renovação cíclica e proteção do coração.",
+      "visualMotivation": "Nosso glifo do **Escaravelho Khepri** estiliza o besouro sagrado (*Scarabaeus sacer*) em simetria bilateral estrita: um **corpo oval dividido pelo eixo dorsal dos élitros**, ladeado por **três pares de patas angulares simétricas**, com o par frontal erguido abraçando o **disco solar** no ápice.\n\nA leitura visual é imediata: a divisão em 'T' nas costas do inseto ancora a simetria, enquanto as patas dianteiras voltadas para cima dirigem toda a energia da figura para o disco solar no topo — uma metáfora perfeita de impulso criador e renascimento.",
+      "historicalContext": "Os antigos egípcios observavam o besouro rola-bosta moldando esferas perfeitas de esterco e empurrando-as pela areia, de onde posteriormente eclodiam novos besouros. Vendo nisso uma imagem viva do Sol nascendo a cada manhã, associaram o inseto ao deus **Khepri** (do verbo *kheper*, 'vir a ser / transformar-se') — a face matinal do deus solar Rá.\n\nOs escaravelhos entalhados em pedra-sabão esmaltada, cornalina ou jaspe verde (os **escaravelhos do coração**, inscritos com o Capítulo 30B do *Livro dos Mortos* para impedir que o coração testemunhasse contra o falecido na pesagem diante de Osíris) estão entre os selos e amuletos mais numerosos da Antiguidade.",
+      "circleUsage": "Use `scarab` no **ponto Leste (nascer do sol) ou no núcleo de círculos de renovação e transmutação solar** (Proposta 3), alinhando o disco solar do escaravelho ao anel luminoso interno.",
+      "tags": [
+        "mitologia",
+        "egito",
+        "escaravelho",
+        "khepri",
+        "sol",
+        "renascimento"
+      ],
+      "sources": [
+        {
+          "label": "British Museum — Heart Scarabs & Khepri",
+          "url": "https://www.britishmuseum.org/collection/term/x6918"
+        },
+        {
+          "label": "World History Encyclopedia — Scarab",
+          "url": "https://www.worldhistory.org/Scarab/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-tetractys",
+      "name": "Tetractys Pitagórica",
+      "latinName": "Tetractys (Decas)",
+      "glyph": "∴",
+      "unicode": "Diagrama triangular (1+2+3+4 = 10)",
+      "symbolKey": "tetractys",
+      "category": "mitologias",
+      "origin": "Escola Pitagórica (Crotona, Grécia Magna, séc. VI a.C.)",
+      "shortMeaning": "Os 10 pontos em triângulo equilátero (1+2+3+4) que codificam as dimensões espaciais e a harmonia musical do cosmos.",
+      "visualMotivation": "A **Tetractys** (do grego *tetraktys*, 'quaternário') dispõe exatamente **10 pontos idênticos** em quatro fileiras horizontais crescentes (`1 + 2 + 3 + 4 = 10`), formando um **triângulo equilátero perfeito**.\n\nCada fileira codifica uma dimensão geométrica progressiva: `1` é o **ponto** (0D, a Mônada); `2` define a **linha** (1D, a Díada); `3` gera o **plano** triangular (2D, a Tríada); e `4` constrói o **sólido** tetraédrico (3D, a Tétrada). Simultaneamente, as razões entre fileiras adjacentes produzem exatamente os intervalos musicais consonantes descobertos pelos pitagóricos: a **oitava** (`2:1`), a **quinta justa** (`3:2`) e a **quarta justa** (`4:3`).",
+      "historicalContext": "Para os seguidores de **Pitágoras de Samos** (c. 570–495 a.C.), a Tetractys era o símbolo mais sagrado de toda a matemática e filosofia, sobre o qual os iniciados prestavam juramento solene (*\"por aquele que transmitiu à nossa geração a Tetractys, fonte e raiz da natureza eterna\"*, preservado por Jâmblico e Teão de Esmirna).\n\nDurante o Renascimento, humanistas neoplatônicos, cabalistas cristãos (como Johannes Reuchlin, que relacionou os 10 pontos às 10 *Sephiroth* e às quatro letras do Tetragrama `יהוה` em forma triangular) e astrônomos como Johannes Kepler retomaram a Tetractys como modelo da 'Música das Esferas'.",
+      "circleUsage": "Na **Proposta 3 (Geometria Sagrada)**, a Tetractys oferece uma alternativa pontilhada e matemática extraordinária ao triângulo vazio: inscreva os 10 pontos no núcleo central ou use sua progressão `1-2-3-4` para ditar o número de anéis e nós orbitais do diagrama.",
+      "tags": [
+        "mitologia",
+        "grecia",
+        "pitagoras",
+        "tetractys",
+        "geometria",
+        "harmonia"
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Pythagoreanism",
+          "url": "https://plato.stanford.edu/entries/pythagoreanism"
+        },
+        {
+          "label": "World History Encyclopedia — Pythagoras",
+          "url": "https://www.worldhistory.org/Pythagoras/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-labyrinth",
+      "name": "Labirinto Cretense / Chartres",
+      "latinName": "Labyrinthus",
+      "glyph": "🌀",
+      "unicode": "Meandro unicursal (7 ou 11 circuitos)",
+      "symbolKey": "labyrinth",
+      "category": "mitologias",
+      "origin": "Creta Minoica / Moedas de Cnossos (séc. IV a.C.) & Catedral de Chartres (c. 1200)",
+      "shortMeaning": "Percurso unicursal sem bifurcações que dobra o espaço em circuitos concêntricos até o centro iniciático.",
+      "visualMotivation": "Diferentemente de um labirinto de jardim (*maze*, cheio de becos sem saída), o **Labirinto clássico** (tanto o cretense de 7 circuitos quanto o medieval de 11 circuitos da Catedral de Chartres) é estritamente **unicursal**: possui uma única entrada na base e um único caminho contínuo dobrado em **anéis concêntricos alternados** que obriga o caminhante a percorrer toda a área do círculo antes de atingir o ponto central.\n\nGraficamente, a interrupção estratégica dos anéis concêntricos por pequenas paredes radiais de retorno cria uma **assimetria direcional hipnótica** dentro de uma silhueta externa perfeitamente circular.",
+      "historicalContext": "As primeiras representações padronizadas do labirinto clássico de sete circuitos aparecem em tábuas de argila micênicas (Pilos, c. 1200 a.C.), petróglifos mediterrâneos e nas célebres moedas de prata de **Cnossos** (Creta, sécs. V–I a.C.), evocando o mito de Dédalo, Teseu e o fio de Ariadne.\n\nNa Idade Média cristã, o desenho foi expandido para 11 circuitos concêntricos embutidos no piso de pedra das grandes catedrais góticas francesas — com destaque para a **Catedral de Chartres** (c. 1200–1220, com 12,9 metros de diâmetro), onde servia como peregrinação simbólica (*Chemin de Jérusalem*) e, na tradição hermética posterior, como emblema das voltas sinuosas do *Magnum Opus*.",
+      "circleUsage": "O Labirinto é uma inspiração direta para **quebrar anéis concêntricos fechados em percursos abertos**: use `labyrinth` no centro de círculos de iniciação, memória ou aprisionamento (em diálogo com o `labrys` minoico), sempre deixando uma abertura clara na base (6 horas).",
+      "tags": [
+        "mitologia",
+        "labirinto",
+        "chartres",
+        "creta",
+        "unicursal",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "World History Encyclopedia — Labyrinth",
+          "url": "https://www.worldhistory.org/Labyrinth/"
+        },
+        {
+          "label": "Wikimedia Commons — Chartres Cathedral Labyrinth",
+          "url": "https://commons.wikimedia.org/wiki/File:Labyrinthe_de_la_cath%C3%A9drale_de_Chartres.svg"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-metatron",
+      "name": "Cubo de Metatron",
+      "latinName": "Cubus Metatronis",
+      "glyph": "✡",
+      "unicode": "Grafo completo K₁₃ sobre malha hexagonal",
+      "symbolKey": "metatron",
+      "category": "mitologias",
+      "origin": "Malha Hexagonal Antiga, Sólidos Platônicos (Timeu) & Geometria Sagrada Moderna",
+      "shortMeaning": "Projeção bidimensional de 13 círculos cujas conexões contêm todos os cinco Sólidos Platônicos.",
+      "visualMotivation": "O **Cubo de Metatron** parte de uma constelação estritamente simétrica de **13 círculos** (1 no centro, 6 em um anel hexagonal interno e 6 em um anel hexagonal externo) e conecta seus centros por uma **rede de linhas retas** formando hexágonos, hexagramas e cubos em projeção isométrica.\n\nA fascinação geométrica dessa figura reside em sua densidade estrutural: sobre essa única grade triangular-hexagonal é possível traçar projeções ortogonais bidimensionais de **todos os cinco poliedros regulares convexos** (os Sólidos Platônicos: tetraedro, cubo, octaedro, dodecaedro e icosaedro), que Platão no *Timeu* associou aos quatro elementos e ao cosmos.",
+      "historicalContext": "Do ponto de vista estritamente historiográfico, é importante distinguir suas duas camadas: o nome do arcanjo **Metatron** provém da mística judaica antiga (*Hekhalot*, *Talmud* e *3 Enoque*), e o estudo dos cinco sólidos platônicos remonta a Pitágoras, Teeteto, Platão (*Timeu*, c. 360 a.C.) e Euclides (*Elementos*, Livro XIII). Já a síntese específica das 13 esferas interligadas sob o nome 'Cubo de Metatron' consolidou-se na literatura de geometria sagrada do século XX (inspirada nos estudos de malhas circulares de Leonardo da Vinci e nos poliedros renascentistas de Luca Pacioli e Kepler).\n\nComo ferramenta visual, porém, sua elegância matemática tornou-o um dos padrões mais icônicos da arquitetura fantástica e de círculos arcanos contemporâneos.",
+      "circleUsage": "Na **Proposta 3 (Geometria Sagrada)**, use `metatron` em traço fino como **esqueleto cristalino central** de círculos de ordem 6 (hexagonal), destacando os 13 círculos como nós de poder onde repousam glifos planetários ou elementais.",
+      "tags": [
+        "mitologia",
+        "geometria",
+        "cubo-de-metatron",
+        "solidos-platonicos",
+        "hexagono",
+        "malha"
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Plato's Timaeus",
+          "url": "https://plato.stanford.edu/entries/plato-timaeus"
+        },
+        {
+          "label": "Wikimedia Commons — Metatron's Cube",
+          "url": "https://commons.wikimedia.org/wiki/File:Metatrons_cube.svg"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-sri-yantra",
+      "name": "Sri Yantra (Sri Chakra)",
+      "latinName": "Śrī Yantra",
+      "glyph": "☸",
+      "unicode": "Mandala geométrica (9 triângulos entrelaçados)",
+      "symbolKey": "sri_yantra",
+      "category": "mitologias",
+      "origin": "Tradição Śrī Vidyā (Índia, c. sécs. VII–XII d.C.)",
+      "shortMeaning": "Nove triângulos entrelaçados (4 ascendentes de Shiva, 5 descendentes de Shakti) convergindo no ponto central (Bindu).",
+      "visualMotivation": "O ***Sri Yantra*** (ou *Sri Chakra*) é uma das construções geométricas mais sofisticadas já concebidas na história humana: consiste em **nove triângulos isósceles entrelaçados** — **quatro apontando para cima** (princípio masculino, *Shiva*) e **cinco apontando para baixo** (princípio feminino criador, *Shakti*) — que se interceptam simultaneamente em vértices triplos precisos para gerar **43 subtriângulos** organizados em níveis concêntricos ao redor de um ponto adimensional central chamado ***Bindu***.\n\nA disparidade sutil entre 4 triângulos ascendentes e 5 descendentes produz uma **assimetria vertical deliberada** (4 vs. 5) dentro de uma simetria bilateral impecável, gerando uma sensação extraordinária de profundidade óptica em túnel.",
+      "historicalContext": "Instrumento central da escola tântrica não-dualista ***Śrī Vidyā*** do hinduísmo (documentada em textos como o *Vāmakeśvaratantra* e o *Saundaryalaharī*, atribuído a Adi Shankara), o *Sri Yantra* funciona simultaneamente como mapa do cosmos (macrocosmo) e do corpo sutil humano (microcosmo).\n\nMatemáticos modernos (como Alexei Kulaichev, 1984) demonstraram que construir um *Sri Yantra* perfeitamente concorrente (onde todas as interseções triplas coincidem sem folga) exige resolver sistemas de equações polinomiais não lineares de alto grau — provando o virtuosismo geométrico dos artesãos indianos medievais.",
+      "circleUsage": "Use `sri_yantra` como **núcleo de altíssima densidade geométrica** em círculos meditativos ou de invocação cósmica (Proposta 3), contrabalanceando sua complexidade interna com anéis externos amplos e respiro visual generoso.",
+      "tags": [
+        "mitologia",
+        "india",
+        "sri-yantra",
+        "geometria",
+        "triangulos",
+        "mandala"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Sri Yantra Geometry",
+          "url": "https://commons.wikimedia.org/wiki/File:Sri_Yantra_256.svg"
+        },
+        {
+          "label": "World History Encyclopedia — Yantra & Mandala",
+          "url": "https://www.worldhistory.org/Mandala/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-bagua",
+      "name": "Bagua / Oito Trigramas (I Ching)",
+      "latinName": "Bagua (Octo Trigrammata)",
+      "glyph": "八卦",
+      "unicode": "U+2630–U+2637 (☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷)",
+      "symbolKey": "bagua",
+      "category": "mitologias",
+      "origin": "China Antiga — I Ching / Livro das Mutações (Dinastia Zhou, c. 1000–500 a.C.)",
+      "shortMeaning": "Octógono dos 8 trigramas binários Yin/Yang que mapeiam as mutações do cosmos e da alquimia taoísta.",
+      "visualMotivation": "O ***Bagua*** ('Oito Símbolos') organiza os **8 trigramas** do *I Ching* ao redor de um **octógono regular** contendo o *Taijitu* (Yin-Yang) no centro. Cada trigrama é uma palavra binária de **3 bits** empilhados — combinando linhas contínuas (**Yang**, `—`) e linhas partidas (**Yin**, `--`) — o que gera exatamente $2^3 = 8$ estados fundamentais (Céu ☰, Terra ☷, Trovão ☳, Água ☵, Montanha ☶, Vento ☴, Fogo ☲ e Lago ☱).\n\nVisualmente, a alternância de traços inteiros e partidos nos oito lados do octógono cria um **código de barras radial ancestral** de beleza gráfica insuperável, onde simetria octogonal e assimetria binária coexistem em equilíbrio perfeito.",
+      "historicalContext": "Codificados na China da Dinastia Zhou no clássico ***I Ching*** (*Yijing*, 'Livro das Mutações'), os oito trigramas tornaram-se o fundamento da cosmologia chinesa, do *Feng Shui*, da medicina tradicional e da **alquimia taoísta** (*waidan* e *neidan*, onde o trigrama *Li* ☲ [Fogo] e o trigrama *Kan* ☵ [Água] correspondem ao cinábrio/mercúrio e ao chumbo interior).\n\nEm 1703, ao receber do missionário jesuíta Joachim Bouvet o diagrama circular dos 64 hexagramas do *I Ching* (arranjo de Shao Yong), o matemático alemão **Gottfried Wilhelm Leibniz** ficou maravilhado ao constatar que o sistema binário antigo correspondia exatamente à aritmética binária (0 e 1) que ele próprio acabara de formular — lançando uma ponte histórica entre o *Bagua* e a computação moderna.",
+      "circleUsage": "O *Bagua* é o modelo-mestre para **anéis octogonais (N=8) de codificação binária**: substitua inscrições alfabéticas por trigramas contínuos/partidos ao redor de um octógono central (inspiração direta da *Alkahestry* de Xing e das artes marciais taoístas).",
+      "tags": [
+        "mitologia",
+        "china",
+        "bagua",
+        "i-ching",
+        "taoismo",
+        "binario"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols / Trigrams (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Leibniz & Binary Arithmetic",
+          "url": "https://plato.stanford.edu/entries/leibniz/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-dingir",
+      "name": "Dingir / An (Cuneiforme Sumério)",
+      "latinName": "Dingir (Anu / Deus / Coelum)",
+      "glyph": "𒀭",
+      "unicode": "U+1202D",
+      "symbolKey": "dingir",
+      "category": "mitologias",
+      "origin": "Suméria Antiga — Período de Uruk (c. 3200–2500 a.C.)",
+      "shortMeaning": "A estrela de oito cunhas — o mais antigo sinal escrito da humanidade para 'Céu', 'Estrela' e 'Divindade'.",
+      "visualMotivation": "O sinal cuneiforme ***Dingir*** (`𒀭`) é uma **estrela de oito raios** formada pela interseção de quatro eixos (vertical, horizontal e duas diagonais a 45°) cujas extremidades terminam em **cabeças triangulares de cunha**, resultado direto da pressão de um estilete de junco talhado em bisel sobre argila úmida.\n\nEssa geometria radial de oito pontas cuneiformes transmite simultaneamente **irradiação estelar** e **peso epigráfico arcaico** — diferente de uma estrela de traço uniforme, as cunhas nas pontas dão direção centrípeta e textura escultórica ao signo.",
+      "historicalContext": "Surgido na escrita proto-cuneiforme de **Uruk** por volta de 3200 a.C., *Dingir* (em sumério) ou *Ilu* (em acádio) começou como o pictograma direto de uma estrela brilhante, evoluindo para significar simultaneamente **'Céu'** (*An*, o deus supremo do firmamento), **'Estrela'** e **'Deus'**.\n\nNa escrita cuneiforme mesopotâmica durante mais de três milênios, o signo `𒀭` funcionava também como **determinativo silencioso** colocado antes do nome de qualquer divindade (como `𒀭𒈹` para Inanna/Ishtar ou `𒀭𒌓` para Shamash/Sol) — inaugurando a tradição milenar de usar sinais estelares para marcar o sagrado.",
+      "circleUsage": "Use `dingir` como **estrela-determinativo de oito raios** no topo (12 horas) ou no centro de círculos inspirados na Mesopotâmia e na Babilônia (em par direto com a `ishtar_star`), ou como marcador epigráfico separando frases em anéis de inscrição.",
+      "tags": [
+        "mitologia",
+        "mesopotamia",
+        "sumeria",
+        "dingir",
+        "cuneiforme",
+        "estrela"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Cuneiform Block (U+12000)",
+          "url": "https://www.unicode.org/charts/PDF/U12000.pdf"
+        },
+        {
+          "label": "British Museum — Cuneiform Writing & Mesopotamia",
+          "url": "https://www.britishmuseum.org/collection/galleries/mesopotamia"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-ishtar-star",
+      "name": "Estrela de Ishtar / Inanna",
+      "latinName": "Stella Ishtar (Venus Mesopotamica)",
+      "glyph": "✳",
+      "unicode": "Emblema mesopotâmico (8 raios alternados)",
+      "symbolKey": "ishtar_star",
+      "category": "mitologias",
+      "origin": "Mesopotâmia Antiga — Suméria, Acádia & Babilônia (c. 2500–550 a.C.)",
+      "shortMeaning": "Estrela de oito pontas alternando raios retos e ondulados — emblema de Inanna/Ishtar e do planeta Vênus.",
+      "visualMotivation": "A **Estrela de Ishtar** (frequentemente inscrita dentro de um disco solar/celeste) destaca-se por uma solução gráfica de rara sofisticação: a partir de um disco central irradiam **quatro pontas retas em lança** nos eixos cardeais (Norte, Sul, Leste, Oeste), alternadas com **quatro feixes ondulados de luz** nas diagonais (45°).\n\nEsse contraste deliberado entre **rigidez retilínea** (espada/guerra/soberania) e **sinuosidade ondulada** (radiância/amor/fertilidade) traduz visualmente a natureza dupla de Ishtar — deusa simultaneamente do amor e da guerra — e cria uma estrela de 8 pontas muito mais rica do que um octagrama comum.",
+      "historicalContext": "Emblema principal da deusa suméria **Inanna** e de sua contraparte acádia/babilônica **Ishtar**, a estrela de oito pontas representava o planeta **Vênus** (Estrela da Manhã e da Tarde) — cujo ciclo sinódico de 8 anos terrestres traça exatamente 5 conjunções no céu. Aparece gravada em estelas fronteiriças (*kudurru*), selos cilíndricos, moedas e nos majestosos tijolos esmaltados azuis e dourados do **Portão de Ishtar** na Babilônia (reinado de Nabucodonosor II, c. 575 a.C., hoje no Museu Pergamon em Berlim).\n\nNa iconografia mesopotâmica, a Estrela de Ishtar formava frequentemente a **tríade celeste suprema** ao lado do crescente lunar de Sin (Lua) e do disco solar de Shamash (Sol).",
+      "circleUsage": "Excelente como **núcleo radiante de ordem 4+4** na Proposta 3, especialmente em tríade celeste acompanhada por `sol` (Shamash) e `luna` (Sin). A alternância entre raios retos e ondulados é um truque gráfico precioso para enriquecer coroas solares.",
+      "tags": [
+        "mitologia",
+        "mesopotamia",
+        "babilonia",
+        "ishtar",
+        "venus",
+        "estrela"
+      ],
+      "sources": [
+        {
+          "label": "World History Encyclopedia — Ishtar",
+          "url": "https://www.worldhistory.org/Ishtar/"
+        },
+        {
+          "label": "British Museum — Kudurru Boundary Stones (Star of Ishtar)",
+          "url": "https://www.britishmuseum.org/collection/object/W_1882-0522-1800"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-heptagram",
+      "name": "Heptagrama {7/2} / Estrela do Azoth",
+      "latinName": "Heptagramma / Sigillum Dei",
+      "glyph": "✴",
+      "unicode": "Polígono estrelado {7/2} (7 pontas)",
+      "symbolKey": "heptagram",
+      "category": "mitologias",
+      "origin": "Basílio Valentim (Azoth, 1613) & John Dee (Sigillum Dei Aemeth, 1582)",
+      "shortMeaning": "Estrela unicursal de sete pontas que harmoniza os 7 Metais Planetários, os 7 dias da criação e o lema V.I.T.R.I.O.L.",
+      "visualMotivation": "O **Heptagrama `{7/2}`** (também chamado heptagrama obtuso) é um polígono estrelado unicursal desenhado ligando cada vértice de um heptágono regular ao segundo vértice seguinte (`0 → 2 → 4 → 6 → 1 → 3 → 5 → 0`).\n\nPor ser uma **simetria ímpar de número primo (N=7)** — impossível de construir exatamente apenas com régua e compasso euclidianos (como provou Gauss) —, o heptagrama carrega uma aura matemática quase sobrenatural: ele não se divide em metades nem em terços, oferecendo exatamente **sete vértices equivalentes** para acomodar os sete planetas clássicos e os sete metais da alquimia sem sobras nem repetições.",
+      "historicalContext": "O heptagrama é o esqueleto geométrico de duas das maiores obras-primas diagramáticas do esoterismo renascentista: o ***Sigillum Dei Aemeth*** ('Selo da Verdade de Deus', gravado em disco de cera por **John Dee** em 1582, onde um heptágono e um heptagrama articulam nomes angélicos de sete letras) e a célebre gravura ***V.I.T.R.I.O.L. / Azoth*** (1613, atribuída a **Basílio Valentim**), na qual os sete raios da estrela de sete pontas conectam Saturno, Júpiter, Marte, Sol, Vênus, Mercúrio e Lua.\n\nA estrela de sete pontas também estrutura a ordem tradicional dos **sete dias da semana**, pois saltar de dois em dois vértices no heptagrama planetário gera exatamente a sequência dos dias (Domingo/Sol → Segunda/Lua → Terça/Marte → Quarta/Mercúrio → Quinta/Júpiter → Sexta/Vênus → Sábado/Saturno)!",
+      "circleUsage": "Use `heptagram` como **matriz de ordem 7** na Proposta 1 ou Proposta 3 sempre que o círculo reunir os **7 Metais Planetários** nos vértices externos — garantindo que a matemática da estrela corresponda literalmente à ordem dos dias da semana.",
+      "tags": [
+        "mitologia",
+        "geometria",
+        "heptagrama",
+        "azoth",
+        "sigillum-dei",
+        "sete-planetas"
+      ],
+      "sources": [
+        {
+          "label": "British Museum — John Dee's Wax Seal (Sigillum Dei Aemeth)",
+          "url": "https://www.britishmuseum.org/collection/object/H_1942-0506-1"
+        },
+        {
+          "label": "Esoteric Archives — Sigillum Dei Aemeth (John Dee)",
+          "url": "https://www.esotericarchives.com/dee/sl.htm"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-aegishjalmur",
+      "name": "Ægishjálmur (Elmo do Terror)",
+      "latinName": "Ægishjálmur (Galdrastafur)",
+      "glyph": "᛭",
+      "unicode": "Galdrastafur composto (Galdrabók, séc. XVII)",
+      "symbolKey": "aegishjalmur",
+      "category": "runas",
+      "origin": "Islândia Pós-Medieval — Galdrabók & Manuscritos Mágicos (sécs. XVII–XIX)",
+      "shortMeaning": "Selo radial de proteção invencível ('Elmo de Awe/Terror') com oito braços armados de tridentes e barras.",
+      "visualMotivation": "Diferentemente do *Vegvísir* (cujos 8 braços são assimétricos e distintos entre si), o ***Ægishjálmur*** exibe uma **simetria radial rigorosa de ordem 8 (D₈)**: oito hastes partem de um núcleo circular central a cada 45°, cada uma cortada por **barras transversais de travamento** e terminada em um **tridente/arco protetor** voltado para fora (em formato idêntico à runa defensiva *Algiz* `ᛉ`).\n\nGraficamente, o resultado é uma fortaleza radial omnidirecional: todas as oito direções do espaço são igualmente blindadas por lanças bifurcadas que repelem forças externas.",
+      "historicalContext": "O nome *Ægishjálmur* ('Elmo do Terror' ou 'Elmo do Assombro') aparece na literatura nórdica medieval — na ***Edda Poética*** (*Fáfnismál*) e na ***Saga dos Volsungos*** (séc. XIII) — como um objeto ou poder aterrorizante possuído pelo dragão Fáfnir para paralisar inimigos. Contudo, a forma gráfica radial de oito tridentes que conhecemos hoje é documentada historicamente apenas nos grimórios islandeses pós-medievais do século XVII em diante (como o ***Galdrabók*** e os manuscritos *Lbs 143 8vo* e *Huld*).\n\nNesses manuscritos, o selo era traçado em chumbo ou pressionado entre as sobrancelhas do portador para inspirar temor nos adversários e proteger contra abusos de poder.",
+      "circleUsage": "Na **Proposta 4 (Grimório Rúnico)**, `aegishjalmur` é o contraponto simétrico perfeito ao `vegvisir`: use-o como **núcleo de blindagem defensiva total** cercado por um anel de runas *Elder Futhark* e pontas protuberantes.",
+      "tags": [
+        "runas",
+        "nordico",
+        "aegishjalmur",
+        "galdrastafir",
+        "protecao",
+        "grimorios"
+      ],
+      "sources": [
+        {
+          "label": "Handrit.is (Biblioteca Nacional da Islândia) — Manuscrito Huld (ÍB 383 4to)",
+          "url": "https://handrit.is/manuscript/view/is/IB04-0383"
+        },
+        {
+          "label": "Wikimedia Commons — Ægishjálmur",
+          "url": "https://commons.wikimedia.org/wiki/File:Aegishjalmur.svg"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-algiz",
+      "name": "Runa Algiz (ᛉ)",
+      "latinName": "Algiz / Elhaz (Elder Futhark)",
+      "glyph": "ᛉ",
+      "unicode": "U+16C9",
+      "symbolKey": "algiz",
+      "category": "runas",
+      "origin": "Escrita Rúnica Germânica — Elder Futhark (sécs. II–VIII d.C.)",
+      "shortMeaning": "Guarda vertical, proteção defensiva e canalização ascendente — a 15ª runa do Elder Futhark.",
+      "visualMotivation": "A runa ***Algiz*** (`ᛉ`, reconstruída linguisticamente como *algiz*, 'alce' ou 'junco cortante/defesa', com valor fonético *-z* em final de sílaba) é formada por uma **haste vertical central** da qual se abrem **dois ramos diagonais simétricos em 'Y'** no terço superior.\n\nSua eficácia gráfica é imediata: a silhueta lembra simultaneamente a galhada erguida de um alce, uma mão aberta com dedos estendidos, um tridente ou uma figura humana com os braços erguidos ao céu. Por possuir simetria bilateral estrita e zero curvas, destaca-se como a runa mais emblemática de **proteção e barreira ativa**.",
+      "historicalContext": "Décima quinta runa do *Elder Futhark* clássico (segunda *aett*), `ᛉ` aparece atestada em inscrições autênticas dos séculos III a VI d.C., como a Pedra de Kylver (Gotlândia), os chifres de ouro de Gallehus (Dinamarca, c. 400 d.C.) e pontas de lança gravadas com nomes de poder.\n\nNo *Younger Futhark* da Era Viking, a mesma forma gráfica passou a representar o som `/m/` (*Maðr*, 'homem'), enquanto na tradição dos *galdrastafir* islandeses pós-medievais a forma de forquilha tripla foi replicada oito vezes em torno de um centro para compor o escudo radial do *Ægishjálmur*.",
+      "circleUsage": "Além de compor anéis perimetrais rúnicos, `algiz` é imbatível como **terminação protetora nas pontas externas de raios radiais** (como no *Ægishjálmur*) ou posicionada nos quatro pontos cardeais voltada para fora para selar o perímetro do círculo.",
+      "tags": [
+        "runas",
+        "elder-futhark",
+        "algiz",
+        "protecao",
+        "nordico",
+        "grimorios"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Runic Block (U+16A0)",
+          "url": "https://www.unicode.org/charts/PDF/U16A0.pdf"
+        },
+        {
+          "label": "World History Encyclopedia — Runes",
+          "url": "https://www.worldhistory.org/Runes/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-sowilo",
+      "name": "Runa Sowilo (ᛋ)",
+      "latinName": "Sowilo / Sól (Elder Futhark)",
+      "glyph": "ᛋ",
+      "unicode": "U+16CB",
+      "symbolKey": "sowilo",
+      "category": "runas",
+      "origin": "Escrita Rúnica Germânica — Elder Futhark (sécs. II–VIII d.C.)",
+      "shortMeaning": "O Sol radiante e o raio cinético — energia vital, clareza e vitória na 16ª runa do Elder Futhark.",
+      "visualMotivation": "A runa ***Sowilo*** (`ᛋ`, do proto-germânico *sōwilō*, 'Sol', valor fonético `/s/`) reduz a luz solar e a descarga elétrica a **três segmentos retos conectados em zigue-zague diagonal** — uma forma totalmente aberta, sem haste vertical central nem recintos fechados.\n\nEnquanto o Sol alquímico (☉) é estático e circular, o Sol rúnico (`ᛋ`) é **puramente vetorial e cinético**: sua simetria puramente rotacional (C₂, sem eixos de espelhamento) introduz movimento diagonal instantâneo em qualquer composição onde é inserida.",
+      "historicalContext": "Décima sexta runa do *Elder Futhark* — imediatamente seguinte a *Algiz* (`ᛉ`) —, *Sowilo* (conhecida nos poemas rúnicos medievais islandês e norueguês como *Sól*, 'o escudo das nuvens e raio brilhante') é atestada em inscrições antigas em formas de três ou quatro traços em zigue-zague (como na Pedra de Kylver e na fíbula de Freilaubersheim).\n\n*Nota historiográfica:* no contexto acadêmico da epigrafia germânica e do design histórico, utiliza-se estritamente a runa isolada autêntica do *Elder Futhark* (`ᛋ`), dissociada de apropriações ideológicas modernas do século XX.",
+      "circleUsage": "Use `sowilo` como **elemento de descarga cinética ou raio conector** entre anéis concêntricos na Proposta 4 ou Proposta 2, criando contraste agudo contra círculos perfeitos e combinando-a ao Sol (`sol`) em composições sincréticas.",
+      "tags": [
+        "runas",
+        "elder-futhark",
+        "sowilo",
+        "sol",
+        "raio",
+        "cinetica"
       ],
       "sources": [
         {

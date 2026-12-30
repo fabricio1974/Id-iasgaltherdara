@@ -9,7 +9,7 @@ import {
   SYMBOLS,
   PROPOSAL_CONFIGS,
   randomSeedString,
-} from './generators.js?v=5';
+} from './generators.js?v=6';
 
 const STORAGE_EXCLUDED_KEY = 'alchemy_canon_excluded_v1';
 const STORAGE_POSITIONS_KEY = 'alchemy_node_positions_v1';

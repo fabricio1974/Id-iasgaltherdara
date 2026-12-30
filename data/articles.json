@@ -2759,5 +2759,193 @@
         "definition": "Técnica compositiva em que as pontas de uma estrela interna atravessam um anel intermediário e ancoram em cápsulas circulares."
       }
     ]
+  },
+  "hist-al-razi-avicena": {
+    "abstract": "Entre os séculos IX e XI, o mundo islâmico produziu dois polos intelectuais que definiram o destino da química ocidental: o empirismo laboratorial sistemático de Al-Razi (Rhazes) e a rigorosa refutação metafísica da transmutação metálica formulada por Avicena (Ibn Sina).",
+    "sections": [
+      {
+        "heading": "1. Al-Razi e o Laboratório Sem Alegorias (Kitab al-Asrar)",
+        "paragraphs": [
+          "Muhammad ibn Zakariya al-Razi (854–925), conhecido no Ocidente latino como **Rhazes**, operou uma guinada empírica radical em relação às alegorias enigmáticas da tradição greco-egípcia e à numerologia cósmica do *Corpus Jabirianum*. Em seu celebrado *Kitab al-Asrar* (*Livro dos Segredos*), redigiu um tratado de bancada estruturado de forma cristalina em três eixos: substâncias, instrumentos e procedimentos.",
+          "Al-Razi inaugurou uma taxonomia mineralógica notavelmente precisa, classificando a matéria inorgânica em **espíritos voláteis** (mercúrio, enxofre, arsênio/orpimento e sal amoníaco), **corpos metálicos** (os sete metais clássicos), **pedras**, **vitríolos**, **bóraces** e **sais**. Seus manuais descrevem com exatidão técnica cadinhos, fornos de calcinação, alambiques, sublimadores e banhos de areia."
+        ],
+        "bullets": [
+          "**Rigor descritivo:** substituiu metáforas obscuras por listas verificáveis de reagentes e etapas térmicas.",
+          "**Ponte greco-árabe:** como demonstra o projeto ERC *AlchemEast* (dirigido por **Matteo Martelli**, Universidade de Bolonha), a transmissão siríaco-árabe consolidou o vocabulário técnico que chegou à Europa medieval."
+        ]
+      },
+      {
+        "heading": "2. Avicena e o Debate Escolástico do 'Sciant Artifices'",
+        "paragraphs": [
+          "Um século depois, o polímata persa **Ibn Sina (Avicena, 980–1037)** incluiu na seção mineralógica de seu *Kitab al-Shifa* uma análise crítica que — traduzida ao latim como *De congelatione et conglutinatione lapidum* e anexada à *Meteorologia* de Aristóteles — dominou as universidades europeias por quatrocentos anos.",
+          "Embora aceitasse a teoria enxofre-mercúrio para a gênese geológica dos metais no ventre da Terra, Avicena sentenciou a fórmula lapidar: ***\"Sciant artifices alchimiae species metallorum transmutari non posse\"*** (*\"Saibam os artífices da alquimia que as espécies dos metais não podem ser transmutadas\"*). Para ele, a arte humana alterava apenas qualidades acidentais (cor, brilho, maleabilidade), jamais a forma substancial verdadeira do ouro — desafio que obrigou Alberto Magno, Roger Bacon e Pseudo-Geber a desenvolverem defesas experimentais mais sofisticadas."
+        ]
+      }
+    ],
+    "generatorNotes": "A taxonomia de Al-Razi (espíritos, metais, vitríolos, bóraces, sais e aparatos) inspira diretamente a organização modular de **nós periféricos tipificados** nos círculos: separar visualmente símbolos de substâncias (anel externo), símbolos de aparatos/fornos (eixos cardinais) e operações térmicas (setores internos).",
+    "keyTerms": [
+      {
+        "term": "Kitab al-Asrar",
+        "definition": "'Livro dos Segredos' de Al-Razi: manual empírico de substâncias, instrumentos e procedimentos químicos sem alegoria mística."
+      },
+      {
+        "term": "Sciant artifices",
+        "definition": "Sentença de Avicena no De congelatione negando que a arte humana possa alterar a espécie substancial dos metais."
+      }
+    ]
+  },
+  "hist-aurora-consurgens": {
+    "abstract": "Preservado na Zentralbibliothek de Zurique (MS Rh. 172, c. 1420), o Aurora Consurgens é um dos mais antigos e impactantes ciclos iluminados da alquimia europeia, combinando exegese bíblica sapiencial a 38 aquarelas visionárias da Grande Obra.",
+    "sections": [
+      {
+        "heading": "1. O Códice de Zurique e a Atribuição a Pseudo-Tomás de Aquino",
+        "paragraphs": [
+          "O *Aurora Consurgens* (*A Aurora Nascente*) chegou até nós em um códice extraordinário da Alemanha Meridional do início do século XV (*Zentralbibliothek Zürich, MS Rh. 172*, hoje digitalizado integralmente no portal suíço **e-codices**). A tradição medieval atribuiu o tratado a Tomás de Aquino em seu leito de morte — hipótese descartada pela filologia moderna, que identifica o autor como *Pseudo-Aquino*.",
+          "O texto tece um mosaico literário erudito entre versículos do *Cântico dos Cânticos*, dos *Salmos* e do *Livro da Sabedoria* com a tradição alquímica árabe-latina (*Senior Zadith*, *Turba Philosophorum*, *Secreta Hermetis*). A Pedra Filosofal emerge personificada como a *Sapientia Dei* (Sabedoria Divina), cuja união com o adepto espelha o casamento químico (*coniunctio*) entre Sol e Lua."
+        ]
+      },
+      {
+        "heading": "2. Iconografia das 38 Aquarelas e o Legado no Rosarium",
+        "paragraphs": [
+          "As 38 aquarelas de Zurique inauguram uma dramaturgia visual sem precedentes: combates entre o leão e o dragão, a dissolução no vaso hermético, o hermafrodita coroado e o despertar solar. Essa linguagem figurativa prepara diretamente as xilogravuras do *Rosarium Philosophorum* (Frankfurt, 1550, preservado na plataforma **e-rara.ch**).",
+          "No século XX, o manuscrito tornou-se o eixo central dos estudos de Carl G. Jung e Marie-Louise von Franz sobre o simbolismo da transformação."
+        ]
+      }
+    ],
+    "generatorNotes": "Inspira a **polaridade cromática e narrativa** da *Coniunctio* (Sol/Lua, ouro/prata, vermelho/branco) e o uso de medalhões centrais que encerram figuras ou emblemas duais em tensão dinâmica.",
+    "keyTerms": [
+      {
+        "term": "Sapientia Dei",
+        "definition": "A Sabedoria Divina personificada no Aurora Consurgens como equivalente teológico-alquímico da Pedra Filosofal."
+      },
+      {
+        "term": "MS Rh. 172",
+        "definition": "Códice iluminado da Zentralbibliothek Zürich (c. 1420), testemunho visual mais famoso do Aurora Consurgens."
+      }
+    ]
+  },
+  "hist-thomas-norton": {
+    "abstract": "Composto em 1477 por Thomas Norton de Bristol, o Ordinall of Alchimy revela a sofisticação técnica, quantitativa e institucional da escola alquímica inglesa, recentemente reconstituída pela historiadora Jennifer M. Rampling (Princeton).",
+    "sections": [
+      {
+        "heading": "1. Balanças em Vitrines, Fornos e as Quatro Ciências",
+        "paragraphs": [
+          "Longe da caricatura do eremita místico, o *Ordinall of Alchimy* (preservado no iluminado *British Library Add MS 10302* e posteriormente impresso por Michael Maier em 1618 e Elias Ashmole em 1652) retrata uma oficina colaborativa com assistentes, registros rigorosos e **balanças de precisão protegidas em vitrines de vidro** contra correntes de ar (como se vê na Figura Principal, fól. 37v).",
+          "Norton projetou um forno multitemperatura capaz de sustentar dezenas de operações químicas simultâneas e exigiu que o verdadeiro adepto dominasse quatro ciências matemáticas e naturais: física, astrologia, proporção harmônica (música) e óptica."
+        ]
+      },
+      {
+        "heading": "2. A Invenção da Alquimia Inglesa (Jennifer Rampling)",
+        "paragraphs": [
+          "Em *The Experimental Fire: Inventing English Alchemy, 1300–1700* (University of Chicago Press, 2020), **Jennifer M. Rampling** demonstrou que Norton se insere em uma linhagem coerente que conecta o Pseudo-Lúlio e **George Ripley** (cônego de Bridlington e matriz dos célebres *Ripley Scrolls* preservados na **Wellcome Collection** e na **Beinecke Library de Yale**) até os químicos ingleses do século XVII.",
+          "Essa escola desenvolveu a chamada 'alquimia vegetal' (extração de elixires a partir de compostos orgânicos, vinhos e acetatos como o *sericon*), integrando transmutação, farmacologia e patrocínio da Coroa."
+        ]
+      }
+    ],
+    "generatorNotes": "A exigência de Norton de unir **óptica, harmonia musical e astrologia** reforça o uso de raios em proporções harmônicas e divisões angulares precisas na Proposta 1 e na Proposta 3.",
+    "keyTerms": [
+      {
+        "term": "Ordinall of Alchimy",
+        "definition": "Poema técnico inglês de 1477 de Thomas Norton detalhando instrumentos, balanças, fornos e divisão do trabalho laboratorial."
+      },
+      {
+        "term": "Alquimia Vegetal (Sericon)",
+        "definition": "Vertente da escola inglesa (Ripley/Norton) estudada por Jennifer Rampling, focada em elixires derivados de sais orgânicos e destilados."
+      }
+    ]
+  },
+  "hist-libavius": {
+    "abstract": "Com a Alchemia (1597) e a planta arquitetônica da Domus Chymica (1606), Andreas Libavius fundou o primeiro manual didático sistemático de química, opondo a clareza cívica e a replicabilidade ao esoterismo solitário dos paracelsianos.",
+    "sections": [
+      {
+        "heading": "1. O Primeiro Livro-Texto Sistemático de Química",
+        "paragraphs": [
+          "Médico humanista e educador luterano, **Andreas Libavius (c. 1555–1616)** publicou em Frankfurt a *Alchemia* (1597; edição fólio ilustrada *Alchymia* em 1606). Como destaca **Bruce T. Moran** (*Distilling Knowledge*, Harvard Univ. Press, 2005), Libavius não rejeitava a alquimia nem a transmutação em princípio — sua revolução foi **pedagógica e epistemológica**: organizar o conhecimento químico disperso em tábuas dicotômicas ramistas (*Encheria* para operações manuais e *Chymia* para espécies preparadas).",
+          "Sua obra consolidou o preparo de ácidos minerais, o tetracloreto de estanho fumegante (*spiritus fumans Libavii*), ensaios metalúrgicos e análises de águas minerais — dialogando diretamente com a cultura artesanal estudada por **Pamela H. Smith** (*The Body of the Artisan*)."
+        ]
+      },
+      {
+        "heading": "2. A Domus Chymica contra o Oratorium Solitário",
+        "paragraphs": [
+          "A célebre planta arquitetônica da *Domus Chymica* ('Casa Química', 1606 — Figura Principal) concebe o laboratório como um espaço cívico, ventilado e integrado à cidade, com salas distintas para fornos, reagentes, cristalização, biblioteca e convívio intelectual.",
+          "Era uma resposta polêmica direta tanto ao castelo-laboratório aristocrático de Tycho Brahe (*Uraniborg*) quanto ao *Oratorium / Laboratorium* místico de **Heinrich Khunrath** (estudado por **Peter J. Forshaw** em *The Mage's Images*). Para Libavius, a química deveria ser pública, ensinável e verificável."
+        ]
+      }
+    ],
+    "generatorNotes": "O contraste entre a **clareza taxonômica de Libavius** e o **ornamento hermético de Khunrath** oferece uma excelente dimensão de controle no nosso gerador: um slider de **'Clareza Técnica vs. Densidade Esotérica'**.",
+    "keyTerms": [
+      {
+        "term": "Domus Chymica",
+        "definition": "Planta arquitetônica de laboratório cívico e racional proposta por Libavius em 1606 em oposição ao isolamento ocultista."
+      },
+      {
+        "term": "Encheria & Chymia",
+        "definition": "Divisão sistemática de Libavius entre técnicas/operações laboratoriais e substâncias químicas produzidas."
+      }
+    ]
+  },
+  "hist-kircher-mundus": {
+    "abstract": "O polímata jesuíta Athanasius Kircher (1602–1680) legou algumas das gravuras geométricas, ópticas e geológicas mais monumentais do Barroco — ao mesmo tempo em que publicou no Mundus Subterraneus (1665) uma demolição técnica implacável das fraudes dos falsos fazedores de ouro.",
+    "sections": [
+      {
+        "heading": "1. Ars Magna Lucis et Umbrae e o Laboratório Geológico da Terra",
+        "paragraphs": [
+          "Curador do célebre museu do *Collegio Romano*, **Athanasius Kircher** fundiu matemática, óptica, geologia e erudição enciclopédica. Em *Ars Magna Lucis et Umbrae* (1646/1671), explorou a geometria da luz, espelhos parabólicos, lanternas mágicas e manchas solares como espelhos da ordem divina.",
+          "Após descer às crateras fumegantes do Vesúvio e do Etna, publicou em Amsterdã o monumental *Mundus Subterraneus* (1665/1678), concebendo a Terra como um gigantesco alambique vivo percorrido por canais subterrâneos de fogo (*pyrophylacia*) e reservatórios de água (*hydrophylacia*) que destilam rios e cozinham metais no subsolo."
+        ],
+        "figure": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kirchner,_Athanasius_-_Ars_Magna_Lucis_et_Umbrae_(frontispiece).jpg?width=900",
+          "caption": "Fig. 1 — Frontispício óptico-cosmológico de Ars Magna Lucis et Umbrae (Kircher, 1646/1671): feixes geométricos de luz solar refletidos em espelhos e escalas angulares."
+        }
+      },
+      {
+        "heading": "2. Crítica Técnica à Chrysopoeia no Livro XI",
+        "paragraphs": [
+          "No Livro XI do *Mundus Subterraneus*, Kircher separou categoricamente a química útil (medicina, metalurgia, pigmentos) da *chrysopoeia* fraudulenta. Descreveu em detalhe os truques de charlatães — cadinhos de fundo duplo, bastões ocos recheados de pó de ouro e amálgamas ilusórias — argumentando que os processos minerais da natureza operam em escalas geológicas inatingíveis em fornos humanos.",
+          "Ao lado da **Árvore da Vida** de seu *Oedipus Aegyptiacus* (1653, que inspirou diretamente a Porta da Verdade de *Fullmetal Alchemist*), os acervos digitais da **Ritman Library (Embassy of the Free Mind)** e da **Gallica (BnF)** preservam a amplitude única de sua obra."
+        ]
+      }
+    ],
+    "generatorNotes": "Os diagramas ópticos de *Ars Magna Lucis et Umbrae* (feixes refletores, raios convergentes, arcos graduados de astrolábio) são uma fonte visual incrível para **linhas de construção radiantes e feixes assimétricos** na Proposta 2 e na Proposta 3.",
+    "keyTerms": [
+      {
+        "term": "Pyrophylacia & Hydrophylacia",
+        "definition": "Câmaras subterrâneas de fogo e água concebidas por Kircher no Mundus Subterraneus como motores geológicos da Terra."
+      },
+      {
+        "term": "Ars Magna Lucis et Umbrae",
+        "definition": "Tratado barroco de Kircher (1646) sobre geometria óptica, projeção de luz e sombras."
+      }
+    ]
+  },
+  "hist-starkey": {
+    "abstract": "Graduado em Harvard e radicado em Londres, George Starkey (1628–1665) forjou o pseudônimo lendário Eirenaeus Philalethes, cujos tratados e receitas laboratoriais guiaram Robert Boyle e moldaram por mais de três décadas os experimentos alquímicos de Isaac Newton.",
+    "sections": [
+      {
+        "heading": "1. O Alquimista de Harvard sob a Máscara de Eirenaeus Philalethes",
+        "paragraphs": [
+          "Nascido nas Bermudas e formado em Harvard em 1646, **George Starkey** emigrou para Londres em 1650 e integrou-se ao círculo científico de Samuel Hartlib. Seguidor da química médica e corpuscular de Joan Baptista van Helmont, manteve meticulosos cadernos de laboratório (*Notebooks*) ao mesmo tempo em que circulava tratados sob o pseudônimo misterioso **Eirenaeus Philalethes** ('O Amante Pacífico da Verdade').",
+          "Sua obra mais famosa, *Introitus apertus ad occlusum regis palatium* (1667; *Secrets Reveal'd*, 1669), tornou-se o texto alquímico mais influente da Europa — mas sua verdadeira autoria permaneceu oculta por séculos até ser comprovada definitivamente pelas investigações arquivísticas de **William R. Newman** e **Lawrence M. Principe**."
+        ]
+      },
+      {
+        "heading": "2. Mentor de Robert Boyle e Autoridade Máxima de Isaac Newton",
+        "paragraphs": [
+          "Em Londres, Starkey atuou como mentor direto do jovem **Robert Boyle**, ensinando-lhe técnicas de preparação de sais, antimônio e o chamado *Mercúrio Sofístico*. Após a morte de Starkey na Grande Peste de 1665, seus manuscritos sob o nome de Philalethes tornaram-se o guia central de **Isaac Newton** em Cambridge.",
+          "A Figura Principal exibe o próprio manuscrito autógrafo de Newton copiando a preparação do *Mercúrio Filosófico* de Starkey — prova material irrefutável de como a *chymistry* experimental alimentou diretamente a física da matéria e a Revolução Científica."
+        ]
+      }
+    ],
+    "generatorNotes": "O famoso ***Regulus Martis Stellatus*** (a cristalização em estrela de antimônio replicada por Starkey e Newton no laboratório) é uma inspiração direta para **núcleos estrelados cristalinos** com raios irradiando de um centro metálico!",
+    "keyTerms": [
+      {
+        "term": "Eirenaeus Philalethes",
+        "definition": "Pseudônimo literário criado por George Starkey, autor do celebérrimo Introitus Apertus (1667)."
+      },
+      {
+        "term": "Regulus Martis Stellatus",
+        "definition": "Antimônio purificado com ferro que cristaliza em padrão estrelado radiante — experimento-chave de Starkey e Newton."
+      }
+    ]
   }
 }

@@ -289,6 +289,316 @@ export const SYMBOLS = {
   sowilo: `
     <polyline points="7,-15 -6,-2 6,2 -7,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   `,
+  tiwaz: `
+    <line x1="0" y1="-15" x2="0" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <polyline points="-9,-6 0,-15 9,-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  `,
+
+  // Alchemical Substances & Apparatus (12)
+  aqua_regia: `
+    <polygon points="0,16 15,-12 -15,-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M -3.8,3.5 L -3.8,-7.5 L 1.2,-7.5 C 4.4,-7.5 4.4,-2.2 1.2,-2.2 L -3.8,-2.2 M 0.5,-2.2 L 4.2,3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  `,
+  aqua_fortis: `
+    <polygon points="0,16 15,-12 -15,-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M -3.5,4 L -3.5,-7.5 L 4,-7.5 M -3.5,-2 L 2.5,-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  `,
+  aqua_vitae: `
+    <polygon points="0,16 15,-12 -15,-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <polyline points="-5,-7.5 0,2.5 5,-7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="-16.5" x2="0" y2="-13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-6" y1="-16" x2="-4.5" y2="-13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="6" y1="-16" x2="4.5" y2="-13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  `,
+  arsenic: `
+    <circle cx="0" cy="-7.5" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    <circle cx="0" cy="7.5" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    <path d="M -11,-11 C -4,-15 4,-1 11,-4 M -11,4 C -4,1 4,15 11,11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="0" cy="0" r="1.6" fill="currentColor"/>
+  `,
+  bismuth: `
+    <circle cx="0" cy="6.5" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M -8.5,-10.5 A 8.5 8.5 0 0 0 8.5,-10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-5" y1="6.5" x2="5" y2="6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  `,
+  cinnabar: `
+    <path d="M -7,-13 C 5,-13 5,-1 -4,0 C 6,1 6,13 -7,13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-11" y1="-13" x2="-7" y2="-13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-11" y1="13" x2="-7" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-11" y1="0" x2="9" y2="0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  `,
+  vitriol: `
+    <circle cx="0" cy="0" r="13.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <line x1="-13.5" y1="0" x2="13.5" y2="0" stroke="currentColor" stroke-width="1.8"/>
+    <line x1="0" y1="-13.5" x2="0" y2="13.5" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="3" fill="currentColor"/>
+  `,
+  nitre: `
+    <circle cx="0" cy="0" r="13" fill="none" stroke="currentColor" stroke-width="2.1"/>
+    <line x1="0" y1="-13" x2="0" y2="13" stroke="currentColor" stroke-width="2.1"/>
+  `,
+  borax: `
+    <line x1="-8" y1="-14" x2="-8" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="8" y1="-14" x2="8" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-13" y1="-4.5" x2="13" y2="-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-13" y1="4.5" x2="13" y2="4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="currentColor"/>
+  `,
+  alembic: `
+    <circle cx="-4" cy="7.5" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    <path d="M -10,1 C -10,-12 2,-12 2,1" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    <line x1="-12" y1="1" x2="4" y2="1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M 1,-6 L 15,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15,9.5 C 16.8,12 16.8,14.5 15,14.5 C 13.2,14.5 13.2,12 15,9.5 Z" fill="currentColor"/>
+  `,
+  crucible: `
+    <polygon points="-13,-12 13,-12 7,5 -7,5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="-10" y1="5" x2="10" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="5" x2="0" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-6" y1="11" x2="6" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  `,
+  retort: `
+    <circle cx="-5.5" cy="4.5" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    <path d="M -5.5,-4.5 C 3,-15 14,-10 14,13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M 1,-1 C 6,-6 10,-4 10,13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="9.5" y1="13" x2="14.5" y2="13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  `,
+
+  // Alchemical Operations (8)
+  calcination: `
+    <path d="M -12,-12 C -12,-2 -3,-2 0,9 C 3,-2 12,-2 12,-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-11" y1="-2" x2="11" y2="-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="-9" y1="13" x2="9" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  `,
+  sublimation: `
+    <path d="M -8,4 A 8 8 0 0 1 8,4" fill="none" stroke="currentColor" stroke-width="2"/>
+    <line x1="-15" y1="4" x2="-8" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="8" y1="4" x2="15" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-15" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="-4" x2="0" y2="-15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <polyline points="-4,-11 0,-15 4,-11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  `,
+  distillation: `
+    <line x1="0" y1="-15" x2="0" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <polyline points="-4.5,-10.5 0,-15 4.5,-10.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -11,-4 C -11,-11 11,-11 11,-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M -11,5 C -11,12 11,12 11,5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="0" cy="0.5" r="2.2" fill="currentColor"/>
+  `,
+  dissolution: `
+    <circle cx="0" cy="-6.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M -14,6.5 Q -7,2.5 0,6.5 T 14,6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M -14,12.5 Q -7,8.5 0,12.5 T 14,12.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  `,
+  coagulation: `
+    <line x1="0" y1="-15" x2="0" y2="6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    <polyline points="-5.5,0 0,6 5.5,0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-14" y1="10" x2="14" y2="10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="-10" y1="15" x2="10" y2="15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  `,
+  putrefaction: `
+    <polygon points="0,11 12,-12 -12,-12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    <polyline points="-8,-14 -3,-4 3,-7 8,4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="11" x2="0" y2="17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="-5" y1="14.5" x2="5" y2="14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  `,
+  caput_mortuum: `
+    <circle cx="0" cy="0" r="13.5" fill="none" stroke="currentColor" stroke-width="2.1"/>
+    <circle cx="-4.8" cy="-3.2" r="2.2" fill="currentColor"/>
+    <circle cx="4.8" cy="-3.2" r="2.2" fill="currentColor"/>
+    <circle cx="0" cy="5.2" r="2.2" fill="currentColor"/>
+  `,
+  philosophical_sulfur: `
+    <polygon points="0,-17 11,-2 -11,-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="0" y1="-2" x2="0" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-8" y1="4.5" x2="8" y2="4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-6" y1="11" x2="6" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  `,
+
+  // Alchemical Zodiac & Aspects (6)
+  aries_calc: `
+    <path d="M 0,15 L 0,-4 C 0,-15 -14,-15 -14,-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 0,-4 C 0,-15 14,-15 14,-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  `,
+  leo_digestion: `
+    <circle cx="-8.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="2.1"/>
+    <path d="M -4.2,3 C -3,-15 11,-15 9.5,-2 C 8,7 5,14 11,14 C 14,14 15,11 13.5,9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  `,
+  scorpio_sep: `
+    <path d="M -14,-10 L -14,8 M -14,-4 C -14,-11 -5,-11 -5,-4 L -5,8 M -5,-4 C -5,-11 4,-11 4,-4 L 4,7 C 4,13 10,13 14,9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="9.5,9 14,9 14,13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  `,
+  conjunction_asp: `
+    <circle cx="-4.5" cy="4.5" r="8" fill="none" stroke="currentColor" stroke-width="2.1"/>
+    <line x1="1.2" y1="-1.2" x2="14" y2="-14" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  `,
+  opposition_asp: `
+    <circle cx="-9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="2.1"/>
+    <circle cx="9" cy="-9" r="5.5" fill="none" stroke="currentColor" stroke-width="2.1"/>
+    <line x1="-5.1" y1="5.1" x2="5.1" y2="-5.1" stroke="currentColor" stroke-width="2.1"/>
+  `,
+  lunar_nodes: `
+    <path d="M -9,7 C -14,-14 14,-14 9,7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="-10" cy="11" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="10" cy="11" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/>
+  `,
+
+  // Ancient Mythologies, Sacred Geometry & Grimoires (13 + monas)
+  monas: `
+    <path d="M -6,-15 A 6 6 0 0 0 6,-15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="0" cy="-6" r="5" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    <circle cx="0" cy="-6" r="1.4" fill="currentColor"/>
+    <line x1="0" y1="-1" x2="0" y2="11" stroke="currentColor" stroke-width="1.9"/>
+    <line x1="-6" y1="4.5" x2="6" y2="4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M -7,16 C -7,10.5 0,10.5 0,15 C 0,10.5 7,10.5 7,16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  `,
+  djed: `
+    <polygon points="-5.5,16 -3.5,-1 3.5,-1 5.5,16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    <line x1="-9" y1="16" x2="9" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-11" y1="-1" x2="11" y2="-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-10" y1="-5.5" x2="10" y2="-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-9" y1="-10" x2="9" y2="-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-8" y1="-14.5" x2="8" y2="-14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  `,
+  shen: `
+    <circle cx="0" cy="-3" r="11" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="0" cy="-3" r="7.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="-14" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    <line x1="-3.5" y1="8" x2="-3.5" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="3.5" y1="8" x2="3.5" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  `,
+  scarab: `
+    <circle cx="0" cy="-13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <ellipse cx="0" cy="3" rx="6.8" ry="9" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    <line x1="-6.4" y1="-1.5" x2="6.4" y2="-1.5" stroke="currentColor" stroke-width="1.6"/>
+    <line x1="0" y1="-1.5" x2="0" y2="12" stroke="currentColor" stroke-width="1.6"/>
+    <polyline points="-4,-5 -9,-10 -5,-14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="4,-5 9,-10 5,-14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="-7,1 -13,-1 -15,3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="7,1 13,-1 15,3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="-6,8 -11,12 -9,16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="6,8 11,12 9,16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  `,
+  tetractys: `
+    <polygon points="0,-15.5 16,12.5 -16,12.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55" stroke-linejoin="round"/>
+    <circle cx="0" cy="-12" r="2" fill="currentColor"/>
+    <circle cx="-4.5" cy="-4.5" r="2" fill="currentColor"/>
+    <circle cx="4.5" cy="-4.5" r="2" fill="currentColor"/>
+    <circle cx="-9" cy="3" r="2" fill="currentColor"/>
+    <circle cx="0" cy="3" r="2" fill="currentColor"/>
+    <circle cx="9" cy="3" r="2" fill="currentColor"/>
+    <circle cx="-13.5" cy="10.5" r="2" fill="currentColor"/>
+    <circle cx="-4.5" cy="10.5" r="2" fill="currentColor"/>
+    <circle cx="4.5" cy="10.5" r="2" fill="currentColor"/>
+    <circle cx="13.5" cy="10.5" r="2" fill="currentColor"/>
+  `,
+  labyrinth: `
+    <path d="M -2.5,15.5 A 15.5 15.5 0 1 1 2.5,15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M -2.5,11.5 A 11.5 11.5 0 1 1 11.5,0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 8,0 A 8 8 0 1 1 -8,0 A 8 8 0 0 1 0,-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 0,-4.5 A 4.5 4.5 0 1 1 -4.5,0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="2.5" y1="15.5" x2="2.5" y2="11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="-2.5" y1="11.5" x2="-2.5" y2="8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="1.6" fill="currentColor"/>
+  `,
+  metatron: `
+    <polygon points="0,-15 13,-7.5 13,7.5 0,15 -13,7.5 -13,-7.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+    <polygon points="0,-15 13,7.5 -13,7.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+    <polygon points="0,15 13,-7.5 -13,-7.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.8"/>
+    <line x1="0" y1="-15" x2="0" y2="15" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+    <line x1="-13" y1="-7.5" x2="13" y2="7.5" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+    <line x1="13" y1="-7.5" x2="-13" y2="7.5" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+    <circle cx="0" cy="0" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="0" cy="-7.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="6.5" cy="-3.75" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="6.5" cy="3.75" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="0" cy="7.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="-6.5" cy="3.75" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="-6.5" cy="-3.75" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="0" cy="-15" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="13" cy="-7.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="13" cy="7.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="0" cy="15" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="-13" cy="7.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="-13" cy="-7.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  `,
+  sri_yantra: `
+    <circle cx="0" cy="0" r="16" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <polygon points="0,-15 13.5,9 -13.5,9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <polygon points="0,-11 10,6.5 -10,6.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <polygon points="0,-7 6.5,4 -6.5,4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <polygon points="0,-3.5 3.5,2.2 -3.5,2.2" fill="none" stroke="currentColor" stroke-width="1"/>
+    <polygon points="0,15 13.5,-9 -13.5,-9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <polygon points="0,11.5 10.5,-6.5 -10.5,-6.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <polygon points="0,8 7.5,-4.5 -7.5,-4.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <polygon points="0,5 4.8,-2.8 -4.8,-2.8" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="0" cy="0" r="1.4" fill="currentColor"/>
+  `,
+  bagua: `
+    <polygon points="-4,-9.5 4,-9.5 9.5,-4 9.5,4 4,9.5 -4,9.5 -9.5,4 -9.5,-4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M 0,-4.5 A 2.25 2.25 0 0 1 0,0 A 2.25 2.25 0 0 0 0,4.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <line x1="-4" y1="-13" x2="4" y2="-13" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-4" y1="-15.5" x2="4" y2="-15.5" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-4" y1="13" x2="-1" y2="13" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="1" y1="13" x2="4" y2="13" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-4" y1="15.5" x2="-1" y2="15.5" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="1" y1="15.5" x2="4" y2="15.5" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-13" y1="-4" x2="-13" y2="4" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-15.5" y1="-4" x2="-15.5" y2="-1" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-15.5" y1="1" x2="-15.5" y2="4" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="13" y1="-4" x2="13" y2="-1" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="13" y1="1" x2="13" y2="4" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="15.5" y1="-4" x2="15.5" y2="4" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="7.5" y1="-11" x2="11" y2="-7.5" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-11" y1="-7.5" x2="-7.5" y2="-11" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="7.5" y1="11" x2="11" y2="7.5" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-11" y1="7.5" x2="-7.5" y2="11" stroke="currentColor" stroke-width="1.5"/>
+  `,
+  dingir: `
+    <line x1="0" y1="-14" x2="0" y2="14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="-14" y1="0" x2="14" y2="0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="-10" y1="-10" x2="10" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="10" y1="-10" x2="-10" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <polygon points="0,-16.5 2.4,-12.5 -2.4,-12.5" fill="currentColor"/>
+    <polygon points="0,16.5 2.4,12.5 -2.4,12.5" fill="currentColor"/>
+    <polygon points="-16.5,0 -12.5,2.4 -12.5,-2.4" fill="currentColor"/>
+    <polygon points="16.5,0 12.5,2.4 12.5,-2.4" fill="currentColor"/>
+  `,
+  ishtar_star: `
+    <circle cx="0" cy="0" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <polygon points="0,-16 2.5,-4 -2.5,-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="0,16 2.5,4 -2.5,4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="-16,0 -4,2.5 -4,-2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="16,0 4,2.5 4,-2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 3,-3 Q 7,-5 8,-8 Q 10,-9 12,-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M -3,-3 Q -7,-5 -8,-8 Q -10,-9 -12,-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 3,3 Q 7,5 8,8 Q 10,9 12,12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M -3,3 Q -7,5 -8,8 Q -10,9 -12,12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  `,
+  aegishjalmur: `
+    <line x1="0" y1="-15.5" x2="0" y2="15.5" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-15.5" y1="0" x2="15.5" y2="0" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="-11" y1="-11" x2="11" y2="11" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="11" y1="-11" x2="-11" y2="11" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <line x1="-3" y1="-8" x2="3" y2="-8" stroke="currentColor" stroke-width="1.3"/>
+    <line x1="-3" y1="8" x2="3" y2="8" stroke="currentColor" stroke-width="1.3"/>
+    <line x1="-8" y1="-3" x2="-8" y2="3" stroke="currentColor" stroke-width="1.3"/>
+    <line x1="8" y1="-3" x2="8" y2="3" stroke="currentColor" stroke-width="1.3"/>
+    <polyline points="-3.5,-13.5 0,-11 3.5,-13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <polyline points="-3.5,13.5 0,11 3.5,13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <polyline points="-13.5,-3.5 -11,0 -13.5,3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <polyline points="13.5,-3.5 11,0 13.5,3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <polyline points="-11.5,-7.5 -8,-8 -7.5,-11.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <polyline points="11.5,-7.5 8,-8 7.5,-11.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <polyline points="-11.5,7.5 -8,8 -7.5,11.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <polyline points="11.5,7.5 8,8 7.5,11.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  `,
+  heptagram: `
+    <circle cx="0" cy="0" r="15.8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <polygon points="0,-15.2 14.82,3.38 -6.6,13.7 -11.88,-9.48 11.88,-9.48 6.6,13.7 -14.82,3.38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  `,
 };
 
 export const SYMBOL_KEYS = Object.keys(SYMBOLS);

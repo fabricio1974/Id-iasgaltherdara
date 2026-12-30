@@ -141,6 +141,10 @@
         {
           "label": "Internet Archive — Hermetica (Corpus Hermeticum Vol. 1)",
           "url": "https://archive.org/details/hermeticavolonetu0000unse"
+        },
+        {
+          "label": "e-rara.ch — Rosarium Philosophorum (1550, DOI)",
+          "url": "https://doi.org/10.3931/e-rara-10570"
         }
       ]
     },
@@ -170,6 +174,10 @@
         {
           "label": "Science History Institute — Fire and Gold",
           "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        },
+        {
+          "label": "ERC AlchemEast — Matteo Martelli (Univ. de Bolonha)",
+          "url": "https://cordis.europa.eu/project/id/724914"
         }
       ]
     },
@@ -232,6 +240,10 @@
         {
           "label": "Internet Archive — Theatrum Chemicum Britannicum (1652, Ripley)",
           "url": "https://archive.org/details/theatrumchemicum00ashm"
+        },
+        {
+          "label": "Wellcome Collection — Ripley Scroll (MS 692)",
+          "url": "https://wellcomecollection.org/works/b18597762"
         }
       ]
     },
@@ -321,6 +333,10 @@
         {
           "label": "Internet Archive (Wellcome) — Amphitheatrum",
           "url": "https://archive.org/details/b12207585_0002"
+        },
+        {
+          "label": "Peter J. Forshaw — The Mage's Images (Brill)",
+          "url": "https://brill.com/display/title/14639"
         }
       ]
     },
@@ -1923,6 +1939,196 @@
           "url": "https://handrit.is/manuscript/view/is/IB04-0383"
         }
       ]
+    },
+    {
+      "id": "hist-al-razi-avicena",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 40,
+      "y": 2460,
+      "w": 400,
+      "title": "Al-Razi & Avicena: Empirismo e Crítica Islâmica",
+      "subtitle": "Sécs. IX–XI (854–1037) • Rayy, Bagdá & Bucara",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Page_3_of_Arabic_manuscript_on_Alchemy_by_Razes_Wellcome_M0016424.jpg?width=900",
+      "imageCaption": "Manuscrito árabe de alquimia de Al-Razi (Rhazes), Wellcome Collection — taxonomia sistemática de minerais e aparatos.",
+      "body": "Em *Kitab al-Asrar* (*Livro dos Segredos*), **Al-Razi** afastou-se da alegoria mística para classificar objetivamente espíritos voláteis, metais, vitríolos, bóraces, sais e aparatos. Um século depois, **Avicena** (*De congelatione*) articulou a célebre crítica *Sciant artifices* contra a transmutação metálica real.",
+      "tags": [
+        "estudiosos",
+        "alquimia-arabe",
+        "chymistry",
+        "academico",
+        "gravura-historica"
+      ],
+      "sources": [
+        {
+          "label": "Wellcome Collection — Manuscritos de Al-Razi",
+          "url": "https://wellcomecollection.org/works"
+        },
+        {
+          "label": "ERC AlchemEast — Matteo Martelli (Univ. de Bolonha)",
+          "url": "https://cordis.europa.eu/project/id/724914"
+        }
+      ]
+    },
+    {
+      "id": "hist-aurora-consurgens",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 470,
+      "y": 2460,
+      "w": 400,
+      "title": "Aurora Consurgens: Aquarelas da Magnum Opus",
+      "subtitle": "c. 1420 • Zentralbibliothek Zürich (MS Rh. 172)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aurora_consurgens_zurich_056_f-27v-56_mercury.jpg?width=900",
+      "imageCaption": "Aurora Consurgens (c. 1420, MS Rh. 172, Zurique) — uma das 38 aquarelas visionárias da tradição medieval.",
+      "body": "Atribuída a Pseudo-Tomás de Aquino e preservada em Zurique, entrelaça o *Cântico dos Cânticos* à iconografia da *Magnum Opus*, retratando a *Sapientia Dei* e a *coniunctio* em 38 miniaturas dramáticas que se tornaram centrais nos estudos de C. G. Jung.",
+      "tags": [
+        "historia",
+        "magnum-opus",
+        "gravura-historica",
+        "academico"
+      ],
+      "sources": [
+        {
+          "label": "e-codices (Suíça) — Aurora Consurgens (MS Rh. 172)",
+          "url": "https://www.e-codices.unifr.ch/en/list/one/zbz/Ms-Rh-0172"
+        },
+        {
+          "label": "e-rara.ch — Rosarium Philosophorum (1550, DOI)",
+          "url": "https://doi.org/10.3931/e-rara-10570"
+        }
+      ]
+    },
+    {
+      "id": "hist-thomas-norton",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 900,
+      "y": 2460,
+      "w": 400,
+      "title": "Thomas Norton & a Escola Inglesa de Alquimia",
+      "subtitle": "Ordinall of Alchimy (1477) • Bristol & Jennifer Rampling",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Preparation_of_experiments_-_The_Ordinal_of_Alchemy_(c.1477),_f.37v_-_BL_Add_MS_10302.jpg?width=900",
+      "imageCaption": "The Ordinal of Alchemy (c. 1477, BL Add MS 10302, f.37v): laboratório com balança de precisão em vitrine.",
+      "body": "Discípulo de George Ripley, **Thomas Norton** detalhou balanças protegidas em vitrines, fornos multitemperatura e a união de física, astrologia, música e óptica. Estudado em profundidade por **Jennifer M. Rampling** (Princeton).",
+      "tags": [
+        "estudiosos",
+        "george-ripley",
+        "academico",
+        "chymistry",
+        "gravura-historica"
+      ],
+      "sources": [
+        {
+          "label": "Jennifer Rampling — The Experimental Fire (U. Chicago Press)",
+          "url": "https://press.uchicago.edu/ucp/books/book/chicago/E/bo50462009.html"
+        },
+        {
+          "label": "Wellcome Collection — Ripley Scroll (MS 692)",
+          "url": "https://wellcomecollection.org/works/b18597762"
+        },
+        {
+          "label": "Beinecke Library (Yale) — Coleção Mellon de Alquimia",
+          "url": "https://beinecke.library.yale.edu"
+        }
+      ]
+    },
+    {
+      "id": "hist-libavius",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 1330,
+      "y": 2460,
+      "w": 400,
+      "title": "Andreas Libavius: Alchemia & Domus Chymica",
+      "subtitle": "1597–1606 • O Primeiro Manual Didático de Química",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alchemical_house_from_Libavius,_D.O.M.A._Alchymia...1606_Wellcome_L0015756.jpg?width=900",
+      "imageCaption": "Planta arquitetônica da Domus Chymica (Libavius, 1606, Wellcome) — o laboratório aberto e cívico contra o secretismo.",
+      "body": "Publicada em 1597, a *Alchemia* de **Libavius** é considerada o primeiro livro-texto sistemático de química. Ao propor a planta da *Domus Chymica*, defendeu um saber replicável e público contra o esoterismo solitário de Khunrath e dos paracelsianos.",
+      "tags": [
+        "estudiosos",
+        "chymistry",
+        "academico",
+        "gravura-historica"
+      ],
+      "sources": [
+        {
+          "label": "Bruce T. Moran — Distilling Knowledge (Harvard Univ. Press)",
+          "url": "https://www.hup.harvard.edu/books/9780674022492"
+        },
+        {
+          "label": "Pamela H. Smith — The Body of the Artisan (U. Chicago Press)",
+          "url": "https://press.uchicago.edu/ucp/books/book/chicago/B/bo3635198.html"
+        },
+        {
+          "label": "Peter J. Forshaw — The Mage's Images (Brill)",
+          "url": "https://brill.com/display/title/14639"
+        }
+      ]
+    },
+    {
+      "id": "hist-kircher-mundus",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 1760,
+      "y": 2460,
+      "w": 400,
+      "title": "Athanasius Kircher: Óptica, Vulcões & Crítica",
+      "subtitle": "1646–1678 • Mundus Subterraneus & Ars Magna Lucis",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kircher_Mundus_Subterraneus_ideal_aquatic_system.jpg?width=900",
+      "imageCaption": "Mundus Subterraneus (1665): a Terra como um imenso alambique geológico de canais de fogo e água.",
+      "body": "Além da Árvore da Vida (*Oedipus Aegyptiacus*), o polímata jesuíta **Athanasius Kircher** produziu diagramas barrocos monumentais de óptica (*Ars Magna Lucis et Umbrae*) e geologia, enquanto desmontava fraudes de falsos alquimistas no Livro XI do *Mundus Subterraneus*.",
+      "tags": [
+        "estudiosos",
+        "kircher",
+        "geometria",
+        "gravura-historica",
+        "academico"
+      ],
+      "sources": [
+        {
+          "label": "Embassy of the Free Mind / Ritman Library (UNESCO)",
+          "url": "https://embassyofthefreemind.com/digital-collection-search"
+        },
+        {
+          "label": "Gallica / BnF — Albert Poisson: Théories et symboles (1891)",
+          "url": "https://gallica.bnf.fr/ark:/12148/bpt6k90027v"
+        }
+      ]
+    },
+    {
+      "id": "hist-starkey",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 40,
+      "y": 3040,
+      "w": 400,
+      "title": "George Starkey (Eirenaeus Philalethes)",
+      "subtitle": "1628–1665 • De Harvard ao Laboratório de Boyle & Newton",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Isaac_Newton%27s_copy_of_the_Preparation_of_the_(Sophick)_Mercury_for_the_(Philosophers%27)_Stone_-_DPLA_-_f9e193b02eeba666478f5ee43ba60a64_(page_1).jpg?width=900",
+      "imageCaption": "Manuscrito autógrafo de Isaac Newton copiando a preparação do Mercúrio Sofístico de George Starkey (Philalethes).",
+      "body": "Graduado em Harvard, **George Starkey** criou o célebre pseudônimo **Eirenaeus Philalethes** (*Introitus Apertus*). Mentor químico direto de **Robert Boyle**, seus experimentos corpusculares e o *Regulus Martis Stellatus* guiaram por décadas o laboratório de **Isaac Newton**.",
+      "tags": [
+        "estudiosos",
+        "newton",
+        "boyle",
+        "chymistry",
+        "academico"
+      ],
+      "sources": [
+        {
+          "label": "Jennifer Rampling — The Experimental Fire (U. Chicago Press)",
+          "url": "https://press.uchicago.edu/ucp/books/book/chicago/E/bo50462009.html"
+        },
+        {
+          "label": "Bruce T. Moran — Distilling Knowledge (Harvard Univ. Press)",
+          "url": "https://www.hup.harvard.edu/books/9780674022492"
+        },
+        {
+          "label": "Embassy of the Free Mind / Ritman Library",
+          "url": "https://embassyofthefreemind.com/digital-collection-search"
+        }
+      ]
     }
   ],
   "edges": [
@@ -2130,6 +2336,36 @@
       "from": "myth-vegvisir",
       "to": "prop-4",
       "label": "sigilo radial"
+    },
+    {
+      "from": "hist-jabir",
+      "to": "hist-al-razi-avicena",
+      "label": "empirismo islâmico"
+    },
+    {
+      "from": "hist-magnum-opus",
+      "to": "hist-aurora-consurgens",
+      "label": "aquarelas medievais"
+    },
+    {
+      "from": "hist-bacon-ripley",
+      "to": "hist-thomas-norton",
+      "label": "escola inglesa"
+    },
+    {
+      "from": "hist-khunrath",
+      "to": "hist-libavius",
+      "label": "oratorium vs. domus"
+    },
+    {
+      "from": "hist-kircher-mundus",
+      "to": "myth-kabbalah",
+      "label": "Oedipus Aegyptiacus"
+    },
+    {
+      "from": "hist-starkey",
+      "to": "hist-newton-boyle",
+      "label": "mentor de Boyle & Newton"
     }
   ]
 }
