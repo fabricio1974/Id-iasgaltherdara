@@ -9,12 +9,37 @@ import {
   SYMBOLS,
   PROPOSAL_CONFIGS,
   randomSeedString,
-} from './generators.js';
+} from './generators.js?v=4';
 
 const STORAGE_EXCLUDED_KEY = 'alchemy_canon_excluded_v1';
 const STORAGE_POSITIONS_KEY = 'alchemy_node_positions_v1';
 const STORAGE_USER_NOTES_KEY = 'alchemy_user_notes_v1';
 const STORAGE_READER_PREFS_KEY = 'alchemy_reader_prefs_v1';
+
+// Crisp uniform inline SVG icons (Lucide-style, 1.8px stroke)
+function svgIcon(paths, size = 14) {
+  return `<svg class="ui-icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+
+const ICONS = {
+  expand: svgIcon('<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>'),
+  minimize: svgIcon('<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>'),
+  type: svgIcon('<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>'),
+  moveHorizontal: svgIcon('<polyline points="18 8 22 12 18 16"/><polyline points="6 8 2 12 6 16"/><line x1="2" y1="12" x2="22" y2="12"/>'),
+  moon: svgIcon('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'),
+  bookOpen: svgIcon('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
+  sun: svgIcon('<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>'),
+  zoomIn: svgIcon('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>', 12),
+  download: svgIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', 13),
+  refreshCw: svgIcon('<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>', 13),
+  rotateCcw: svgIcon('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>', 12),
+  check: svgIcon('<polyline points="20 6 9 17 4 12"/>', 12),
+  x: svgIcon('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>', 12),
+  sliders: svgIcon('<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>', 14),
+  arrowRight: svgIcon('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', 13),
+  arrowLeft: svgIcon('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>', 13),
+  externalLink: svgIcon('<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>', 12),
+};
 
 const CLUSTER_TAB_LABELS = {
   'cluster-history': 'I. História',
@@ -724,21 +749,21 @@ function createCardElement(node) {
       a.href = s.url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = `↗ ${s.label}`;
+      a.innerHTML = `${ICONS.externalLink}<span>${escapeHtml(s.label)}</span>`;
       a.addEventListener('pointerdown', (e) => e.stopPropagation());
       srcWrap.appendChild(a);
     }
     el.appendChild(srcWrap);
   }
 
-  // Subtle "📖 Ler dossiê" action bar on every card
+  // Subtle "Ler dossiê" action bar on every card
   const dossierBar = document.createElement('div');
   dossierBar.className = 'card-dossier-bar';
   const readBtn = document.createElement('button');
   readBtn.type = 'button';
   readBtn.className = 'btn-read-dossier';
   readBtn.title = 'Abrir dossiê acadêmico completo';
-  readBtn.textContent = '📖 Ler dossiê';
+  readBtn.innerHTML = `${ICONS.bookOpen}<span>Ler dossiê</span>`;
   readBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     openNodeReader(node.id);
@@ -809,7 +834,7 @@ function createImageFigure(node) {
 
   const hint = document.createElement('span');
   hint.className = 'card-media-zoom-hint';
-  hint.textContent = '🔍 Ampliar';
+  hint.innerHTML = `${ICONS.zoomIn}<span>Ampliar</span>`;
 
   wrap.appendChild(img);
   wrap.appendChild(hint);
@@ -857,13 +882,13 @@ function createProposalStage(node) {
   const regenBtn = document.createElement('button');
   regenBtn.type = 'button';
   regenBtn.className = 'btn-regenerate';
-  regenBtn.textContent = '↻ Gerar Variação';
+  regenBtn.innerHTML = `${ICONS.refreshCw}<span>Gerar Variação</span>`;
 
   const downloadBtn = document.createElement('button');
   downloadBtn.type = 'button';
   downloadBtn.className = 'btn-svg-action';
   downloadBtn.title = 'Baixar este círculo em SVG vetorial';
-  downloadBtn.textContent = '⬇ SVG';
+  downloadBtn.innerHTML = `${ICONS.download}<span>SVG</span>`;
 
   btns.appendChild(regenBtn);
   btns.appendChild(downloadBtn);
@@ -935,9 +960,9 @@ function updateCanonButtonLabel(btn, isExcluded) {
     ? 'Restaurar este card para o Banco Canônico'
     : 'Remover este card do Banco Canônico';
   if (isExcluded) {
-    btn.innerHTML = `<span class="default-label">✕ Removido</span><span class="hover-label">↺ Restaurar</span>`;
+    btn.innerHTML = `<span class="default-label">${ICONS.x}<span>Removido</span></span><span class="hover-label">${ICONS.rotateCcw}<span>Restaurar</span></span>`;
   } else {
-    btn.innerHTML = `<span class="default-label">✓ Canônico</span><span class="hover-label">✕ Remover</span>`;
+    btn.innerHTML = `<span class="default-label">${ICONS.check}<span>Canônico</span></span><span class="hover-label">${ICONS.x}<span>Remover</span></span>`;
   }
 }
 
@@ -989,7 +1014,7 @@ function createUserNoteElement(note) {
   delBtn.className = 'btn-delete-note';
   delBtn.title = 'Excluir nota';
   delBtn.setAttribute('aria-label', 'Excluir nota');
-  delBtn.textContent = '✕';
+  delBtn.innerHTML = ICONS.x;
   delBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     deleteUserNote(note.id);
@@ -1506,7 +1531,9 @@ function createCanonListItem(item, isExcluded) {
   const toggleBtn = document.createElement('button');
   toggleBtn.type = 'button';
   toggleBtn.className = isExcluded ? 'btn-secondary' : 'btn-ghost';
-  toggleBtn.textContent = isExcluded ? '↺ Restaurar' : '✕ Remover';
+  toggleBtn.innerHTML = isExcluded
+    ? `${ICONS.rotateCcw}<span>Restaurar</span>`
+    : `${ICONS.x}<span>Remover</span>`;
   toggleBtn.addEventListener('click', () => toggleNodeCanonical(item.id));
 
   actions.appendChild(jumpBtn);
@@ -1537,7 +1564,7 @@ function openImageLightbox(node) {
     a.href = s.url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.textContent = `↗ ${s.label}`;
+    a.innerHTML = `${ICONS.externalLink}<span>${escapeHtml(s.label)}</span>`;
     dom.lightboxSources.appendChild(a);
   }
   dom.lightboxModal.classList.remove('hidden');
@@ -1573,7 +1600,7 @@ function openFigureLightbox({ src, svgHtml, title, caption, body = '', sources =
     a.href = s.url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.textContent = `↗ ${s.label}`;
+    a.innerHTML = `${ICONS.externalLink}<span>${escapeHtml(s.label)}</span>`;
     dom.lightboxSources.appendChild(a);
   }
   dom.lightboxModal.classList.remove('hidden');
@@ -1604,9 +1631,12 @@ function createReaderFigureEl({ src, caption, symbolKey, glyph, color = '#d4a853
   };
 
   if (src) {
-    const plate = document.createElement('div');
-    plate.className = 'reader-plate-paper';
-    plate.title = 'Clique para ampliar em alta resolução';
+    const gallery = document.createElement('div');
+    gallery.className = 'reader-plate-gallery';
+    gallery.title = 'Clique para ampliar em alta resolução';
+
+    const mat = document.createElement('div');
+    mat.className = 'reader-plate-paper';
 
     const img = document.createElement('img');
     img.src = src;
@@ -1615,19 +1645,20 @@ function createReaderFigureEl({ src, caption, symbolKey, glyph, color = '#d4a853
     img.referrerPolicy = 'no-referrer';
 
     img.addEventListener('error', () => {
-      plate.className = 'reader-plate-symbol';
-      plate.innerHTML = renderFallbackSvg();
+      gallery.className = 'reader-plate-symbol';
+      gallery.innerHTML = renderFallbackSvg();
     });
 
-    plate.appendChild(img);
-    plate.addEventListener('click', () => {
-      if (plate.classList.contains('reader-plate-paper')) {
+    mat.appendChild(img);
+    gallery.appendChild(mat);
+    gallery.addEventListener('click', () => {
+      if (gallery.classList.contains('reader-plate-gallery')) {
         openFigureLightbox({ src, title: title || caption, caption });
       } else {
         openFigureLightbox({ svgHtml: renderFallbackSvg(), title: title || caption, caption });
       }
     });
-    fig.appendChild(plate);
+    fig.appendChild(gallery);
   } else {
     const plate = document.createElement('div');
     plate.className = 'reader-plate-symbol';
@@ -1643,7 +1674,7 @@ function createReaderFigureEl({ src, caption, symbolKey, glyph, color = '#d4a853
   if (caption) {
     const cap = document.createElement('figcaption');
     cap.className = 'reader-figure-caption';
-    cap.innerHTML = `<span>${escapeHtml(caption)}</span><span class="reader-figure-zoom-tag">🔍 Ampliar</span>`;
+    cap.innerHTML = `<span>${escapeHtml(caption)}</span><span class="reader-figure-zoom-tag">${ICONS.zoomIn}<span>Ampliar</span></span>`;
     fig.appendChild(cap);
   }
 
@@ -1664,7 +1695,7 @@ function appendReaderSources(container, sources) {
     a.href = s.url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.textContent = `↗ ${s.label || s.url}`;
+    a.innerHTML = `${ICONS.externalLink}<span>${escapeHtml(s.label || s.url)}</span>`;
     li.appendChild(a);
     ul.appendChild(li);
   }
@@ -1736,7 +1767,7 @@ function openNodeReader(nodeId) {
 
     const cap = document.createElement('figcaption');
     cap.className = 'reader-figure-caption';
-    cap.innerHTML = `<span>Figura Principal — Protótipo vetorial procedural (SEED: ${escapeHtml(seed)})</span><span class="reader-figure-zoom-tag">🔍 Ampliar</span>`;
+    cap.innerHTML = `<span>Figura Principal — Protótipo vetorial procedural (SEED: ${escapeHtml(seed)})</span><span class="reader-figure-zoom-tag">${ICONS.zoomIn}<span>Ampliar</span></span>`;
     fig.appendChild(stage);
     fig.appendChild(cap);
     content.appendChild(fig);
@@ -1819,7 +1850,7 @@ function openNodeReader(nodeId) {
       const callout = document.createElement('aside');
       callout.className = 'reader-generator-callout';
       callout.innerHTML = `
-        <h4 class="reader-callout-title">⚙ Aplicação no Gerador de Círculos</h4>
+        <h4 class="reader-callout-title">${ICONS.sliders}<span>Aplicação no Gerador de Círculos</span></h4>
         ${formatRichText(article.generatorNotes)}
       `;
       content.appendChild(callout);
@@ -1871,7 +1902,7 @@ function openNodeReader(nodeId) {
       chip.type = 'button';
       chip.className = 'reader-conn-chip';
       chip.innerHTML = `
-        <span class="reader-conn-dir">${isOutgoing ? '→' : '←'}</span>
+        <span class="reader-conn-dir">${isOutgoing ? ICONS.arrowRight : ICONS.arrowLeft}</span>
         <span>${escapeHtml(otherNode.title)}</span>
         ${edge.label ? `<span class="reader-conn-edge">${escapeHtml(edge.label)}</span>` : ''}
       `;
@@ -1995,7 +2026,7 @@ function openSymbolReader(symbolId) {
     const callout = document.createElement('aside');
     callout.className = 'reader-generator-callout';
     callout.innerHTML = `
-      <h4 class="reader-callout-title">⚙ Aplicação no Gerador de Círculos</h4>
+      <h4 class="reader-callout-title">${ICONS.sliders}<span>Aplicação no Gerador de Círculos</span></h4>
       ${formatRichText(sym.circleUsage)}
     `;
     content.appendChild(callout);
@@ -2227,7 +2258,7 @@ function renderAtlasGrid() {
     // Footer
     const footer = document.createElement('div');
     footer.className = 'atlas-card-footer';
-    footer.innerHTML = `<span>📖 Ler dossiê completo</span><span>→</span>`;
+    footer.innerHTML = `<span class="atlas-footer-label">${ICONS.bookOpen}<span>Ler dossiê completo</span></span>${ICONS.arrowRight}`;
     card.appendChild(footer);
 
     card.addEventListener('click', () => openSymbolReader(sym.id));
@@ -2479,19 +2510,11 @@ function bindEvents() {
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
     const typing = isTypingTarget(document.activeElement);
+    const anyModalOpen =
+      !dom.lightboxModal.classList.contains('hidden') ||
+      !dom.readerModal.classList.contains('hidden') ||
+      !dom.canonModal.classList.contains('hidden');
 
-    if (e.code === 'Space' && !typing) {
-      state.spacePressed = true;
-      dom.viewport.style.cursor = 'grab';
-    }
-    if (e.key === '/' && !typing) {
-      e.preventDefault();
-      if (state.activeView === 'atlas') {
-        dom.atlasSearchInput.focus();
-      } else {
-        dom.searchInput.focus();
-      }
-    }
     if (e.key === 'Escape') {
       if (!dom.lightboxModal.classList.contains('hidden')) {
         dom.lightboxModal.classList.add('hidden');
@@ -2503,8 +2526,23 @@ function bindEvents() {
         setTagDrawerOpen(false);
       }
       if (typing) document.activeElement.blur();
+      return;
     }
-    if (e.key === '0' && !typing && state.activeView === 'canvas') {
+
+    // Canvas shortcuts MUST NOT trigger while any modal is open
+    if (anyModalOpen || typing) return;
+
+    if (e.code === 'Space') {
+      state.spacePressed = true;
+      dom.viewport.style.cursor = 'grab';
+    } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      if (state.activeView === 'atlas') {
+        dom.atlasSearchInput.focus();
+      } else {
+        dom.searchInput.focus();
+      }
+    } else if (e.key === '0' && state.activeView === 'canvas' && !e.ctrlKey && !e.metaKey && !e.altKey) {
       fitBounds(getWorldBounds(), true);
     }
   });
@@ -2541,7 +2579,8 @@ function bindEvents() {
   });
 
   // Academic Reader Modal canonical toggle
-  dom.readerCanonBtn.addEventListener('click', () => {
+  dom.readerCanonBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     if (!state.activeReaderItem) return;
     toggleNodeCanonical(state.activeReaderItem.id);
   });
@@ -2715,21 +2754,26 @@ function bindEvents() {
 
     if (dom.readerFontReset) dom.readerFontReset.textContent = `${Math.round(readerPrefs.scale * 100)}%`;
     if (dom.readerFontFamily) {
-      dom.readerFontFamily.textContent = readerPrefs.font === 'serif' ? 'Aa Serif' : 'Aa Sans';
+      const fontLabel = readerPrefs.font === 'serif' ? 'Serif' : 'Sans';
+      dom.readerFontFamily.innerHTML = `${ICONS.type}<span>${fontLabel}</span>`;
       dom.readerFontFamily.classList.toggle('is-active', readerPrefs.font === 'serif');
     }
     if (dom.readerWidthBtn) {
-      const wLabels = { normal: '↔ Normal', wide: '↔ Larga', full: '↔ Total' };
-      dom.readerWidthBtn.textContent = wLabels[readerPrefs.width] || '↔ Normal';
+      const wLabels = { normal: 'Normal', wide: 'Larga', full: 'Total' };
+      dom.readerWidthBtn.innerHTML = `${ICONS.moveHorizontal}<span>${wLabels[readerPrefs.width] || 'Normal'}</span>`;
       dom.readerWidthBtn.classList.toggle('is-active', readerPrefs.width !== 'normal');
     }
     if (dom.readerThemeBtn) {
-      const tLabels = { dark: '🌙 Escuro', sepia: '📜 Sépia', light: '☀ Claro' };
-      dom.readerThemeBtn.textContent = tLabels[readerPrefs.theme] || '🌙 Escuro';
+      const tLabels = { dark: 'Escuro', sepia: 'Sépia', light: 'Claro' };
+      const tIcons = { dark: ICONS.moon, sepia: ICONS.bookOpen, light: ICONS.sun };
+      const themeKey = tLabels[readerPrefs.theme] ? readerPrefs.theme : 'dark';
+      dom.readerThemeBtn.innerHTML = `${tIcons[themeKey]}<span>${tLabels[themeKey]}</span>`;
       dom.readerThemeBtn.classList.toggle('is-active', readerPrefs.theme !== 'dark');
     }
     if (dom.readerFullscreenBtn) {
-      dom.readerFullscreenBtn.textContent = readerPrefs.fullscreen ? '❐ Janela' : '⛶ Tela cheia';
+      dom.readerFullscreenBtn.innerHTML = readerPrefs.fullscreen
+        ? `${ICONS.minimize}<span>Janela</span>`
+        : `${ICONS.expand}<span>Tela cheia</span>`;
       dom.readerFullscreenBtn.classList.toggle('is-active', readerPrefs.fullscreen);
     }
 
@@ -2743,44 +2787,51 @@ function bindEvents() {
   applyReaderPrefs();
 
   if (dom.readerFullscreenBtn) {
-    dom.readerFullscreenBtn.addEventListener('click', () => {
+    dom.readerFullscreenBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       readerPrefs.fullscreen = !readerPrefs.fullscreen;
       applyReaderPrefs();
     });
   }
   if (dom.readerFontInc) {
-    dom.readerFontInc.addEventListener('click', () => {
+    dom.readerFontInc.addEventListener('click', (e) => {
+      e.stopPropagation();
       readerPrefs.scale = Math.round(clamp(readerPrefs.scale + 0.1, 0.85, 1.65) * 100) / 100;
       applyReaderPrefs();
     });
   }
   if (dom.readerFontDec) {
-    dom.readerFontDec.addEventListener('click', () => {
+    dom.readerFontDec.addEventListener('click', (e) => {
+      e.stopPropagation();
       readerPrefs.scale = Math.round(clamp(readerPrefs.scale - 0.1, 0.85, 1.65) * 100) / 100;
       applyReaderPrefs();
     });
   }
   if (dom.readerFontReset) {
-    dom.readerFontReset.addEventListener('click', () => {
+    dom.readerFontReset.addEventListener('click', (e) => {
+      e.stopPropagation();
       readerPrefs.scale = 1;
       applyReaderPrefs();
     });
   }
   if (dom.readerFontFamily) {
-    dom.readerFontFamily.addEventListener('click', () => {
+    dom.readerFontFamily.addEventListener('click', (e) => {
+      e.stopPropagation();
       readerPrefs.font = readerPrefs.font === 'sans' ? 'serif' : 'sans';
       applyReaderPrefs();
     });
   }
   if (dom.readerWidthBtn) {
-    dom.readerWidthBtn.addEventListener('click', () => {
+    dom.readerWidthBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const order = ['normal', 'wide', 'full'];
       readerPrefs.width = order[(order.indexOf(readerPrefs.width) + 1) % order.length];
       applyReaderPrefs();
     });
   }
   if (dom.readerThemeBtn) {
-    dom.readerThemeBtn.addEventListener('click', () => {
+    dom.readerThemeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const order = ['dark', 'sepia', 'light'];
       readerPrefs.theme = order[(order.indexOf(readerPrefs.theme) + 1) % order.length];
       applyReaderPrefs();
@@ -2791,8 +2842,8 @@ function bindEvents() {
   window.addEventListener('keydown', (e) => {
     if (dom.readerModal.classList.contains('hidden')) return;
     if (!dom.lightboxModal.classList.contains('hidden')) return;
-    const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (isTypingTarget(document.activeElement)) return;
 
     if (e.key === 'f' || e.key === 'F') {
       e.preventDefault();

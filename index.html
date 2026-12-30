@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <!-- Slim Milanote Top Bar (48px) -->
@@ -61,7 +61,9 @@
           autocomplete="off"
           spellcheck="false"
         />
-        <button id="search-clear" class="icon-btn hidden" type="button" title="Limpar busca" aria-label="Limpar busca">✕</button>
+        <button id="search-clear" class="icon-btn hidden" type="button" title="Limpar busca" aria-label="Limpar busca">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
       </div>
 
       <button class="btn-canon-drawer" id="open-canon-modal" type="button" title="Abrir gerenciador do Banco Canônico">
@@ -161,7 +163,9 @@
         <span class="tag-drawer-title">Filtrar por Tags</span>
         <span class="tag-drawer-count hidden" id="tag-drawer-count">0 ativas</span>
       </div>
-      <button class="tag-drawer-close" id="tag-drawer-close" type="button" aria-label="Fechar painel de tags">✕</button>
+      <button class="tag-drawer-close" id="tag-drawer-close" type="button" aria-label="Fechar painel de tags">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+      </button>
     </div>
 
     <div class="tag-drawer-search">
@@ -245,7 +249,9 @@
               autocomplete="off"
               spellcheck="false"
             />
-            <button id="atlas-search-clear" class="icon-btn hidden" type="button" title="Limpar busca" aria-label="Limpar busca">✕</button>
+            <button id="atlas-search-clear" class="icon-btn hidden" type="button" title="Limpar busca" aria-label="Limpar busca">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+            </button>
           </div>
           <div class="atlas-categories" id="atlas-categories" role="tablist" aria-label="Filtrar por categoria"></div>
         </div>
@@ -272,7 +278,9 @@
           <h2 id="canon-modal-title">Banco Canônico de Referências</h2>
           <p class="modal-subtitle">Curadoria ativa do quadro — exporte o JSON canônico para alimentar o gerador ou devolver à IA.</p>
         </div>
-        <button class="modal-close" type="button" data-close="canon-modal" aria-label="Fechar">✕</button>
+        <button class="modal-close" type="button" data-close="canon-modal" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
       </div>
 
       <div class="canon-stats">
@@ -291,9 +299,18 @@
       </div>
 
       <div class="canon-toolbar">
-        <button class="btn-primary" id="btn-copy-canon" type="button">📋 Copiar JSON Canônico</button>
-        <button class="btn-secondary" id="btn-download-canon" type="button">⬇ Baixar JSON Canônico</button>
-        <button class="btn-ghost" id="btn-restore-all" type="button">↺ Restaurar Todos</button>
+        <button class="btn-primary" id="btn-copy-canon" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+          <span>Copiar JSON Canônico</span>
+        </button>
+        <button class="btn-secondary" id="btn-download-canon" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+          <span>Baixar JSON Canônico</span>
+        </button>
+        <button class="btn-ghost" id="btn-restore-all" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>
+          <span>Restaurar Todos</span>
+        </button>
       </div>
 
       <div class="canon-lists">
@@ -312,37 +329,59 @@
   <!-- Academic Reader Modal ("Leitor de Dossiê Acadêmico") -->
   <div class="modal-backdrop hidden" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title">
     <article class="modal-panel reader-panel" id="reader-panel">
-      <header class="reader-header">
-        <div class="reader-header-main">
-          <div class="reader-meta-row">
-            <span class="reader-category-badge" id="reader-category-badge">Pesquisa</span>
-            <span class="reader-unicode-badge hidden" id="reader-unicode-badge"></span>
-          </div>
-          <h2 class="reader-title" id="reader-title"></h2>
-          <p class="reader-subtitle hidden" id="reader-subtitle"></p>
-          <div class="reader-tags" id="reader-tags"></div>
+      <!-- Slim Sticky Top Bar (48px) -->
+      <header class="reader-topbar">
+        <div class="reader-topbar-left">
+          <span class="reader-category-badge" id="reader-category-badge">Pesquisa</span>
+          <span class="reader-unicode-badge hidden" id="reader-unicode-badge"></span>
         </div>
-        <div class="reader-header-right">
-          <div class="reader-header-actions">
-            <button class="btn-canon-toggle reader-canon-btn" id="reader-canon-btn" type="button"></button>
-            <button class="reader-ctrl-btn" id="reader-fullscreen-btn" type="button" title="Alternar tela cheia (F)" aria-label="Tela cheia">⛶ Tela cheia</button>
-            <button class="modal-close" type="button" data-close="reader-modal" aria-label="Fechar dossiê">✕</button>
-          </div>
+
+        <div class="reader-topbar-right">
           <div class="reader-controls" aria-label="Controles de leitura">
             <div class="reader-ctrl-group" title="Tamanho da fonte (- / + / 0)">
               <button class="reader-ctrl-btn" id="reader-font-dec" type="button" aria-label="Diminuir fonte">A−</button>
-              <button class="reader-ctrl-btn reader-font-readout" id="reader-font-reset" type="button" title="Resetar tamanho da fonte">100%</button>
+              <button class="reader-ctrl-btn reader-font-readout" id="reader-font-reset" type="button" title="Resetar tamanho da fonte (0)">100%</button>
               <button class="reader-ctrl-btn" id="reader-font-inc" type="button" aria-label="Aumentar fonte">A+</button>
             </div>
-            <button class="reader-ctrl-btn" id="reader-font-family" type="button" title="Alternar fonte Sans / Serif">Aa Sans</button>
-            <button class="reader-ctrl-btn" id="reader-width-btn" type="button" title="Alternar largura da coluna">↔ Normal</button>
-            <button class="reader-ctrl-btn" id="reader-theme-btn" type="button" title="Alternar tema de leitura (Escuro / Sépia / Claro)">🌙 Escuro</button>
+            <button class="reader-ctrl-btn" id="reader-font-family" type="button" title="Alternar fonte Sans / Serif">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7" /><line x1="9" y1="20" x2="15" y2="20" /><line x1="12" y1="4" x2="12" y2="20" /></svg>
+              <span>Sans</span>
+            </button>
+            <button class="reader-ctrl-btn" id="reader-width-btn" type="button" title="Alternar largura da coluna">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 8 22 12 18 16" /><polyline points="6 8 2 12 6 16" /><line x1="2" y1="12" x2="22" y2="12" /></svg>
+              <span>Normal</span>
+            </button>
+            <button class="reader-ctrl-btn" id="reader-theme-btn" type="button" title="Alternar tema de leitura (Escuro / Sépia / Claro)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+              <span>Escuro</span>
+            </button>
+          </div>
+
+          <span class="reader-topbar-sep" aria-hidden="true"></span>
+
+          <div class="reader-topbar-actions">
+            <button class="btn-canon-toggle reader-canon-btn" id="reader-canon-btn" type="button"></button>
+            <button class="reader-ctrl-btn" id="reader-fullscreen-btn" type="button" title="Alternar tela cheia (F)" aria-label="Alternar tela cheia">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+              <span>Tela cheia</span>
+            </button>
+            <button class="modal-close reader-close-btn" type="button" data-close="reader-modal" aria-label="Fechar dossiê">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+            </button>
           </div>
         </div>
       </header>
 
+      <!-- Scrollable Editorial Body -->
       <div class="reader-scroll" id="reader-scroll">
-        <div class="reader-content" id="reader-content"></div>
+        <div class="reader-column">
+          <header class="reader-article-header">
+            <h2 class="reader-title" id="reader-title"></h2>
+            <p class="reader-subtitle hidden" id="reader-subtitle"></p>
+            <div class="reader-tags" id="reader-tags"></div>
+          </header>
+          <div class="reader-content" id="reader-content"></div>
+        </div>
       </div>
     </article>
   </div>
@@ -350,7 +389,9 @@
   <!-- Image / SVG Lightbox Modal -->
   <div class="modal-backdrop hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="modal-panel lightbox-panel">
-      <button class="modal-close lightbox-close" type="button" data-close="lightbox-modal" aria-label="Fechar">✕</button>
+      <button class="modal-close lightbox-close" type="button" data-close="lightbox-modal" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+      </button>
       <div class="lightbox-media" id="lightbox-media"></div>
       <div class="lightbox-info">
         <h3 id="lightbox-title"></h3>
@@ -364,6 +405,6 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="./js/canvas.js"></script>
+  <script type="module" src="./js/canvas.js?v=4"></script>
 </body>
 </html>
