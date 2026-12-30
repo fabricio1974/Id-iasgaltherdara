@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opus Magnum — Quadro de Pesquisa &amp; Gerador de Círculos de Transmutação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Floating HUD -->
+  <header class="hud-top" id="hud-top">
+    <div class="hud-brand">
+      <svg class="brand-sigil" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#d4a853" stroke-width="1.2" />
+        <circle cx="20" cy="20" r="14.5" fill="none" stroke="#d4a853" stroke-width="0.6" stroke-dasharray="2 2" />
+        <polygon points="20,5 33,27.5 7,27.5" fill="none" stroke="#eef1f7" stroke-width="1" />
+        <polygon points="20,35 7,12.5 33,12.5" fill="none" stroke="#d4a853" stroke-width="0.9" opacity="0.8" />
+        <circle cx="20" cy="20" r="3.5" fill="none" stroke="#38bdf8" stroke-width="1.1" />
+      </svg>
+      <div class="brand-text">
+        <h1>OPUS MAGNUM</h1>
+        <span>Quadro de Pesquisa • Círculos de Transmutação</span>
+      </div>
+    </div>
+
+    <div class="hud-search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+      </svg>
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Buscar cards, tags, estudiosos... (/)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="search-clear" class="icon-btn hidden" title="Limpar busca" aria-label="Limpar busca">✕</button>
+    </div>
+
+    <nav class="hud-clusters" id="cluster-nav" aria-label="Atalhos de clusters"></nav>
+
+    <div class="hud-actions">
+      <label class="toggle-excluded" title="Exibir ou ocultar cards removidos do banco canônico">
+        <input type="checkbox" id="toggle-show-excluded" checked />
+        <span>Mostrar descartados</span>
+        <span class="badge-count" id="excluded-badge">0</span>
+      </label>
+
+      <button class="btn-canon-drawer" id="open-canon-modal" title="Abrir gerenciador do Banco Canônico">
+        <span class="canon-dot"></span>
+        <span>Banco Canônico</span>
+        <strong id="canon-counter">0 / 0</strong>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Tag Filter Strip -->
+  <aside class="hud-tags" id="hud-tags" aria-label="Filtros por tag">
+    <div class="tags-header">
+      <span class="tags-label">TAGS</span>
+      <button class="tags-reset hidden" id="tags-reset">Limpar filtros</button>
+      <button class="tags-focus hidden" id="tags-focus" title="Enquadrar cards filtrados">Focar</button>
+    </div>
+    <div class="tags-list" id="tags-list"></div>
+  </aside>
+
+  <!-- Infinite Canvas Viewport -->
+  <main class="viewport" id="viewport" tabindex="0" aria-label="Quadro infinito de pesquisa">
+    <div class="world" id="world">
+      <div class="clusters-layer" id="clusters-layer"></div>
+      <svg class="edges-layer" id="edges-layer" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="rgba(212, 168, 83, 0.42)" />
+          </marker>
+          <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38bdf8" />
+          </marker>
+        </defs>
+        <g id="edges-paths"></g>
+        <g id="edges-labels"></g>
+      </svg>
+      <div class="nodes-layer" id="nodes-layer"></div>
+    </div>
+  </main>
+
+  <!-- Bottom-Left Zoom & Layout Controls -->
+  <div class="hud-zoom" aria-label="Controles de visualização">
+    <button id="zoom-out" title="Diminuir zoom (-)" aria-label="Diminuir zoom">−</button>
+    <button id="zoom-reset" class="zoom-readout" title="Resetar para 100%">100%</button>
+    <button id="zoom-in" title="Aumentar zoom (+)" aria-label="Aumentar zoom">+</button>
+    <span class="hud-sep"></span>
+    <button id="fit-all" title="Enquadrar todo o quadro (0)">Ajustar Tudo</button>
+    <button id="reset-layout" title="Restaurar posições originais dos cards">Resetar Posições</button>
+  </div>
+
+  <div class="hud-hint">
+    Arraste o fundo ou <kbd>Espaço</kbd>+arraste para mover • <kbd>Scroll</kbd> para zoom • Arraste qualquer card para reorganizar
+  </div>
+
+  <!-- Bottom-Right Minimap -->
+  <div class="minimap-box" id="minimap-box" title="Clique ou arraste para navegar pelo quadro">
+    <div class="minimap-header">
+      <span>MINIMAPA</span>
+      <span id="minimap-coords">0, 0</span>
+    </div>
+    <canvas id="minimap-canvas" width="220" height="140"></canvas>
+  </div>
+
+  <!-- Canonical Database Modal / Drawer -->
+  <div class="modal-backdrop hidden" id="canon-modal" role="dialog" aria-modal="true" aria-labelledby="canon-modal-title">
+    <div class="modal-panel canon-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="canon-modal-title">Banco Canônico de Referências</h2>
+          <p class="modal-subtitle">Curadoria ativa do quadro — exporte o JSON canônico para alimentar o gerador ou devolver à IA.</p>
+        </div>
+        <button class="modal-close" data-close="canon-modal" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="canon-stats">
+        <div class="stat-box stat-canon">
+          <strong id="stat-canon-count">0</strong>
+          <span>Canônicos Ativos</span>
+        </div>
+        <div class="stat-box stat-excluded">
+          <strong id="stat-excluded-count">0</strong>
+          <span>Removidos</span>
+        </div>
+        <div class="stat-box stat-total">
+          <strong id="stat-total-count">0</strong>
+          <span>Total no Quadro</span>
+        </div>
+      </div>
+
+      <div class="canon-toolbar">
+        <button class="btn-primary" id="btn-copy-canon">📋 Copiar JSON Canônico</button>
+        <button class="btn-secondary" id="btn-download-canon">⬇ Baixar JSON Canônico</button>
+        <button class="btn-ghost" id="btn-restore-all">↺ Restaurar Todos</button>
+      </div>
+
+      <div class="canon-lists">
+        <section class="canon-section">
+          <h3>Removidos do Banco <span id="removed-list-count">(0)</span></h3>
+          <div class="canon-list" id="canon-removed-list"></div>
+        </section>
+        <section class="canon-section">
+          <h3>Canônicos Ativos <span id="active-list-count">(0)</span></h3>
+          <div class="canon-list" id="canon-active-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image / SVG Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-panel lightbox-panel">
+      <button class="modal-close lightbox-close" data-close="lightbox-modal" aria-label="Fechar">✕</button>
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div id="lightbox-body" class="lightbox-body"></div>
+        <div id="lightbox-sources" class="lightbox-sources"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/canvas.js"></script>
+</body>
+</html>

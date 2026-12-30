@@ -1,0 +1,1791 @@
+{
+  "clusters": [
+    {
+      "id": "cluster-history",
+      "title": "I. História da Alquimia, Mentalidade (Chymistry) & Estudiosos",
+      "subtitle": "Da Alexandria greco-egípcia à Revolução Científica — fontes acadêmicas primárias e gravuras em domínio público",
+      "x": 0,
+      "y": 0,
+      "w": 2240,
+      "h": 1820,
+      "color": "#d4a853"
+    },
+    {
+      "id": "cluster-symbology",
+      "title": "II. Simbologia Alquímica, Geometria Arcana & Grimórios",
+      "subtitle": "Os 7 metais planetários, 4 elementos, Tria Prima, Quadratura do Círculo, operações zodiacais e selos salomônicos",
+      "x": 2380,
+      "y": 0,
+      "w": 2240,
+      "h": 1820,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "cluster-mythology",
+      "title": "III. Mitologias Antigas & Sincretismo Simbólico",
+      "subtitle": "Egito, Grécia, Cristianismo Medieval, Cabala, Tradição Nórdica, Hinduísmo e Taoísmo — e técnicas de quebra de simetria",
+      "x": 0,
+      "y": 1960,
+      "w": 2240,
+      "h": 1760,
+      "color": "#a855f7"
+    },
+    {
+      "id": "cluster-visual-refs",
+      "title": "IV. Referências Visuais (Upload) & Animes / Mangás / Jogos",
+      "subtitle": "Suas 6 referências base + análise de design de Fullmetal Alchemist, Witch Hat Atelier, Fate, Sakura, Strange, Bayonetta e Elden Ring",
+      "x": 2380,
+      "y": 1960,
+      "w": 2240,
+      "h": 1760,
+      "color": "#f43f5e"
+    },
+    {
+      "id": "cluster-proposals",
+      "title": "V. 4 Propostas de Geração Procedural de Círculos (Protótipos Ao Vivo)",
+      "subtitle": "Compare os 4 vieses estéticos e geométricos — clique em 'Gerar Variação', teste os parâmetros e marque no Banco Canônico o que fica!",
+      "x": 640,
+      "y": 3860,
+      "w": 3340,
+      "h": 1120,
+      "color": "#10b981"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hist-chymistry",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 40,
+      "y": 110,
+      "w": 400,
+      "title": "Chymistry: Como Pensavam na Época",
+      "subtitle": "Historiografia Moderna • Principe & Newman",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amphitheatrum_sapientiae_aeternae_-_Alchemist%27s_Laboratory.jpg?width=900",
+      "imageCaption": "Oratorium / Laboratorium — Heinrich Khunrath (1595/1609), gravura de Hans Vredeman de Vries.",
+      "body": "Os historiadores **Lawrence M. Principe** e **William R. Newman** demonstraram que separar 'alquimia' (misticismo) de 'química' (ciência) antes do séc. XVIII é um anacronismo. Na época, praticava-se a *chymistry*: uma filosofia natural experimental rigorosa que unia metalurgia, farmacologia, teorias corpusculares e transmutação.\n- O código simbólico servia tanto para proteger segredos técnicos quanto para expressar leis cósmicas.",
+      "tags": [
+        "historia",
+        "chymistry",
+        "academico",
+        "filosofia-natural"
+      ],
+      "sources": [
+        {
+          "label": "Newman & Principe (1998) — Early Science and Medicine (DOI)",
+          "url": "https://doi.org/10.1163/157338298X00022"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        },
+        {
+          "label": "Ambix — Journal of the Society for the History of Alchemy",
+          "url": "https://www.tandfonline.com/journals/yamb20"
+        }
+      ]
+    },
+    {
+      "id": "hist-magnum-opus",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 470,
+      "y": 110,
+      "w": 400,
+      "title": "Magnum Opus & As 4 Fases Cromáticas",
+      "subtitle": "Chrysopoeia • Nigredo, Albedo, Citrinitas, Rubedo",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Splendor_Solis,_The_British_Library.jpg?width=900",
+      "imageCaption": "Splendor Solis (1582, British Library Harley MS 3469) — alegoria cromática da Grande Obra.",
+      "body": "A **Grande Obra** (*Magnum Opus*) visava sintetizar a Pedra Filosofal (*Lapis Philosophorum*) para operar a *chrysopoeia* (transmutação em ouro) e o Elixir da Vida.\n- **Nigredo:** enegrecimento, putrefação e dissolução (Corvo).\n- **Albedo:** embranquecimento e purificação (Cisne).\n- **Citrinitas / Cauda Pavonis:** amarelecimento e arco-íris (Pavão).\n- **Rubedo:** avermelhamento e fixação final (Fênix).",
+      "tags": [
+        "historia",
+        "magnum-opus",
+        "chrysopoeia",
+        "nigredo",
+        "rubedo"
+      ],
+      "sources": [
+        {
+          "label": "University of Glasgow — Ferguson Collection",
+          "url": "https://www.gla.ac.uk/myglasgow/archivespecialcollections/explorereourcollections/fergusoncollection/"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "hist-micro-macro",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 900,
+      "y": 110,
+      "w": 400,
+      "title": "Microcosmo ↔ Macrocosmo & Simpatia",
+      "subtitle": "Cosmologia Hermética • Tabula Smaragdina",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosarium_Philosophorum_Wellcome_L0026378.jpg?width=900",
+      "imageCaption": "Rosarium Philosophorum (1550, Wellcome Collection) — união dos princípios opostos.",
+      "body": "O alicerce teórico da alquimia era a correspondência entre o **Macrocosmo** (esferas celestes) e o **Microcosmo** (corpo humano e vaso alquímico): *\"O que está embaixo é como o que está em cima\"*.\n- Cada um dos **7 planetas clássicos** regia um metal terrestre por simpatia cósmica — justificando o uso de diagramas circulares astrológicos para governar reações materiais.",
+      "tags": [
+        "historia",
+        "hermetismo",
+        "microcosmo",
+        "tabula-smaragdina"
+      ],
+      "sources": [
+        {
+          "label": "Encyclopædia Britannica — Emerald Tablet",
+          "url": "https://www.britannica.com/topic/Emerald-Tablet"
+        },
+        {
+          "label": "Internet Archive — Hermetica (Corpus Hermeticum Vol. 1)",
+          "url": "https://archive.org/details/hermeticavolonetu0000unse"
+        }
+      ]
+    },
+    {
+      "id": "hist-zosimos-maria",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 1330,
+      "y": 110,
+      "w": 400,
+      "title": "Zósimo de Panópolis & Maria, a Judia",
+      "subtitle": "Alexandria Greco-Egípcia • sécs. I–IV d.C.",
+      "symbolKey": "amalgam",
+      "body": "**Maria, a Judia** (*Maria Prophetissa*) inventou aparatos fundamentais da química: o **banho-maria**, o **tribikos** (alambique de 3 braços) e o **kerotakis** (sublimador fechado).\n**Zósimo de Panópolis** (c. 300 d.C.) escreveu os tratados alquímicos autênticos mais antigos preservados, fundindo metalurgia egípcia, filosofia helenística e visões simbólicas de transformação.",
+      "tags": [
+        "estudiosos",
+        "alexandria",
+        "zosimo",
+        "maria-judia",
+        "historia"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Collection des anciens alchimistes grecs (Berthelot)",
+          "url": "https://archive.org/details/collectiondesanc01bert"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "hist-jabir",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 1760,
+      "y": 110,
+      "w": 400,
+      "title": "Jabir ibn Hayyan (Geber)",
+      "subtitle": "Idade de Ouro Islâmica • sécs. VIII–IX",
+      "symbolKey": "sulfur",
+      "body": "O *Corpus Jabirianum* (latinizado como **Geber**) sistematizou a alquimia como disciplina experimental e quantitativa.\n- Criou a **teoria Enxofre-Mercúrio** dos metais e a *ciência da balança* (*mīzān*).\n- Descreveu cristalização, calcinação, destilação e ácidos minerais, formando a espinha dorsal da alquimia latina medieval.",
+      "tags": [
+        "estudiosos",
+        "jabir",
+        "alquimia-arabe",
+        "enxofre-mercurio"
+      ],
+      "sources": [
+        {
+          "label": "Science History Institute — Fire and Gold",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        },
+        {
+          "label": "University of Glasgow — Ferguson Collection",
+          "url": "https://www.gla.ac.uk/myglasgow/archivespecialcollections/explorereourcollections/fergusoncollection/"
+        }
+      ]
+    },
+    {
+      "id": "hist-bacon-ripley",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 40,
+      "y": 680,
+      "w": 400,
+      "title": "Roger Bacon & George Ripley (Fonte de FMA!)",
+      "subtitle": "Inglaterra • sécs. XIII e XV",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ripley_Scroll.JPG?width=900",
+      "imageCaption": "Ripley Scroll (Beinecke Library / Yale) — rolo iluminado com diagramas circulares e o Pássaro de Hermes.",
+      "body": "**Roger Bacon** defendeu a *scientia experimentalis* (*The Mirror of Alchimy*, 1597). **George Ripley** escreveu *The Compound of Alchymy* (As Doze Portas) e originou o famoso ***Ripley Scroll***.\n- **Descoberta-chave:** O texto cursivo inscrito no Círculo de Transmutação Humana de *Fullmetal Alchemist* (*\"pale white and black with false citrine, the Peacock's feathers...\"*) foi retirado literalmente de Ripley/Bacon!",
+      "tags": [
+        "estudiosos",
+        "roger-bacon",
+        "george-ripley",
+        "fma",
+        "tipografia-circular"
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Roger Bacon",
+          "url": "https://plato.stanford.edu/entries/roger-bacon/"
+        },
+        {
+          "label": "Internet Archive — The Mirror of Alchimy (1597)",
+          "url": "https://archive.org/details/mirrorofalchimy00baco"
+        },
+        {
+          "label": "Internet Archive — Theatrum Chemicum Britannicum (1652, Ripley)",
+          "url": "https://archive.org/details/theatrumchemicum00ashm"
+        }
+      ]
+    },
+    {
+      "id": "hist-paracelsus",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 470,
+      "y": 680,
+      "w": 400,
+      "title": "Paracelso & a Tria Prima",
+      "subtitle": "Renascimento Alemão-Suíço • 1493–1541",
+      "symbolKey": "sal",
+      "body": "Médico e reformador iconoclasta, **Paracelso** redirecionou a alquimia do ouro para a **iatroquímica** (remédios químicos) e formulou a ***Tria Prima***: **Enxofre** (Alma/combustibilidade), **Mercúrio** (Espírito/volatilidade) e **Sal** (Corpo/fixidez).\n- Também codificou os 4 elementais (incluindo a **Salamandra** do fogo, símbolo central do círculo de Roy Mustang em FMA).",
+      "tags": [
+        "estudiosos",
+        "paracelso",
+        "tria-prima",
+        "iatroquimica",
+        "fma"
+      ],
+      "sources": [
+        {
+          "label": "Science History Institute — Biografia de Paracelsus",
+          "url": "https://www.sciencehistory.org/education/scientific-biographies/paracelsus/"
+        },
+        {
+          "label": "Science History Institute — Paracelsus: Medicine to Magic",
+          "url": "https://www.sciencehistory.org/stories/magazine/paracelsus-the-alchemist-who-wed-medicine-to-magic/"
+        }
+      ]
+    },
+    {
+      "id": "hist-john-dee",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 900,
+      "y": 680,
+      "w": 400,
+      "title": "John Dee: Monas & Enoquiano",
+      "subtitle": "Inglaterra Elisabetana • 1527–1608",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monas_Hieroglyphica.jpg?width=900",
+      "imageCaption": "Frontispício da Monas Hieroglyphica (Antuérpia, 1564) — um único superglifo construído por 24 teoremas geométricos.",
+      "body": "Matemático e conselheiro de Elizabeth I, **John Dee** uniu geometria euclidiana, cabala cristã e alquimia na ***Monas Hieroglyphica*** (1564).\n- Criou também o alfabeto **Enoquiano** e o complexo selo circular ***Sigillum Dei Aemeth*** — matrizes visuais diretas para os círculos mágicos modernos (inclusive *Bayonetta*).",
+      "tags": [
+        "estudiosos",
+        "john-dee",
+        "monas-hieroglyphica",
+        "enoquiano",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Monas Hieroglyphica (Getty, 1591)",
+          "url": "https://archive.org/details/monashieroglyphi00deej"
+        },
+        {
+          "label": "Esoteric Archives — Monas Hieroglyphica (Joseph Peterson)",
+          "url": "https://www.esotericarchives.com/dee/monad.htm"
+        }
+      ]
+    },
+    {
+      "id": "hist-khunrath",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 1330,
+      "y": 680,
+      "w": 400,
+      "title": "Heinrich Khunrath & Pranchas Circulares",
+      "subtitle": "Maneirismo Alemão • 1560–1605",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Porta_Amphitheatri_Sapientiae_Aeternae.jpg?width=900",
+      "imageCaption": "Porta Amphitheatri Sapientiae Aeternae (1609) — tipografia ritual, cabala e geometria concêntrica.",
+      "body": "Em ***Amphitheatrum Sapientiae Aeternae*** (1595/1609), **Khunrath** produziu as pranchas circulares mais elaboradas do esoterismo europeu.\n- Combinou anéis concêntricos de inscrições em **latim, hebraico e grego**, selos cabalísticos e arquitetura em simetria radial — referência máxima para o layout visual de círculos alquímicos densos.",
+      "tags": [
+        "estudiosos",
+        "khunrath",
+        "pranchas-circulares",
+        "cabala",
+        "tipografia-circular"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Amphitheatrum Sapientiae Aeternae (Hanau, 1609)",
+          "url": "https://archive.org/details/amphitheatrvmsap00khun"
+        },
+        {
+          "label": "Internet Archive (Wellcome) — Amphitheatrum",
+          "url": "https://archive.org/details/b12207585_0002"
+        }
+      ]
+    },
+    {
+      "id": "hist-maier",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 1760,
+      "y": 680,
+      "w": 400,
+      "title": "Michael Maier & Atalanta Fugiens",
+      "subtitle": "Corte de Rodolfo II, Praga • 1568–1622",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Maier_Atalanta_Fugiens_Emblem_21.jpeg?width=900",
+      "imageCaption": "Emblema XXI (1618, gravura de Matthäus Merian): A Quadratura Alquímica do Círculo.",
+      "body": "***Atalanta Fugiens*** (1618) é um livro multimídia barroco com 50 emblemas gravados, epigramas latinos e 50 fugas musicais a 3 vozes.\n- O **Emblema XXI** define a fórmula visual clássica: *Círculo → Quadrado → Triângulo → Círculo interno* = a Pedra Filosofal — estrutura-mãe dos círculos de transmutação.",
+      "tags": [
+        "estudiosos",
+        "michael-maier",
+        "atalanta-fugiens",
+        "quadratura",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "Brown University — Furnace and Fugue (Edição Digital Acadêmica)",
+          "url": "https://furnaceandfugue.org/"
+        },
+        {
+          "label": "Oosterhoff — Essay on Emblem 21 (Furnace & Fugue)",
+          "url": "https://furnaceandfugue.org/essays/oosterhoff/"
+        },
+        {
+          "label": "Internet Archive — Atalanta Fugiens (1618)",
+          "url": "https://archive.org/details/atlantafugienshoc00maie"
+        }
+      ]
+    },
+    {
+      "id": "hist-newton-boyle",
+      "clusterId": "cluster-history",
+      "type": "note",
+      "x": 40,
+      "y": 1270,
+      "w": 480,
+      "title": "Isaac Newton & Robert Boyle: Alquimia → Química",
+      "subtitle": "Revolução Científica • séc. XVII",
+      "symbolKey": "quintessence",
+      "body": "Longe de serem inimigos da alquimia, **Robert Boyle** (colaborador do alquimista George Starkey) e **Isaac Newton** foram praticantes dedicados da *chymistry*.\n- Newton escreveu cerca de **1 milhão de palavras** em manuscritos alquímicos (incluindo sua tradução da *Tabula Smaragdina*), estudando forças atrativas de curto alcance na matéria.",
+      "tags": [
+        "estudiosos",
+        "newton",
+        "boyle",
+        "chymistry",
+        "academico"
+      ],
+      "sources": [
+        {
+          "label": "Indiana University — The Chymistry of Isaac Newton",
+          "url": "https://webapp1.dlib.indiana.edu/newton/"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Robert Boyle",
+          "url": "https://plato.stanford.edu/entries/boyle/"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Isaac Newton",
+          "url": "https://plato.stanford.edu/entries/newton/"
+        }
+      ]
+    },
+    {
+      "id": "img-cleopatra-ouroboros",
+      "clusterId": "cluster-history",
+      "type": "image",
+      "x": 560,
+      "y": 1270,
+      "w": 500,
+      "title": "Chrysopoeia de Cleópatra (Ouroboros Primitivo)",
+      "subtitle": "Codex Marcianus gr. 299, fól. 188v • sécs. III–XI",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chrysopoea_of_Cleopatra_1.png?width=900",
+      "imageCaption": "Serpente metade clara/metade escura envolvendo o axioma grego ἓν τὸ πᾶν ('O Todo é Um') ao lado de alambiques.",
+      "body": "Fonte histórica direta do lema *\"Um é Tudo, Tudo é Um\"* de *Fullmetal Alchemist* e do conceito de anel fechado contínuo como fluxo cíclico de decomposição e recomposição.",
+      "tags": [
+        "gravura-historica",
+        "ouroboros",
+        "alexandria",
+        "fma",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Berthelot: Collection des anciens alchimistes grecs",
+          "url": "https://archive.org/details/collectiondesanc01bert"
+        },
+        {
+          "label": "Wikimedia Commons — Chrysopoea of Cleopatra",
+          "url": "https://commons.wikimedia.org/wiki/File:Chrysopoea_of_Cleopatra_1.png"
+        }
+      ]
+    },
+    {
+      "id": "img-mutus-liber",
+      "clusterId": "cluster-history",
+      "type": "image",
+      "x": 1100,
+      "y": 1270,
+      "w": 500,
+      "title": "Mutus Liber — O 'Livro Mudo' (1677)",
+      "subtitle": "La Rochelle, 1677 • Alquimia Puramente Visual",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutus_liber_1677_1.jpg?width=900",
+      "imageCaption": "Frontispício do Mutus Liber (1677): tratado composto exclusivamente por 15 pranchas gravadas sem explicação verbal.",
+      "body": "Demonstra o ápice da linguagem visual alquímica: toda a operação é transmitida por símbolos, composições simétricas/assimétricas e gestos iconográficos.",
+      "tags": [
+        "gravura-historica",
+        "mutus-liber",
+        "iconografia",
+        "historia"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Mutus Liber (1677)",
+          "url": "https://commons.wikimedia.org/wiki/File:Mutus_liber_1677_1.jpg"
+        }
+      ]
+    },
+    {
+      "id": "img-rebis",
+      "clusterId": "cluster-history",
+      "type": "image",
+      "x": 1640,
+      "y": 1270,
+      "w": 520,
+      "title": "Rebis Andrógino — União dos Opostos",
+      "subtitle": "Tradição Rosarium / Basil Valentine • séc. XVI–XVII",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Androgynous_Rebis.jpg?width=900",
+      "imageCaption": "O Rebis ('Coisa Dupla') portando compasso e esquadro — geometria sagrada unindo Sol/Enxofre e Lua/Mercúrio.",
+      "body": "Note o **compasso** (círculo/espírito) e o **esquadro** (ângulo reto/matéria) nas mãos da figura — a própria dialética visual que rege os círculos de transmutação.",
+      "tags": [
+        "gravura-historica",
+        "rebis",
+        "geometria",
+        "polaridade"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Androgynous Rebis",
+          "url": "https://commons.wikimedia.org/wiki/File:Androgynous_Rebis.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sym-sol-luna",
+      "clusterId": "cluster-symbology",
+      "type": "symbol",
+      "x": 2420,
+      "y": 110,
+      "w": 400,
+      "title": "Ouro / Sol (☉) & Prata / Lua (☽)",
+      "subtitle": "Metais Nobres • Papiros Greco-Egípcios (sécs. I–IV)",
+      "symbolKey": "sol",
+      "body": "- **Sol / Ouro (`☉`):** O círculo expressa perfeição absoluta e ciclo eterno; o ponto central é a centelha divina (*primum mobile*) e o metal incorruptível.\n- **Lua / Prata (`☽`):** O crescente representa metade receptiva do disco solar, luz refletida e maleabilidade.\n- **Uso no círculo:** Eixo polar binário (Sol/Lua) ou núcleo de estabilidade.",
+      "tags": [
+        "simbolos",
+        "metais-planetarios",
+        "sol",
+        "lua",
+        "motivacao-visual"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols Block (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sym-mercurius",
+      "clusterId": "cluster-symbology",
+      "type": "symbol",
+      "x": 2850,
+      "y": 110,
+      "w": 400,
+      "title": "Mercúrio (☿) — O Glifo Síntese",
+      "subtitle": "Mediador Universal • Crescente + Círculo + Cruz",
+      "symbolKey": "mercurius",
+      "body": "Originado da estilização do caduceu alado, é o único glifo planetário que funde os **3 elementos gráficos primordiais**:\n- **Crescente no topo:** Alma/mente receptiva.\n- **Círculo central:** Espírito solar.\n- **Cruz na base:** Matéria dos 4 elementos.\n- **Uso no círculo:** Ponte e catalisador entre anéis internos e externos.",
+      "tags": [
+        "simbolos",
+        "metais-planetarios",
+        "mercurio",
+        "tria-prima",
+        "motivacao-visual"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sym-venus-mars",
+      "clusterId": "cluster-symbology",
+      "type": "symbol",
+      "x": 3280,
+      "y": 110,
+      "w": 400,
+      "title": "Cobre/Vênus (♀) & Ferro/Marte (♂)",
+      "subtitle": "Atração vs. Impulso Cinético",
+      "symbolKey": "venus",
+      "body": "- **Vênus / Cobre (`♀`):** Espelho de cobre polido; círculo solar **acima da cruz** (harmonia e espírito dominando a matéria).\n- **Marte / Ferro (`♂`):** Escudo e lança (*Thouros*); círculo impulsionado por **seta diagonal** — energia ativa, calor, ruptura e corte.\n- **Uso no círculo:** Pares de tensão ativa/passiva em medalhões periféricos.",
+      "tags": [
+        "simbolos",
+        "metais-planetarios",
+        "venus",
+        "marte",
+        "motivacao-visual"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sym-jupiter-saturn",
+      "clusterId": "cluster-symbology",
+      "type": "symbol",
+      "x": 3710,
+      "y": 110,
+      "w": 400,
+      "title": "Estanho/Júpiter (♃) & Chumbo/Saturno (♄)",
+      "subtitle": "Paleografia Grega (Zeus / Kronos) & Inversão",
+      "symbolKey": "jupiter",
+      "body": "- **Júpiter (`♃`):** Abreviação paleográfica de *Zeta* (`Ζ` de Zeus). Leitura hermética: **crescente sobre a cruz** (expansão da alma sobre a matéria).\n- **Saturno (`♄`):** Ligadura grega *κρ* (*Kronos*). Inverso exato de Júpiter: **cruz acima do crescente** — peso da matéria, gravidade, restrição e *Nigredo*.",
+      "tags": [
+        "simbolos",
+        "metais-planetarios",
+        "jupiter",
+        "saturno",
+        "motivacao-visual"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sym-elements",
+      "clusterId": "cluster-symbology",
+      "type": "symbol",
+      "x": 4140,
+      "y": 110,
+      "w": 440,
+      "title": "Os 4 Elementos Aristotélicos (🜂 🜄 🜁 🜃)",
+      "subtitle": "Por que Triângulos e Barras Horizontais?",
+      "symbolKey": "ignis",
+      "body": "- **Fogo (`🜂`):** Triângulo para cima (chama ascendente; Quente+Seco).\n- **Água (`🜄`):** Triângulo para baixo (cálice/gravidade; Frio+Úmido).\n- **Ar (`🜁`):** Fogo cortado por barra horizontal (suspensão que freia a chama).\n- **Terra (`🜃`):** Água cortada por barra horizontal (solo que fixa o fluido).\n- **Síntese:** Sobrepor `🜂` + `🜄` gera o **Hexagrama**, contendo os 4 elementos de uma só vez!",
+      "tags": [
+        "simbolos",
+        "quatro-elementos",
+        "geometria",
+        "hexagrama",
+        "motivacao-visual"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sym-tria-prima",
+      "clusterId": "cluster-symbology",
+      "type": "symbol",
+      "x": 2420,
+      "y": 640,
+      "w": 400,
+      "title": "Tria Prima: Enxofre (🜍), Mercúrio (☿) & Sal (🜔)",
+      "subtitle": "Tríade de Paracelso • Alma, Espírito e Corpo",
+      "symbolKey": "sulfur",
+      "body": "- **Enxofre (`🜍`):** Triângulo do Fogo sobre a Cruz da Matéria (combustibilidade / Alma).\n- **Mercúrio (`☿`):** Crescente + Círculo + Cruz (volatilidade / Espírito mediador).\n- **Sal (`🜔`):** Círculo dividido ao meio por linha horizontal (horizonte que cristaliza e fixa o Corpo).",
+      "tags": [
+        "simbolos",
+        "tria-prima",
+        "paracelso",
+        "motivacao-visual"
+      ],
+      "sources": [
+        {
+          "label": "Science History Institute — Paracelsus",
+          "url": "https://www.sciencehistory.org/stories/magazine/paracelsus-the-alchemist-who-wed-medicine-to-magic/"
+        }
+      ]
+    },
+    {
+      "id": "sym-squaring-circle",
+      "clusterId": "cluster-symbology",
+      "type": "symbol",
+      "x": 2850,
+      "y": 640,
+      "w": 400,
+      "title": "Quadratura do Círculo (Pedra Filosofal)",
+      "subtitle": "Arquitetura Concêntrica • Emblema XXI",
+      "symbolKey": "philosopher_stone",
+      "body": "Matriz geométrica canônica dos círculos de transmutação:\n1. **Círculo Externo:** Unidade cósmica (*Rebis*).\n2. **Quadrado:** Os 4 Elementos estabilizados.\n3. **Triângulo:** A *Tria Prima* (Corpo, Alma, Espírito).\n4. **Círculo Interno:** A Pedra Filosofal reconquistada no centro.",
+      "tags": [
+        "simbolos",
+        "quadratura",
+        "geometria",
+        "atalanta-fugiens",
+        "pedra-filosofal"
+      ],
+      "sources": [
+        {
+          "label": "Furnace and Fugue — Essay on Emblem 21 (Oosterhoff)",
+          "url": "https://furnaceandfugue.org/essays/oosterhoff/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ouroboros",
+      "clusterId": "cluster-symbology",
+      "type": "symbol",
+      "x": 3280,
+      "y": 640,
+      "w": 400,
+      "title": "Ouroboros — O Anel de Contenção",
+      "subtitle": "Hen to Pan ('Um é Tudo') • Fluxo Cíclico",
+      "symbolKey": "ouroboros",
+      "body": "A serpente que morde a própria cauda explica **por que o círculo é obrigatório** na alquimia: ele representa a conservação da energia e da matéria em ciclo fechado (compreensão → decomposição → reconstrução). Sem o fechamento do anel, a força escapa.",
+      "tags": [
+        "simbolos",
+        "ouroboros",
+        "fma",
+        "motivacao-visual"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Berthelot (Codex Marcianus gr. 299)",
+          "url": "https://archive.org/details/collectiondesanc01bert"
+        }
+      ]
+    },
+    {
+      "id": "sym-operations",
+      "clusterId": "cluster-symbology",
+      "type": "note",
+      "x": 3710,
+      "y": 640,
+      "w": 400,
+      "title": "12 Operações Alquímicas & o Zodíaco",
+      "subtitle": "Ripley (1471) • Basil Valentine (1671)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alchemical_table_Valentine_(1671).png?width=900",
+      "imageCaption": "Tabela de símbolos alquímicos de Basil Valentine (1671).",
+      "body": "A Grande Obra era dividida em **12 etapas ligadas aos 12 signos**: Calcinação (`♈`), Solução (`♉`), Separação (`♊`), Conjunção (`♋`), Putrefação (`♌`), Coagulação (`♍`), Cibação (`♎`), Sublimação (`♏`), Fermentação (`♐`), Fixação (`♑`), Multiplicação (`♒`) e Projeção (`♓`).\n- **Uso visual:** Divisão do anel externo em 12 setores indicando a sequência da transmutação.",
+      "tags": [
+        "simbolos",
+        "operacoes-alquimicas",
+        "zodiaco",
+        "gravura-historica"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Alchemical table Valentine (1671)",
+          "url": "https://commons.wikimedia.org/wiki/File:Alchemical_table_Valentine_(1671).png"
+        },
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        }
+      ]
+    },
+    {
+      "id": "img-bergman-table",
+      "clusterId": "cluster-symbology",
+      "type": "image",
+      "x": 4140,
+      "y": 640,
+      "w": 440,
+      "title": "Tabela de Torbern Bergman (1775)",
+      "subtitle": "Ponte entre Notação Alquímica e Química Moderna",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alchemical-symbols-1775.jpg?width=900",
+      "imageCaption": "Torbern Bergman (1775) — sistematização gráfica de substâncias, ácidos e operações de laboratório.",
+      "body": "Excelente repertório histórico de glifos compostos (combinações de círculos, cruzes, triângulos e traços) para enriquecer os medalhões dos nossos círculos.",
+      "tags": [
+        "gravura-historica",
+        "simbolos",
+        "tabelas-alquimicas",
+        "chymistry"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Alchemical symbols (1775)",
+          "url": "https://commons.wikimedia.org/wiki/File:Alchemical-symbols-1775.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sym-solomon-grimoires",
+      "clusterId": "cluster-symbology",
+      "type": "note",
+      "x": 2420,
+      "y": 1220,
+      "w": 420,
+      "title": "Clavicula Salomonis & Estética de Grimórios",
+      "subtitle": "Anéis Epigráficos, Estrelas e Selos Planetários",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Key_of_Solomon_magic_circle.jpg?width=900",
+      "imageCaption": "Círculo mágico da Clavicula Salomonis — anéis duplos com faixas de inscrição e vértices nodais.",
+      "body": "Grimórios renascentistas como a *Chave de Salomão* e o *Lemegeton* cristalizaram a anatomia visual dos círculos mágicos modernos:\n1. **Anéis concêntricos duplos** (faixa de contenção).\n2. **Texto epigráfico circular** em latim/hebraico entre os anéis.\n3. **Polígonos estrelados inscritos** (5, 6, 7 pontas) ancorando sigilos.",
+      "tags": [
+        "grimorios",
+        "salomao",
+        "aneis-epigraficos",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "Esoteric Archives — The Key of Solomon (Joseph Peterson)",
+          "url": "https://www.esotericarchives.com/solomon/ksol.htm"
+        },
+        {
+          "label": "Wikimedia Commons — Key of Solomon magic circle",
+          "url": "https://commons.wikimedia.org/wiki/File:Key_of_Solomon_magic_circle.jpg"
+        }
+      ]
+    },
+    {
+      "id": "img-sigillum-dei",
+      "clusterId": "cluster-symbology",
+      "type": "image",
+      "x": 2880,
+      "y": 1220,
+      "w": 420,
+      "title": "Sigillum Dei Aemeth (John Dee)",
+      "subtitle": "Heptagrama, Heptágonos Aninhados & Enoquiano",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sigilo_Dei_Aemeth.jpg?width=900",
+      "imageCaption": "Selo de Deus da Verdade (séc. XVI): simetria setenária (7 planetas/arcanjos) com densa tipografia circular.",
+      "body": "Um dos diagramas mais impressionantes da história: substitui a simetria par (4/6/8) pela **simetria ímpar de 7 pontas** (heptagrama + pentagrama central), criando tensão visual hipnótica.",
+      "tags": [
+        "gravura-historica",
+        "john-dee",
+        "grimorios",
+        "heptagrama",
+        "enoquiano"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Sigilo Dei Aemeth",
+          "url": "https://commons.wikimedia.org/wiki/File:Sigilo_Dei_Aemeth.jpg"
+        }
+      ]
+    },
+    {
+      "id": "img-pentacle-moon",
+      "clusterId": "cluster-symbology",
+      "type": "image",
+      "x": 3340,
+      "y": 1220,
+      "w": 400,
+      "title": "Primeiro Pentáculo da Lua (Salomão)",
+      "subtitle": "Clavicula Salomonis • Glifos Internos Assimétricos",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/First_Pentacle_of_the_Moon.png?width=900",
+      "imageCaption": "Pentáculo planetário combinando anel epigráfico perfeitamente circular com selos internos angulares e assimétricos.",
+      "body": "Lição visual direta: **anel externo rigorosamente simétrico + interior assimétrico/emblemático** cria contraste instantâneo e evita monotonia.",
+      "tags": [
+        "gravura-historica",
+        "grimorios",
+        "salomao",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "Esoteric Archives — Key of Solomon",
+          "url": "https://www.esotericarchives.com/solomon/ksol.htm"
+        },
+        {
+          "label": "Wikimedia Commons — First Pentacle of the Moon",
+          "url": "https://commons.wikimedia.org/wiki/File:First_Pentacle_of_the_Moon.png"
+        }
+      ]
+    },
+    {
+      "id": "img-affinity-table",
+      "clusterId": "cluster-symbology",
+      "type": "image",
+      "x": 3780,
+      "y": 1220,
+      "w": 400,
+      "title": "Tabela de Afinidades de Geoffroy (1718)",
+      "subtitle": "Academia de Ciências de Paris • Notação Química",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Affinity-table.jpg?width=900",
+      "imageCaption": "Étienne François Geoffroy (1718) — glifos alquímicos usados para ordenar afinidades reais de reação.",
+      "body": "Prova histórica de como a simbologia alquímica funcionava como uma linguagem técnica de engenharia química antes da notação alfabética de Berzelius.",
+      "tags": [
+        "gravura-historica",
+        "tabelas-alquimicas",
+        "chymistry",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Affinity Table (1718)",
+          "url": "https://commons.wikimedia.org/wiki/File:Affinity-table.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sym-monas-geometry",
+      "clusterId": "cluster-symbology",
+      "type": "note",
+      "x": 4210,
+      "y": 1220,
+      "w": 370,
+      "title": "Construção Euclidiana da Monas",
+      "subtitle": "John Dee (1564) • Gramática de Superglifos",
+      "symbolKey": "quintessence",
+      "body": "Dee construiu a *Monas Hieroglyphica* com régua e compasso combinando **Lua (`☽`) + Sol (`☉`) + Cruz (`+`) + Áries (`♈`)** em razões exatas de diâmetro.\n- **Aplicação no gerador:** Criar um algoritmo que **empilha/funde glifos primitivos** no centro do círculo para gerar um emblema único por semente.",
+      "tags": [
+        "geometria",
+        "john-dee",
+        "monas-hieroglyphica",
+        "procedural"
+      ],
+      "sources": [
+        {
+          "label": "Esoteric Archives — Monas Hieroglyphica",
+          "url": "https://www.esotericarchives.com/dee/monad.htm"
+        }
+      ]
+    },
+    {
+      "id": "myth-eye-horus",
+      "clusterId": "cluster-mythology",
+      "type": "note",
+      "x": 40,
+      "y": 2070,
+      "w": 500,
+      "title": "Egito: Olho de Hórus (Wedjat) & Frações Binárias",
+      "subtitle": "Raiz de Khemia • Papiro de Rhind (c. 1550 a.C.)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eye_of_Horus_(fractions).svg?width=900",
+      "imageCaption": "Frações binárias associadas ao Wedjat: 1/2 + 1/4 + 1/8 + 1/16 + 1/32 + 1/64 = 63/64 (o 1/64 restante pertence a Thoth).",
+      "body": "Além de amuleto de restauração cósmica, o *Wedjat* foi sincretizado à metrologia do *hekat* (embora o egiptólogo James Ritter note que os signos fracionários tiveram origem administrativa anterior).\n- **Quebra de Simetria:** Dividir o anel em arcos decrescentes (`1/2, 1/4, 1/8, 1/16, 1/32, 1/64`) deixando uma **fenda aberta de 5,625° ('vazio de Thoth')** como portal de fluxo!",
+      "tags": [
+        "mitologia",
+        "egito",
+        "assimetria",
+        "geometria",
+        "fracoes-binarias"
+      ],
+      "sources": [
+        {
+          "label": "British Museum — Rhind Mathematical Papyrus (EA10057)",
+          "url": "https://www.britishmuseum.org/collection/object/Y_EA10057"
+        },
+        {
+          "label": "World History Encyclopedia — Eye of Horus",
+          "url": "https://www.worldhistory.org/Eye_of_Horus/"
+        }
+      ]
+    },
+    {
+      "id": "myth-egypt-core",
+      "clusterId": "cluster-mythology",
+      "type": "symbol",
+      "x": 580,
+      "y": 2070,
+      "w": 500,
+      "title": "Egito: Shen (Cartucho), Ankh, Djed & Khepri",
+      "subtitle": "Eixo Vertical, Contenção Nominal & Transmutação",
+      "symbolKey": "ankh",
+      "body": "- **Anel Shen / Cartucho:** Laço de corda circular com nó na base; alongado, rompe o perímetro do círculo como um barramento retangular para abrigar o nome do alvo.\n- **Ankh (`𓋹`) & Pilar Djed (`𓊽`):** Criam um **eixo vertical de simetria bilateral** (como coluna central que atravessa o topo do círculo).\n- **Escaravelho (Khepri):** Emblema da autocriação (*kheper* = transmutar-se), ideal para indicar sentido horário de rotação.",
+      "tags": [
+        "mitologia",
+        "egito",
+        "simbolos",
+        "simetria-bilateral"
+      ],
+      "sources": [
+        {
+          "label": "World History Encyclopedia — Ankh",
+          "url": "https://www.worldhistory.org/Ankh/"
+        },
+        {
+          "label": "World History Encyclopedia — Djed",
+          "url": "https://www.worldhistory.org/Djed/"
+        }
+      ]
+    },
+    {
+      "id": "myth-platonic-kepler",
+      "clusterId": "cluster-mythology",
+      "type": "note",
+      "x": 1120,
+      "y": 2070,
+      "w": 500,
+      "title": "Grécia: Sólidos Platônicos (Timeu) & Kepler",
+      "subtitle": "Platão (c. 360 a.C.) → Mysterium Cosmographicum (1596)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kepler-solar-system-1.png?width=900",
+      "imageCaption": "Johannes Kepler (1596): os 5 sólidos platônicos aninhados em esferas concêntricas.",
+      "body": "No *Timeu*, Platão associa os 5 poliedros regulares aos elementos (Tetraedro=Fogo, Octaedro=Ar, Icosaedro=Água, Cubo=Terra, Dodecaedro=Éter) e prevê sua **transmutação matemática** por recomposição de triângulos.\n- **Quebra de Simetria:** Projetar um poliedro em **perspectiva axonométrica rotacionada** no centro de um círculo 2D cria tensão tridimensional imediata.",
+      "tags": [
+        "mitologia",
+        "grecia",
+        "geometria",
+        "solidos-platonicos",
+        "academico"
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Plato's Timaeus",
+          "url": "https://plato.stanford.edu/entries/plato-timaeus"
+        },
+        {
+          "label": "Perseus Digital Library — Plato, Timaeus 53c",
+          "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D53c"
+        }
+      ]
+    },
+    {
+      "id": "myth-pythagoras",
+      "clusterId": "cluster-mythology",
+      "type": "symbol",
+      "x": 1660,
+      "y": 2070,
+      "w": 520,
+      "title": "Grécia: Tetractys & Pentagrama (Hygieia)",
+      "subtitle": "Escola Pitagórica • Razão Áurea (φ ≈ 1,618)",
+      "symbolKey": "pentagram",
+      "body": "- **Tetractys (`1+2+3+4=10`):** Grade triangular de 10 nós codificando as harmonias musicais (`2:1, 3:2, 4:3`). Funciona como circuito de amplificação **em cascata direcional**.\n- **Pentagrama Pitagórico (*Hygieia*):** Contém recursivamente a razão áurea `φ`.\n- **Quebra de Simetria:** Aninhar um sub-pentagrama menor em apenas **um** dos 5 braços como ponto de ignição.",
+      "tags": [
+        "mitologia",
+        "grecia",
+        "geometria",
+        "razao-aurea",
+        "pentagrama"
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Pythagoreanism",
+          "url": "https://plato.stanford.edu/entries/pythagoreanism"
+        }
+      ]
+    },
+    {
+      "id": "myth-crete-caduceus",
+      "clusterId": "cluster-mythology",
+      "type": "symbol",
+      "x": 40,
+      "y": 2620,
+      "w": 500,
+      "title": "Grécia: Labirinto, Caduceu & Notação Milesiana",
+      "subtitle": "Creta, Hermes Kerykeion & Isopsefia Grega",
+      "symbolKey": "caduceus",
+      "body": "- **Labirinto de Creta:** Caminho unicursal de 7 circuitos com abertura na base — substitui anéis fechados por travessia sinuosa.\n- **Caduceu de Hermes:** Dupla hélice ligando dois polos (Enxofre + Mercúrio).\n- **Letras Gregas Numéricas:** Inscrições de constantes e ângulos em arcos proporcionais ao valor numérico da letra.",
+      "tags": [
+        "mitologia",
+        "grecia",
+        "simbolos",
+        "labirinto",
+        "hermes"
+      ],
+      "sources": [
+        {
+          "label": "World History Encyclopedia — Labyrinth",
+          "url": "https://www.worldhistory.org/Labyrinth/"
+        }
+      ]
+    },
+    {
+      "id": "myth-vesica",
+      "clusterId": "cluster-mythology",
+      "type": "note",
+      "x": 580,
+      "y": 2620,
+      "w": 500,
+      "title": "Cristã/Medieval: Vesica Piscis & Rosáceas",
+      "subtitle": "Geometria Gótica • Interseção de Dois Mundos (√3)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vesica_Piscis.svg?width=900",
+      "imageCaption": "Vesica Piscis — interseção de dois círculos de razão altura/largura = √3, matriz das mandorlas e rosáceas góticas.",
+      "body": "Simboliza o 'ventre da criação' e a ***Coniunctio*** alquímica entre dois princípios.\n- **Quebra de Simetria:** Em vez de um único círculo central, gere a transmutação com **dois círculos interseccionados de raios desiguais** (`r2 = r1 / φ`), reservando a lente central para o produto final!",
+      "tags": [
+        "mitologia",
+        "cristianismo",
+        "geometria",
+        "vesica-piscis",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Vesica Piscis",
+          "url": "https://commons.wikimedia.org/wiki/File:Vesica_Piscis.svg"
+        }
+      ]
+    },
+    {
+      "id": "myth-chartres",
+      "clusterId": "cluster-mythology",
+      "type": "note",
+      "x": 1120,
+      "y": 2620,
+      "w": 500,
+      "title": "Medieval: Labirinto de Chartres (11 Circuitos)",
+      "subtitle": "Catedral de Chartres (c. 1200–1220) • Assimetria de Fluxo",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Labyrinthus.svg?width=900",
+      "imageCaption": "Diagrama do Labirinto de Chartres: 11 circuitos concêntricos com roseta central de 6 pétalas.",
+      "body": "Lido pela tradição hermética como o percurso da *Magnum Opus*. Sua joia geométrica: apesar da silhueta circular perfeita, **as dobras de retorno em U são assimétricas entre os 4 quadrantes**, criando ritmo visual orgânico sem perder a harmonia.",
+      "tags": [
+        "mitologia",
+        "cristianismo",
+        "labirinto",
+        "assimetria",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "World History Encyclopedia — Labyrinth",
+          "url": "https://www.worldhistory.org/Labyrinth/"
+        },
+        {
+          "label": "Wikimedia Commons — Labyrinthus (Chartres)",
+          "url": "https://commons.wikimedia.org/wiki/File:Labyrinthus.svg"
+        }
+      ]
+    },
+    {
+      "id": "myth-chirho-tetramorph",
+      "clusterId": "cluster-mythology",
+      "type": "symbol",
+      "x": 1660,
+      "y": 2620,
+      "w": 520,
+      "title": "Cristã/Hermética: Chi-Rho (☧), Tetramorfo & Rosa-Cruz",
+      "subtitle": "Âncoras dos 4 Cantos & Eixo Axial",
+      "symbolKey": "chi_rho",
+      "body": "- **Chi-Rho (`☧`):** Sobreposição solar de 6 raios (`X`) com eixo vertical assimétrico dotado de laço superior (`P`).\n- **Tetramorfo:** Anjo (Ar), Leão (Fogo), Touro (Terra) e Águia (Água) — 4 medalhões satélite nos cantos do círculo com pesos diferentes.\n- **Rosa-Cruz:** Cruz cartesiana da matéria fundida à espiral orgânica da rosa no centro.",
+      "tags": [
+        "mitologia",
+        "cristianismo",
+        "simbolos",
+        "rosa-cruz",
+        "quatro-elementos"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Fama Fraternitatis (Manifesto Rosacruz)",
+          "url": "https://archive.org/details/famafraternitatisoder00andr"
+        },
+        {
+          "label": "The Metropolitan Museum of Art — Tetramorph Collection",
+          "url": "https://www.metmuseum.org/art/collection/search/"
+        }
+      ]
+    },
+    {
+      "id": "myth-kabbalah",
+      "clusterId": "cluster-mythology",
+      "type": "note",
+      "x": 40,
+      "y": 3170,
+      "w": 500,
+      "title": "Cabala: Árvore da Vida (10 Sephiroth & Kircher)",
+      "subtitle": "Oedipus Aegyptiacus (1653) • Raio Fulgurante",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kircher_Tree_of_Life.png?width=900",
+      "imageCaption": "Diagrama das 10 Sephiroth e 22 caminhos por Athanasius Kircher (1653) — referência direta da Porta da Verdade de FMA.",
+      "body": "Sincretizada à alquimia por **Pico della Mirandola**, **Khunrath** e **Kircher**, mapeia os 10 nós planetários/metálicos em 3 pilares.\n- **Quebra de Simetria:** Inscrever o grafo vertical dentro do círculo e destacar em traço grosso apenas o zigue-zague assimétrico do **Raio Fulgurante** (`1→2→…→10`).",
+      "tags": [
+        "mitologia",
+        "cabala",
+        "kircher",
+        "fma",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Pico della Mirandola",
+          "url": "https://plato.stanford.edu/entries/pico-della-mirandola"
+        },
+        {
+          "label": "Internet Archive — Oedipus Aegyptiacus Vol. II (Kircher, 1653)",
+          "url": "https://archive.org/details/AthanasiiKircheriOedipusAegyptiacusVolII1653"
+        }
+      ]
+    },
+    {
+      "id": "myth-vegvisir",
+      "clusterId": "cluster-mythology",
+      "type": "note",
+      "x": 580,
+      "y": 3170,
+      "w": 500,
+      "title": "Nórdica/Islandesa: Elder Futhark & Vegvísir",
+      "subtitle": "Manuscrito Huld (1860) • Assimetria Radial de 8 Braços",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vegvisir-huld-p60.png?width=900",
+      "imageCaption": "Vegvísir original do Manuscrito Huld (ÍB 383 4to, 1860) — 8 raios em 45° com terminações totalmente distintas.",
+      "body": "*Nota acadêmica:* O *Vegvísir* não é da Era Viking, mas um *galdrastafur* islandês pós-medieval que sincretiza ocultismo europeu e folclore.\n- **Ouro Visual para Quebra de Simetria:** 8 braços igualmente espaçados, porém **cada braço possui ramificações únicas** — modelo perfeito para círculos onde cada eixo codifica uma variável!",
+      "tags": [
+        "mitologia",
+        "nordico",
+        "runas",
+        "vegvisir",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "Handrit.is (Biblioteca Nacional da Islândia) — Manuscrito Huld",
+          "url": "https://handrit.is/manuscript/view/is/IB04-0383"
+        },
+        {
+          "label": "Wikimedia Commons — Vegvisir (Huld p. 60)",
+          "url": "https://commons.wikimedia.org/wiki/File:Vegvisir-huld-p60.png"
+        }
+      ]
+    },
+    {
+      "id": "myth-sri-yantra",
+      "clusterId": "cluster-mythology",
+      "type": "note",
+      "x": 1120,
+      "y": 3170,
+      "w": 500,
+      "title": "Hinduísmo: Sri Yantra (9 Triângulos — 4↑ vs 5↓)",
+      "subtitle": "Geometria Sagrada Tântrica • Hiperdensidade Central",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Yantra.svg?width=900",
+      "imageCaption": "Sri Yantra: 4 triângulos ascendentes (Shiva) e 5 descendentes (Shakti) gerando 43 subtriângulos em torno do Bindu.",
+      "body": "A proporção **4 para cima × 5 para baixo** embute uma **assimetria vertical sutil** com equilíbrio hipnótico.\n- **Lição Visual:** Concentrar a densidade geométrica máxima perto do ponto central (*bindu*) e rarefazer rumo à borda — invertendo o padrão europeu tradicional.",
+      "tags": [
+        "mitologia",
+        "hinduismo",
+        "sri-yantra",
+        "geometria",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "Kulaichev (MSU) — Sriyantra and its Mathematical Properties (PDF)",
+          "url": "http://protein.bio.msu.ru/~akula/Kulaichev%20math.pdf"
+        },
+        {
+          "label": "Gérard Huet (2002) — Śrī Yantra Geometry (PDF)",
+          "url": "https://www.researchgate.net/profile/Gerard-Huet/publication/277295011_Sri_Yantra/links/55af62d008aed9b7dcddbc42/Sri-Yantra.pdf"
+        }
+      ]
+    },
+    {
+      "id": "myth-bagua-wuxing",
+      "clusterId": "cluster-mythology",
+      "type": "note",
+      "x": 1660,
+      "y": 3170,
+      "w": 520,
+      "title": "China/Taoísmo: Bagua, Wu Xing & Neidan",
+      "subtitle": "8 Trigramas, 5 Fases & Raiz da Alkahestry (FMA)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bagua_Earlier_Heaven_arrangement.svg?width=900",
+      "imageCaption": "Arranjo octogonal dos 8 trigramas binários (Bagua) — matriz da alquimia interna taoísta (Neidan).",
+      "body": "O ***Wu Xing*** (Madeira, Fogo, Terra, Metal, Água) conecta um pentágono de geração (*Sheng*) a um pentagrama de controle (*Ke*), inspiração direta da **Alkahestry** de Xing em FMA.\n- **Quebra de Simetria:** Usar o arranjo do **Céu Posterior (Rei Wen)** nos trigramas do anel gera ritmo binário assimétrico expressando fluxo temporal.",
+      "tags": [
+        "mitologia",
+        "taoismo",
+        "bagua",
+        "wu-xing",
+        "fma",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Daoism",
+          "url": "https://plato.stanford.edu/entries/daoism"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Chinese Metaphysics",
+          "url": "https://plato.stanford.edu/entries/chinese-metaphysics"
+        }
+      ]
+    },
+    {
+      "id": "ref-user-1",
+      "clusterId": "cluster-visual-refs",
+      "type": "image",
+      "x": 2420,
+      "y": 2070,
+      "w": 500,
+      "title": "Ref. Usuário 1 — FMA: Transmutação Humana",
+      "subtitle": "Hexagrama + Medalhões Planetários + Texto de George Ripley",
+      "image": "./assets/refs/ref1-fma-human-transmutation.jpg",
+      "imageCaption": "Círculo de Transmutação Humana: anel duplo com texto cursivo real de George Ripley / Roger Bacon e 3 nós planetários internos.",
+      "body": "Combina **rigor geométrico clássico** (círculo → hexágono → triângulos → núcleo) com **micro-assimetria textual** nas faixas curvas e medalhões com glifos alquímicos.",
+      "tags": [
+        "ref-usuario",
+        "fma",
+        "tipografia-circular",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Theatrum Chemicum Britannicum (Ripley)",
+          "url": "https://archive.org/details/theatrumchemicum00ashm"
+        }
+      ]
+    },
+    {
+      "id": "ref-user-2",
+      "clusterId": "cluster-visual-refs",
+      "type": "image",
+      "x": 2960,
+      "y": 2070,
+      "w": 500,
+      "title": "Ref. Usuário 2 — Catálogo de 9 Círculos de FMA",
+      "subtitle": "Diversidade de Famílias Poligonais na Mesma Obra",
+      "image": "./assets/refs/ref2-fma-collection-9.jpg",
+      "imageCaption": "Transmutação Humana, Chamas de Mustang, Alkahestry (pentagrama + nós), Selo de Sangue (pincelado), Ouroboros e variações elementares.",
+      "body": "Mostra como variar a **família poligonal** (`N=3/6` Amestris, `N=5` Xing/Alkahestry), a **textura do traço** (técnico vs. pincelado do Selo de Sangue) e a **densidade** cria identidades inconfundíveis.",
+      "tags": [
+        "ref-usuario",
+        "fma",
+        "alkahestry",
+        "ouroboros"
+      ],
+      "sources": [
+        {
+          "label": "FMA Database — Human Transmutation",
+          "url": "https://fullmetal-alchemist-database.fandom.com/wiki/Human_Transmutation"
+        }
+      ]
+    },
+    {
+      "id": "ref-user-3",
+      "clusterId": "cluster-visual-refs",
+      "type": "image",
+      "x": 3500,
+      "y": 2070,
+      "w": 500,
+      "title": "Ref. Usuário 3 — Mustang: Matriz Estendida Assimétrica",
+      "subtitle": "Quebra Magistral de Simetria Circular • Latim + Salamandra",
+      "image": "./assets/refs/ref3-mustang-flame-array.jpg",
+      "imageCaption": "Arranjo estendido da Alquimia das Chamas: eixos em cruz projetados, crescentes negros, sol radiante, salamandra e inscrições latinas.",
+      "body": "**Referência-ouro de quebra de simetria:** rompe o contorno circular com uma cruz vertical assimétrica, blocos densos de texto em latim (*Igni Natura Renovatur Integra*, *Lux et Veritas*) e contraste forte entre branco e áreas chapadas em preto.",
+      "tags": [
+        "ref-usuario",
+        "fma",
+        "assimetria",
+        "paracelso",
+        "tipografia-circular"
+      ],
+      "sources": [
+        {
+          "label": "FMA Database — Flame Alchemy",
+          "url": "https://fullmetal-alchemist-database.fandom.com/wiki/Human_Transmutation"
+        }
+      ]
+    },
+    {
+      "id": "ref-user-4",
+      "clusterId": "cluster-visual-refs",
+      "type": "image",
+      "x": 4040,
+      "y": 2070,
+      "w": 520,
+      "title": "Ref. Usuário 4 — Faixa Epigráfica 'Peacock's Feathers'",
+      "subtitle": "Detalhe da Cauda Pavonis (Magnum Opus) em FMA",
+      "image": "./assets/refs/ref4-fma-peacock-text.jpg",
+      "imageCaption": "Texto real visível no anel: 'pale and black with false citrine, imperfect white and red, the Peacock's feathers...'",
+      "body": "Demonstra o poder estético de **triângulos sobrepostos que cortam os anéis de texto** e medalhões de alto contraste (Lua, Sol, Mercúrio) com borda dupla grossa.",
+      "tags": [
+        "ref-usuario",
+        "fma",
+        "magnum-opus",
+        "tipografia-circular"
+      ],
+      "sources": [
+        {
+          "label": "Project Gutenberg — The Mirror of Alchimy (Roger Bacon)",
+          "url": "https://www.gutenberg.org/ebooks/58393"
+        }
+      ]
+    },
+    {
+      "id": "ref-user-5",
+      "clusterId": "cluster-visual-refs",
+      "type": "image",
+      "x": 2420,
+      "y": 2620,
+      "w": 500,
+      "title": "Ref. Usuário 5 — Geometria Sagrada & Arcos Orbitais",
+      "subtitle": "Flor da Vida, Letras Gregas/Hebraicas & Órbitas Assimétricas",
+      "image": "./assets/refs/ref5-sacred-geometry-circles.jpg",
+      "imageCaption": "10 variações minimalistas — destaque para o círculo inferior-esquerdo com órbitas excêntricas assimétricas e pontos planetários!",
+      "body": "Prova que **arcos orbitais excêntricos** + linhas guias pontilhadas + contraste entre polígonos externos (hexágonos/losangos) e glifos gregos/hebraicos produzem beleza imediata mesmo com traços finos.",
+      "tags": [
+        "ref-usuario",
+        "geometria",
+        "assimetria",
+        "mitologia"
+      ],
+      "sources": []
+    },
+    {
+      "id": "ref-user-6",
+      "clusterId": "cluster-visual-refs",
+      "type": "image",
+      "x": 2960,
+      "y": 2620,
+      "w": 500,
+      "title": "Ref. Usuário 6 — Círculo Rúnico (Elder Futhark) & Sigilos",
+      "subtitle": "Anéis Concêntricos, Triângulo Projetado & Runas Angulares",
+      "image": "./assets/refs/ref6-runic-sigil-circle.png",
+      "imageCaption": "Círculo multi-anéis com runas Elder Futhark, triângulo equilátero com vértices em anéis-nó e sigilos centrais.",
+      "body": "Destaque para o **triângulo cujos vértices 'furam' o anel intermediário** e ancoram pequenos círculos nodais, mais o contraste entre linhas tracejadas de astrolábio e runas retilíneas.",
+      "tags": [
+        "ref-usuario",
+        "runas",
+        "grimorios",
+        "geometria"
+      ],
+      "sources": []
+    },
+    {
+      "id": "pop-fma",
+      "clusterId": "cluster-visual-refs",
+      "type": "note",
+      "x": 3500,
+      "y": 2620,
+      "w": 500,
+      "title": "Anime: Fullmetal Alchemist (Hiromu Arakawa)",
+      "subtitle": "Sistema de Escolas Poligonais & Fontes Históricas Reais",
+      "body": "Arakawa transforma referências acadêmicas reais (Ripley, Paracelso, Kircher, *Wu Xing*) em gramática visual de poder:\n- **Amestris (Ocidental):** Triângulos/hexagramas + texto alquímico.\n- **Xing / Alkahestry (Oriental):** Pentagrama com nós satélites, operando à distância.\n- **Lição para o Gerador:** Presets de 'Escola' que mudam o polígono-base e permitem projeções externas assimétricas.",
+      "tags": [
+        "anime",
+        "fma",
+        "alkahestry",
+        "procedural"
+      ],
+      "sources": [
+        {
+          "label": "FMA Database — Human Transmutation",
+          "url": "https://fullmetal-alchemist-database.fandom.com/wiki/Human_Transmutation"
+        },
+        {
+          "label": "Wikipedia — Oedipus Aegyptiacus (Porta da Verdade)",
+          "url": "https://en.wikipedia.org/wiki/Oedipus_Aegyptiacus"
+        }
+      ]
+    },
+    {
+      "id": "pop-witch-hat",
+      "clusterId": "cluster-visual-refs",
+      "type": "note",
+      "x": 4040,
+      "y": 2620,
+      "w": 520,
+      "title": "Mangá: Witch Hat Atelier (Kamome Shirahama)",
+      "subtitle": "Linguagem Modular de Glifos & Anel de Fechamento",
+      "body": "**Melhor referência de arquitetura procedural:** cada feitiço é um programa visual desenhado em 3 camadas:\n1. **Sigilo Central** (elemento/efeito).\n2. **Sinais Modificadores** posicionados **assimetricamente** para ditar direção, escala e duração.\n3. **Anel de Fechamento:** só dispara quando o círculo se fecha (suporta anéis aninhados e encadeados!).",
+      "tags": [
+        "anime",
+        "witch-hat-atelier",
+        "procedural",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "Witch Hat Atelier Wiki — Magic & Glyphs",
+          "url": "https://witch-hat-atelier.fandom.com/wiki/Magic"
+        }
+      ]
+    },
+    {
+      "id": "pop-fate",
+      "clusterId": "cluster-visual-refs",
+      "type": "note",
+      "x": 2420,
+      "y": 3170,
+      "w": 500,
+      "title": "Anime/Jogo: Fate Series (Type-Moon)",
+      "subtitle": "Círculos Goéticos Simétricos vs. Command Spells Assimétricos",
+      "body": "Contrasta **círculos de invocação góticos** (inspirados na *Ars Goetia*, rigidamente concêntricos para contenção) com os ***Command Spells*** (*Reiju*): marcas **radicalmente assimétricas** divididas em 3 módulos que expressam a identidade do conjurador.\n- **Lição:** Combinar anel externo de lei/contenção com núcleo emblemático assimétrico.",
+      "tags": [
+        "anime",
+        "fate",
+        "grimorios",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "TYPE-MOON Wiki — Command Spell",
+          "url": "https://typemoon.fandom.com/wiki/Command_Spell"
+        }
+      ]
+    },
+    {
+      "id": "pop-sakura",
+      "clusterId": "cluster-visual-refs",
+      "type": "note",
+      "x": 2960,
+      "y": 3170,
+      "w": 500,
+      "title": "Anime: Cardcaptor Sakura (CLAMP)",
+      "subtitle": "Sincretismo Oriente–Ocidente & 3 Pesos de Linha",
+      "body": "O **Círculo de Clow** funde estrela de 12 pontas ocidental com o *Bagua* chinês — e desloca propositalmente a **Lua para fora do eixo central** (assimetria narrativa!).\n- **Lição visual ouro:** Usar rigorosamente **3 níveis de espessura de traço** (estrutura grossa, geometria média e filigrana/pontilhado fino) para dar leitura de joalheria sem ruído.",
+      "tags": [
+        "anime",
+        "cardcaptor-sakura",
+        "bagua",
+        "assimetria",
+        "motivacao-visual"
+      ],
+      "sources": [
+        {
+          "label": "Cardcaptor Sakura Wiki — Magic Circles",
+          "url": "https://ccsakura.fandom.com/wiki/Magic_Circles"
+        }
+      ]
+    },
+    {
+      "id": "pop-strange-elden",
+      "clusterId": "cluster-visual-refs",
+      "type": "note",
+      "x": 3500,
+      "y": 3170,
+      "w": 500,
+      "title": "Doctor Strange, Bayonetta & Elden Ring",
+      "subtitle": "Fractais Rotativos, Enoquiano Real & Sigilos Abertos",
+      "body": "- **Doctor Strange:** Camadas concêntricas contra-rotativas com brilho aditivo.\n- **Bayonetta:** Usa o **alfabeto Enoquiano real** de John Dee em faixas barrocas.\n- **Elden Ring:** Quebra magistral do círculo fechado! Escolas como *Carian*, *Golden Order* e *Erdtree* usam **simetria bilateral vertical** e arcos abertos de brasão, reconhecíveis em milissegundos.",
+      "tags": [
+        "jogos",
+        "elden-ring",
+        "bayonetta",
+        "enoquiano",
+        "assimetria"
+      ],
+      "sources": [
+        {
+          "label": "AWN — Stéphane Ceretti & Doctor Strange VFX",
+          "url": "https://www.awn.com/vfxworld/stephane-ceretti-and-vfx-doctor-strange"
+        },
+        {
+          "label": "Wikipedia — Enochian (John Dee)",
+          "url": "https://en.wikipedia.org/wiki/Enochian"
+        },
+        {
+          "label": "Bayonetta Wiki — Enochian",
+          "url": "https://bayonetta.fandom.com/wiki/Enochian"
+        }
+      ]
+    },
+    {
+      "id": "pop-frieren-magi",
+      "clusterId": "cluster-visual-refs",
+      "type": "note",
+      "x": 4040,
+      "y": 3170,
+      "w": 520,
+      "title": "Frieren, Magi & Blue Exorcist",
+      "subtitle": "Minimalismo Técnico, Estrelas Islâmicas & Talismãs",
+      "body": "- **Frieren:** Magia como cálculo científico — geometria ultralimpa, baixa densidade e alto espaço negativo.\n- **Magi:** Inspirado em geometria islâmica (*Girih*, estrelas de 8/12/16 pontas entrelaçadas).\n- **Blue Exorcist:** Grimórios salomônicos reais (*Ars Goetia*) frequentemente inscritos em molduras retangulares de talismã.",
+      "tags": [
+        "anime",
+        "frieren",
+        "magi",
+        "blue-exorcist",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "Esoteric Archives — Key of Solomon / Goetia",
+          "url": "https://www.esotericarchives.com/solomon/ksol.htm"
+        }
+      ]
+    },
+    {
+      "id": "prop-1",
+      "clusterId": "cluster-proposals",
+      "type": "proposal",
+      "x": 680,
+      "y": 3970,
+      "w": 780,
+      "generatorId": 1,
+      "defaultSeed": "MAGNUM-OPUS-1618",
+      "title": "Proposta 1 — Arquitetura Hermética Clássica",
+      "subtitle": "Viés: Fullmetal Alchemist + Quadratura do Círculo + Khunrath",
+      "body": "**Filosofia:** Máxima autenticidade histórico-alquímica. Segue a hierarquia concêntrica do *Emblema XXI* (Círculo → Polígono Estrelado → Medalhões Planetários → Núcleo) com **faixas epigráficas em latim alquímico real** (*Tabula Smaragdina* / *Ripley*) e marcações de astrolábio.\n- **Quebra sutil:** Micro-assimetrias nos glifos planetários dos vértices, cadência tipográfica e 3 níveis rigorosos de espessura de linha (lição de *Sakura* & *FMA*).\n- **Ideal para:** Círculos acadêmicos, elegantes, imediatamente reconhecíveis como 'alquimia clássica'.",
+      "tags": [
+        "proposta",
+        "fma",
+        "hermetismo",
+        "tipografia-circular",
+        "procedural"
+      ],
+      "sources": [
+        {
+          "label": "Atalanta Fugiens — Emblema XXI (Furnace & Fugue)",
+          "url": "https://furnaceandfugue.org/essays/oosterhoff/"
+        }
+      ]
+    },
+    {
+      "id": "prop-2",
+      "clusterId": "cluster-proposals",
+      "type": "proposal",
+      "x": 1500,
+      "y": 3970,
+      "w": 780,
+      "generatorId": 2,
+      "defaultSeed": "IGNIS-MUSTANG-07",
+      "title": "Proposta 2 — Vetor Assimétrico & Fluxo Direcional",
+      "subtitle": "Viés: Roy Mustang + Witch Hat Atelier + Elden Ring + Olho de Hórus",
+      "body": "**Filosofia:** **Quebra deliberada da simetria radial** priorizando impacto visual e leitura de direção de energia. O foco principal sai do centro; eixos em cruz/lança e arcos orbitais excêntricos rompem o contorno externo, enquanto nós satélites de tamanhos distintos (como em *Witch Hat Atelier* e nas frações binárias do *Wedjat*) criam tensão dinâmica.\n- **Ideal para:** Feitiços de combate, brasões de escola (*Elden Ring*), matrizes estendidas (costas da Riza) e círculos que parecem 'vivos' e em movimento.",
+      "tags": [
+        "proposta",
+        "assimetria",
+        "witch-hat-atelier",
+        "elden-ring",
+        "fma",
+        "procedural"
+      ],
+      "sources": [
+        {
+          "label": "Witch Hat Atelier Wiki — Magic & Glyphs",
+          "url": "https://witch-hat-atelier.fandom.com/wiki/Magic"
+        }
+      ]
+    },
+    {
+      "id": "prop-3",
+      "clusterId": "cluster-proposals",
+      "type": "proposal",
+      "x": 2320,
+      "y": 3970,
+      "w": 780,
+      "generatorId": 3,
+      "defaultSeed": "CONIUNCTIO-SOL-LUNA",
+      "title": "Proposta 3 — Sincretismo Mitológico & Geometria Sagrada",
+      "subtitle": "Viés: Vesica Piscis + Cabala (Kircher) + Sri Yantra + Egito/Grécia",
+      "body": "**Filosofia:** Funde o repertório milenar das mitologias antigas em composições ornamentais de joalheria arcana. Alterna matrizes da **Flor da Vida**, **Árvore da Vida (10 Sephiroth)** e **Vesica Piscis** com anéis sincréticos greco-hebraicos, crescentes lunares, filigranas solares e emblemas egípcios/gregos (*Ankh*, *Olho de Hórus*, *Caduceu*, *Chi-Rho*).\n- **Quebra elegante:** Simetria bilateral vertical (eixo Y) e deslocamento celestial Sol/Lua (lição de *Clow Reed* e *Sri Yantra*).\n- **Ideal para:** Círculos míticos, sagrados, solares/lunares e rituais de alta solenidade.",
+      "tags": [
+        "proposta",
+        "mitologia",
+        "geometria",
+        "cabala",
+        "egito",
+        "procedural"
+      ],
+      "sources": [
+        {
+          "label": "Oedipus Aegyptiacus Vol. II — Athanasius Kircher",
+          "url": "https://archive.org/details/AthanasiiKircheriOedipusAegyptiacusVolII1653"
+        }
+      ]
+    },
+    {
+      "id": "prop-4",
+      "clusterId": "cluster-proposals",
+      "type": "proposal",
+      "x": 3140,
+      "y": 3970,
+      "w": 780,
+      "generatorId": 4,
+      "defaultSeed": "SIGILLUM-FUTHARK-IX",
+      "title": "Proposta 4 — Grimório Rúnico & Sigilo Procedural",
+      "subtitle": "Viés: Sigillum Dei (John Dee) + Vegvísir + Elder Futhark + Salomão",
+      "body": "**Filosofia:** Estética de grimório ocultista e pentáculo planetário. Combina anéis densos de **24 runas Elder Futhark** (contraste retilíneo vs. circular), estrelas compostas de **5, 7, 8 ou 9 pontas** cujos vértices furam os anéis em cápsulas nodais (como na sua Ref. 6), e um **sigilo procedural estilo Kamea/Vegvísir** gerado no centro.\n- **Quebra elegante:** Polígonos ímpares (heptagramas/eneagramas) e sigilo central assimétrico único por semente.\n- **Ideal para:** Círculos de invocação (*Fate*), selos de proteção salomônicos e estética nórdico-arcana.",
+      "tags": [
+        "proposta",
+        "runas",
+        "grimorios",
+        "john-dee",
+        "vegvisir",
+        "procedural"
+      ],
+      "sources": [
+        {
+          "label": "Esoteric Archives — The Key of Solomon",
+          "url": "https://www.esotericarchives.com/solomon/ksol.htm"
+        },
+        {
+          "label": "Handrit.is — Manuscrito Huld (Vegvísir)",
+          "url": "https://handrit.is/manuscript/view/is/IB04-0383"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "hist-maier",
+      "to": "sym-squaring-circle",
+      "label": "Emblema XXI"
+    },
+    {
+      "from": "hist-paracelsus",
+      "to": "sym-tria-prima",
+      "label": "formulou"
+    },
+    {
+      "from": "hist-john-dee",
+      "to": "sym-monas-geometry",
+      "label": "24 teoremas"
+    },
+    {
+      "from": "hist-john-dee",
+      "to": "img-sigillum-dei",
+      "label": "criou"
+    },
+    {
+      "from": "hist-khunrath",
+      "to": "sym-solomon-grimoires",
+      "label": "anéis epigráficos"
+    },
+    {
+      "from": "img-cleopatra-ouroboros",
+      "to": "sym-ouroboros",
+      "label": "Hen to Pan"
+    },
+    {
+      "from": "hist-magnum-opus",
+      "to": "sym-operations",
+      "label": "12 fases"
+    },
+    {
+      "from": "hist-micro-macro",
+      "to": "sym-sol-luna",
+      "label": "7 planetas/metais"
+    },
+    {
+      "from": "hist-jabir",
+      "to": "sym-tria-prima",
+      "label": "Enxofre-Mercúrio"
+    },
+    {
+      "from": "hist-bacon-ripley",
+      "to": "ref-user-1",
+      "label": "texto literal em FMA"
+    },
+    {
+      "from": "hist-bacon-ripley",
+      "to": "ref-user-4",
+      "label": "Peacock's feathers"
+    },
+    {
+      "from": "hist-paracelsus",
+      "to": "ref-user-3",
+      "label": "Salamandra do Fogo"
+    },
+    {
+      "from": "myth-kabbalah",
+      "to": "pop-fma",
+      "label": "Porta da Verdade"
+    },
+    {
+      "from": "myth-bagua-wuxing",
+      "to": "ref-user-2",
+      "label": "Alkahestry (Xing)"
+    },
+    {
+      "from": "myth-bagua-wuxing",
+      "to": "pop-sakura",
+      "label": "Círculo de Clow"
+    },
+    {
+      "from": "myth-vegvisir",
+      "to": "ref-user-6",
+      "label": "runas & raios"
+    },
+    {
+      "from": "hist-john-dee",
+      "to": "pop-strange-elden",
+      "label": "Enoquiano em Bayonetta"
+    },
+    {
+      "from": "sym-solomon-grimoires",
+      "to": "pop-fate",
+      "label": "Ars Goetia"
+    },
+    {
+      "from": "myth-vesica",
+      "to": "ref-user-5",
+      "label": "geometria sagrada"
+    },
+    {
+      "from": "ref-user-1",
+      "to": "prop-1",
+      "label": "arquitetura base"
+    },
+    {
+      "from": "sym-squaring-circle",
+      "to": "prop-1",
+      "label": "hierarquia concêntrica"
+    },
+    {
+      "from": "sym-sol-luna",
+      "to": "prop-1",
+      "label": "medalhões planetários"
+    },
+    {
+      "from": "ref-user-3",
+      "to": "prop-2",
+      "label": "eixo assimétrico"
+    },
+    {
+      "from": "pop-witch-hat",
+      "to": "prop-2",
+      "label": "gramática direcional"
+    },
+    {
+      "from": "pop-strange-elden",
+      "to": "prop-2",
+      "label": "quebra de círculo"
+    },
+    {
+      "from": "myth-eye-horus",
+      "to": "prop-2",
+      "label": "divisão binária"
+    },
+    {
+      "from": "ref-user-5",
+      "to": "prop-2",
+      "label": "órbitas excêntricas"
+    },
+    {
+      "from": "myth-vesica",
+      "to": "prop-3",
+      "label": "dois centros"
+    },
+    {
+      "from": "myth-kabbalah",
+      "to": "prop-3",
+      "label": "Sephiroth"
+    },
+    {
+      "from": "myth-sri-yantra",
+      "to": "prop-3",
+      "label": "tensão 4↑ vs 5↓"
+    },
+    {
+      "from": "myth-egypt-core",
+      "to": "prop-3",
+      "label": "simetria bilateral"
+    },
+    {
+      "from": "pop-sakura",
+      "to": "prop-3",
+      "label": "3 pesos de linha"
+    },
+    {
+      "from": "ref-user-6",
+      "to": "prop-4",
+      "label": "runas + vértices"
+    },
+    {
+      "from": "img-sigillum-dei",
+      "to": "prop-4",
+      "label": "heptagramas"
+    },
+    {
+      "from": "img-pentacle-moon",
+      "to": "prop-4",
+      "label": "centro assimétrico"
+    },
+    {
+      "from": "myth-vegvisir",
+      "to": "prop-4",
+      "label": "sigilo radial"
+    }
+  ]
+}
