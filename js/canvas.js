@@ -6,6 +6,7 @@
 import {
   generateProposalSVG,
   renderSymbolSVG,
+  SYMBOLS,
   PROPOSAL_CONFIGS,
   randomSeedString,
 } from './generators.js';
@@ -28,6 +29,9 @@ const CLUSTER_TAB_LABELS = {
 
 const state = {
   board: { clusters: [], nodes: [], edges: [] },
+  articles: {},
+  symbolAtlas: { categories: [], symbols: [] },
+  symbolMap: new Map(),
   clusterEls: new Map(),
   nodeMap: new Map(),
   nodeEls: new Map(),
@@ -46,6 +50,14 @@ const state = {
   proposalOpts: new Map(),
   reflowTimer: null,
 
+  // Active View ('canvas' | 'atlas') & Atlas filters
+  activeView: 'canvas',
+  atlasCategory: 'all',
+  atlasSearchQuery: '',
+
+  // Active Academic Reader item ({ kind: 'node' | 'symbol', id: string } | null)
+  activeReaderItem: null,
+
   // Viewport camera
   cam: { x: 88, y: 80, scale: 0.55 },
   spacePressed: false,
@@ -60,6 +72,7 @@ const state = {
 
   // Dragging node or user note
   draggingNode: null,
+  dragMoved: false,
   dragStart: { mouseX: 0, mouseY: 0, nodeX: 0, nodeY: 0 },
 
   // Minimap transform cache
@@ -80,6 +93,8 @@ const dom = {
   edgesLabels: document.getElementById('edges-labels'),
   nodesLayer: document.getElementById('nodes-layer'),
   brandFitAll: document.getElementById('brand-fit-all'),
+  viewBtnCanvas: document.getElementById('view-btn-canvas'),
+  viewBtnAtlas: document.getElementById('view-btn-atlas'),
   clusterNav: document.getElementById('cluster-nav'),
   searchInput: document.getElementById('search-input'),
   searchClear: document.getElementById('search-clear'),
@@ -87,6 +102,8 @@ const dom = {
   openCanonModal: document.getElementById('open-canon-modal'),
 
   // Left vertical Milanote rail
+  railToggleAtlas: document.getElementById('rail-toggle-atlas'),
+  railAtlasBadge: document.getElementById('rail-atlas-badge'),
   railAddNote: document.getElementById('rail-add-note'),
   railToggleTags: document.getElementById('rail-toggle-tags'),
   railTagsBadge: document.getElementById('rail-tags-badge'),
@@ -120,6 +137,25 @@ const dom = {
   btnDownloadCanon: document.getElementById('btn-download-canon'),
   btnRestoreAll: document.getElementById('btn-restore-all'),
 
+  // Academic Reader Modal
+  readerModal: document.getElementById('reader-modal'),
+  readerCategoryBadge: document.getElementById('reader-category-badge'),
+  readerUnicodeBadge: document.getElementById('reader-unicode-badge'),
+  readerTitle: document.getElementById('reader-title'),
+  readerSubtitle: document.getElementById('reader-subtitle'),
+  readerTags: document.getElementById('reader-tags'),
+  readerCanonBtn: document.getElementById('reader-canon-btn'),
+  readerScroll: document.getElementById('reader-scroll'),
+  readerContent: document.getElementById('reader-content'),
+
+  // Dedicated Atlas dos Símbolos View
+  atlasView: document.getElementById('atlas-view'),
+  atlasCanonCounter: document.getElementById('atlas-canon-counter'),
+  atlasSearchInput: document.getElementById('atlas-search-input'),
+  atlasSearchClear: document.getElementById('atlas-search-clear'),
+  atlasCategories: document.getElementById('atlas-categories'),
+  atlasGrid: document.getElementById('atlas-grid'),
+
   // Lightbox Modal
   lightboxModal: document.getElementById('lightbox-modal'),
   lightboxMedia: document.getElementById('lightbox-media'),
@@ -129,6 +165,9 @@ const dom = {
   lightboxSources: document.getElementById('lightbox-sources'),
 
   // Zoom & Minimap
+  hudZoom: document.getElementById('hud-zoom'),
+  hudHint: document.getElementById('hud-hint'),
+  minimapBox: document.getElementById('minimap-box'),
   zoomIn: document.getElementById('zoom-in'),
   zoomOut: document.getElementById('zoom-out'),
   zoomReset: document.getElementById('zoom-reset'),
@@ -682,6 +721,21 @@ function createCardElement(node) {
     }
     el.appendChild(srcWrap);
   }
+
+  // Subtle "📖 Ler dossiê" action bar on every card
+  const dossierBar = document.createElement('div');
+  dossierBar.className = 'card-dossier-bar';
+  const readBtn = document.createElement('button');
+  readBtn.type = 'button';
+  readBtn.className = 'btn-read-dossier';
+  readBtn.title = 'Abrir dossiê acadêmico completo';
+  readBtn.textContent = '📖 Ler dossiê';
+  readBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openNodeReader(node.id);
+  });
+  dossierBar.appendChild(readBtn);
+  el.appendChild(dossierBar);
 
   // Tags
   if (Array.isArray(node.tags) && node.tags.length > 0) {
@@ -1261,11 +1315,11 @@ function applyFiltersAndCanonicalUI() {
 
   for (const node of state.board.nodes) {
     const el = state.nodeEls.get(node.id);
-    if (!el) continue;
-
     const isExcluded = state.excludedIds.has(node.id);
     if (isExcluded) excludedCount++;
     else canonCount++;
+
+    if (!el) continue;
 
     el.classList.toggle('is-excluded', isExcluded);
     el.classList.toggle('is-excluded-hidden', isExcluded && !state.showExcluded);
@@ -1282,31 +1336,41 @@ function applyFiltersAndCanonicalUI() {
     });
   }
 
-  const total = state.board.nodes.length;
+  for (const sym of state.symbolAtlas.symbols) {
+    if (state.excludedIds.has(sym.id)) excludedCount++;
+    else canonCount++;
+  }
+
+  const total = state.board.nodes.length + state.symbolAtlas.symbols.length;
   dom.excludedBadge.textContent = String(excludedCount);
   dom.railToggleExcluded.classList.toggle('is-active', state.showExcluded);
   dom.canonCounter.textContent = `${canonCount} / ${total}`;
 
   renderEdges();
   renderMinimap();
+  renderAtlasGrid();
+  syncReaderCanonButton();
   if (!dom.canonModal.classList.contains('hidden')) {
     renderCanonModal();
   }
 }
 
-function toggleNodeCanonical(nodeId) {
-  const node = state.nodeMap.get(nodeId);
-  if (!node) return;
-  if (state.excludedIds.has(nodeId)) {
-    state.excludedIds.delete(nodeId);
-    showToast(`Restaurado ao Banco Canônico: ${node.title}`);
+function toggleNodeCanonical(itemId) {
+  const node = state.nodeMap.get(itemId);
+  const sym = !node ? state.symbolMap.get(itemId) : null;
+  if (!node && !sym) return;
+
+  const label = node ? node.title : sym.name;
+  if (state.excludedIds.has(itemId)) {
+    state.excludedIds.delete(itemId);
+    showToast(`Restaurado ao Banco Canônico: ${label}`);
   } else {
-    state.excludedIds.add(nodeId);
-    showToast(`Removido do Banco Canônico: ${node.title}`);
+    state.excludedIds.add(itemId);
+    showToast(`Removido do Banco Canônico: ${label}`);
   }
   saveExcludedState();
   applyFiltersAndCanonicalUI();
-  if (!state.showExcluded) {
+  if (node && !state.showExcluded) {
     reflowClusterLayouts();
   }
 }
@@ -1323,19 +1387,27 @@ function buildCanonicalExportPayload() {
       return { ...clean, canonical: true };
     });
 
-  const canonicalIds = new Set(canonicalNodes.map((n) => n.id));
+  const canonicalSymbols = state.symbolAtlas.symbols
+    .filter((s) => !state.excludedIds.has(s.id))
+    .map((s) => ({ ...s, canonical: true }));
+
+  const canonicalNodeIds = new Set(canonicalNodes.map((n) => n.id));
   const canonicalEdges = state.board.edges.filter(
-    (e) => canonicalIds.has(e.from) && canonicalIds.has(e.to)
+    (e) => canonicalNodeIds.has(e.from) && canonicalNodeIds.has(e.to)
   );
   const cleanClusters = state.board.clusters.map(({ _origX, _origY, _origW, _origH, ...c }) => c);
 
   return {
     exportedAt: new Date().toISOString(),
-    canonicalCount: canonicalNodes.length,
+    canonicalCount: canonicalNodes.length + canonicalSymbols.length,
+    canonicalNodeCount: canonicalNodes.length,
+    canonicalSymbolCount: canonicalSymbols.length,
     excludedCount: state.excludedIds.size,
     excludedIds: [...state.excludedIds],
     clusters: cleanClusters,
-    nodes: canonicalNodes,
+    canonicalNodes,
+    canonicalSymbols,
+    symbolCategories: state.symbolAtlas.categories,
     edges: canonicalEdges,
   };
 }
@@ -1343,39 +1415,59 @@ function buildCanonicalExportPayload() {
 function renderCanonModal() {
   const removed = [];
   const active = [];
+
   for (const n of state.board.nodes) {
-    if (state.excludedIds.has(n.id)) removed.push(n);
-    else active.push(n);
+    const entry = { kind: 'node', id: n.id, title: n.title, meta: n.type || 'note', tags: n.tags || [] };
+    if (state.excludedIds.has(n.id)) removed.push(entry);
+    else active.push(entry);
   }
 
+  for (const s of state.symbolAtlas.symbols) {
+    const entry = {
+      kind: 'symbol',
+      id: s.id,
+      title: `${s.glyph ? `${s.glyph} ` : ''}${s.name}`,
+      meta: getSymbolCategoryLabel(s.category),
+      tags: s.tags || [],
+    };
+    if (state.excludedIds.has(s.id)) removed.push(entry);
+    else active.push(entry);
+  }
+
+  const totalItems = state.board.nodes.length + state.symbolAtlas.symbols.length;
   dom.statCanonCount.textContent = String(active.length);
   dom.statExcludedCount.textContent = String(removed.length);
-  dom.statTotalCount.textContent = String(state.board.nodes.length);
+  dom.statTotalCount.textContent = String(totalItems);
   dom.removedListCount.textContent = `(${removed.length})`;
   dom.activeListCount.textContent = `(${active.length})`;
 
   dom.canonRemovedList.innerHTML = '';
   if (removed.length === 0) {
-    dom.canonRemovedList.innerHTML = `<div class="canon-empty">Nenhum card removido. Todos os itens estão ativos no Banco Canônico.</div>`;
+    dom.canonRemovedList.innerHTML = `<div class="canon-empty">Nenhum item removido. Todos os cards e símbolos estão ativos no Banco Canônico.</div>`;
   } else {
-    for (const n of removed) {
-      dom.canonRemovedList.appendChild(createCanonListItem(n, true));
+    for (const item of removed) {
+      dom.canonRemovedList.appendChild(createCanonListItem(item, true));
     }
   }
 
   dom.canonActiveList.innerHTML = '';
-  for (const n of active) {
-    dom.canonActiveList.appendChild(createCanonListItem(n, false));
+  for (const item of active) {
+    dom.canonActiveList.appendChild(createCanonListItem(item, false));
   }
 }
 
-function createCanonListItem(node, isExcluded) {
+function createCanonListItem(item, isExcluded) {
   const row = document.createElement('div');
   row.className = 'canon-item';
+  const kindBadge =
+    item.kind === 'symbol'
+      ? '<span class="canon-item-kind kind-symbol">Símbolo</span>'
+      : '<span class="canon-item-kind kind-node">Card</span>';
+
   row.innerHTML = `
     <div class="canon-item-info">
-      <div class="canon-item-title">${escapeHtml(node.title)}</div>
-      <div class="canon-item-meta">${escapeHtml(node.type || 'note')} • ${(node.tags || []).slice(0, 4).map((t) => `#${t}`).join(' ')}</div>
+      <div class="canon-item-title">${kindBadge}${escapeHtml(item.title)}</div>
+      <div class="canon-item-meta">${escapeHtml(item.meta)} • ${(item.tags || []).slice(0, 4).map((t) => `#${t}`).join(' ')}</div>
     </div>
   `;
   const actions = document.createElement('div');
@@ -1384,15 +1476,21 @@ function createCanonListItem(node, isExcluded) {
   const jumpBtn = document.createElement('button');
   jumpBtn.type = 'button';
   jumpBtn.className = 'btn-ghost';
-  jumpBtn.textContent = 'Ir';
+  jumpBtn.textContent = item.kind === 'symbol' ? 'Abrir' : 'Ir';
   jumpBtn.addEventListener('click', () => {
     dom.canonModal.classList.add('hidden');
-    const box = getNodeBox(node.id);
-    if (box) {
-      fitBounds(
-        { minX: box.x - 160, minY: box.y - 120, maxX: box.x + box.w + 160, maxY: box.y + box.h + 120 },
-        true
-      );
+    if (item.kind === 'symbol') {
+      setActiveView('atlas');
+      openSymbolReader(item.id);
+    } else {
+      setActiveView('canvas');
+      const box = getNodeBox(item.id);
+      if (box) {
+        fitBounds(
+          { minX: box.x - 160, minY: box.y - 120, maxX: box.x + box.w + 160, maxY: box.y + box.h + 120 },
+          true
+        );
+      }
     }
   });
 
@@ -1400,7 +1498,7 @@ function createCanonListItem(node, isExcluded) {
   toggleBtn.type = 'button';
   toggleBtn.className = isExcluded ? 'btn-secondary' : 'btn-ghost';
   toggleBtn.textContent = isExcluded ? '↺ Restaurar' : '✕ Remover';
-  toggleBtn.addEventListener('click', () => toggleNodeCanonical(node.id));
+  toggleBtn.addEventListener('click', () => toggleNodeCanonical(item.id));
 
   actions.appendChild(jumpBtn);
   actions.appendChild(toggleBtn);
@@ -1438,11 +1536,694 @@ function openImageLightbox(node) {
 
 function openSvgLightbox(node, svgHtml, seed) {
   dom.lightboxMedia.innerHTML = svgHtml;
-  dom.lightboxTitle.textContent = `${node.title} (SEED: ${seed})`;
+  dom.lightboxTitle.textContent = seed ? `${node.title} (SEED: ${seed})` : node.title;
   dom.lightboxCaption.textContent = node.subtitle || '';
   dom.lightboxBody.innerHTML = formatRichText(node.body || '');
   dom.lightboxSources.innerHTML = '';
   dom.lightboxModal.classList.remove('hidden');
+}
+
+function openFigureLightbox({ src, svgHtml, title, caption, body = '', sources = [] }) {
+  dom.lightboxMedia.innerHTML = '';
+  if (src) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = caption || title || '';
+    img.referrerPolicy = 'no-referrer';
+    dom.lightboxMedia.appendChild(img);
+  } else if (svgHtml) {
+    dom.lightboxMedia.innerHTML = svgHtml;
+  }
+  dom.lightboxTitle.textContent = title || '';
+  dom.lightboxCaption.textContent = caption || '';
+  dom.lightboxBody.innerHTML = formatRichText(body || '');
+  dom.lightboxSources.innerHTML = '';
+  for (const s of sources || []) {
+    const a = document.createElement('a');
+    a.className = 'source-link';
+    a.href = s.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = `↗ ${s.label}`;
+    dom.lightboxSources.appendChild(a);
+  }
+  dom.lightboxModal.classList.remove('hidden');
+}
+
+// ============================================================================
+// Academic Reader Modal ("Leitor de Dossiê Acadêmico")
+// ============================================================================
+
+function syncReaderCanonButton() {
+  if (!state.activeReaderItem || dom.readerModal.classList.contains('hidden')) return;
+  const isExcluded = state.excludedIds.has(state.activeReaderItem.id);
+  updateCanonButtonLabel(dom.readerCanonBtn, isExcluded);
+}
+
+function createReaderFigureEl({ src, caption, symbolKey, glyph, color = '#d4a853', title = '', isPrimary = false }) {
+  const fig = document.createElement('figure');
+  fig.className = isPrimary ? 'reader-primary-figure' : 'reader-inline-figure';
+
+  const renderFallbackSvg = () => {
+    if (symbolKey && SYMBOLS[symbolKey]) {
+      return renderSymbolSVG(symbolKey, { color, size: 118 });
+    }
+    if (glyph) {
+      return `<span class="reader-plate-glyph-fallback" style="color:${color}">${escapeHtml(glyph)}</span>`;
+    }
+    return renderSymbolSVG('philosopher_stone', { color, size: 118 });
+  };
+
+  if (src) {
+    const plate = document.createElement('div');
+    plate.className = 'reader-plate-paper';
+    plate.title = 'Clique para ampliar em alta resolução';
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = caption || title;
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+
+    img.addEventListener('error', () => {
+      plate.className = 'reader-plate-symbol';
+      plate.innerHTML = renderFallbackSvg();
+    });
+
+    plate.appendChild(img);
+    plate.addEventListener('click', () => {
+      if (plate.classList.contains('reader-plate-paper')) {
+        openFigureLightbox({ src, title: title || caption, caption });
+      } else {
+        openFigureLightbox({ svgHtml: renderFallbackSvg(), title: title || caption, caption });
+      }
+    });
+    fig.appendChild(plate);
+  } else {
+    const plate = document.createElement('div');
+    plate.className = 'reader-plate-symbol';
+    plate.title = 'Clique para ampliar o símbolo vetorial';
+    const svgHtml = renderFallbackSvg();
+    plate.innerHTML = svgHtml;
+    plate.addEventListener('click', () => {
+      openFigureLightbox({ svgHtml, title: title || caption, caption });
+    });
+    fig.appendChild(plate);
+  }
+
+  if (caption) {
+    const cap = document.createElement('figcaption');
+    cap.className = 'reader-figure-caption';
+    cap.innerHTML = `<span>${escapeHtml(caption)}</span><span class="reader-figure-zoom-tag">🔍 Ampliar</span>`;
+    fig.appendChild(cap);
+  }
+
+  return fig;
+}
+
+function appendReaderSources(container, sources) {
+  if (!Array.isArray(sources) || sources.length === 0) return;
+  const sec = document.createElement('section');
+  sec.className = 'reader-sources';
+  sec.innerHTML = `<h4 class="reader-block-heading">Referências Bibliográficas &amp; Fontes Primárias</h4>`;
+  const ul = document.createElement('ul');
+  ul.className = 'reader-sources-list';
+  for (const s of sources) {
+    if (!s || !s.url) continue;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = s.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = `↗ ${s.label || s.url}`;
+    li.appendChild(a);
+    ul.appendChild(li);
+  }
+  if (ul.children.length > 0) {
+    sec.appendChild(ul);
+    container.appendChild(sec);
+  }
+}
+
+function openNodeReader(nodeId) {
+  const node = state.nodeMap.get(nodeId);
+  if (!node) return;
+
+  state.activeReaderItem = { kind: 'node', id: node.id };
+
+  const cluster = state.board.clusters.find((c) => c.id === node.clusterId);
+  const clusterColor = cluster?.color || '#d4a853';
+  const typeLabels = {
+    note: 'Pesquisa',
+    image: 'Referência Visual',
+    symbol: 'Símbolo',
+    proposal: 'Gerador Interativo',
+  };
+
+  dom.readerCategoryBadge.textContent = cluster
+    ? `${CLUSTER_TAB_LABELS[cluster.id] || cluster.title} • ${typeLabels[node.type] || 'Pesquisa'}`
+    : typeLabels[node.type] || 'Pesquisa';
+  dom.readerCategoryBadge.style.borderColor = clusterColor;
+  dom.readerCategoryBadge.style.color = clusterColor;
+
+  dom.readerUnicodeBadge.classList.add('hidden');
+  dom.readerUnicodeBadge.textContent = '';
+
+  dom.readerTitle.textContent = node.title;
+  if (node.subtitle) {
+    dom.readerSubtitle.textContent = node.subtitle;
+    dom.readerSubtitle.classList.remove('hidden');
+  } else {
+    dom.readerSubtitle.classList.add('hidden');
+  }
+
+  dom.readerTags.innerHTML = '';
+  for (const t of node.tags || []) {
+    const span = document.createElement('span');
+    span.className = 'reader-tag';
+    span.textContent = `#${t}`;
+    dom.readerTags.appendChild(span);
+  }
+
+  updateCanonButtonLabel(dom.readerCanonBtn, state.excludedIds.has(node.id));
+
+  const content = dom.readerContent;
+  content.innerHTML = '';
+
+  // Primary Figure Plate
+  if (node.type === 'proposal') {
+    const genId = Number(node.generatorId || 1);
+    const seed = state.proposalSeeds.get(node.id) || node.defaultSeed || `OPUS-161${genId}`;
+    const opts = state.proposalOpts.get(node.id) || {};
+    const svgHtml = generateProposalSVG(genId, seed, opts);
+
+    const fig = document.createElement('figure');
+    fig.className = 'reader-primary-figure';
+    const stage = document.createElement('div');
+    stage.className = 'reader-plate-proposal';
+    stage.title = 'Clique para ampliar o círculo vetorial';
+    stage.innerHTML = svgHtml;
+    stage.addEventListener('click', () => openSvgLightbox(node, svgHtml, seed));
+
+    const cap = document.createElement('figcaption');
+    cap.className = 'reader-figure-caption';
+    cap.innerHTML = `<span>Figura Principal — Protótipo vetorial procedural (SEED: ${escapeHtml(seed)})</span><span class="reader-figure-zoom-tag">🔍 Ampliar</span>`;
+    fig.appendChild(stage);
+    fig.appendChild(cap);
+    content.appendChild(fig);
+  } else if (node.image || node.symbolKey) {
+    const capText = node.imageCaption
+      ? `Figura Principal — ${node.imageCaption}`
+      : `Figura Principal — ${node.title}`;
+    content.appendChild(
+      createReaderFigureEl({
+        src: node.image || null,
+        caption: capText,
+        symbolKey: node.symbolKey,
+        color: clusterColor,
+        title: node.title,
+        isPrimary: true,
+      })
+    );
+  }
+
+  const article = state.articles[node.id];
+
+  if (article) {
+    // Academic Abstract
+    if (article.abstract) {
+      const abs = document.createElement('div');
+      abs.className = 'reader-abstract';
+      abs.innerHTML = `<span class="reader-abstract-label">Resumo Acadêmico</span>${inlineFormat(article.abstract)}`;
+      content.appendChild(abs);
+    }
+
+    // Structured Sections
+    let figCounter = 1;
+    for (const secData of article.sections || []) {
+      const sec = document.createElement('section');
+      sec.className = 'reader-section';
+
+      if (secData.heading) {
+        const h3 = document.createElement('h3');
+        h3.textContent = secData.heading;
+        sec.appendChild(h3);
+      }
+
+      for (const p of secData.paragraphs || []) {
+        const pEl = document.createElement('p');
+        pEl.innerHTML = inlineFormat(p);
+        sec.appendChild(pEl);
+      }
+
+      if (Array.isArray(secData.bullets) && secData.bullets.length > 0) {
+        const ul = document.createElement('ul');
+        for (const b of secData.bullets) {
+          const li = document.createElement('li');
+          li.innerHTML = inlineFormat(b);
+          ul.appendChild(li);
+        }
+        sec.appendChild(ul);
+      }
+
+      if (secData.figure && (secData.figure.src || secData.figure.symbolKey)) {
+        const rawCap = secData.figure.caption || `Prancha ilustrativa ${figCounter}`;
+        const formattedCap = /^Fig\./i.test(rawCap) ? rawCap : `Fig. ${figCounter} — ${rawCap}`;
+        figCounter++;
+        sec.appendChild(
+          createReaderFigureEl({
+            src: secData.figure.src || null,
+            caption: formattedCap,
+            symbolKey: secData.figure.symbolKey,
+            color: clusterColor,
+            title: secData.heading || node.title,
+            isPrimary: false,
+          })
+        );
+      }
+
+      content.appendChild(sec);
+    }
+
+    // Generator Notes Callout
+    if (article.generatorNotes) {
+      const callout = document.createElement('aside');
+      callout.className = 'reader-generator-callout';
+      callout.innerHTML = `
+        <h4 class="reader-callout-title">⚙ Aplicação no Gerador de Círculos</h4>
+        ${formatRichText(article.generatorNotes)}
+      `;
+      content.appendChild(callout);
+    }
+
+    // Key Terms Glossary
+    if (Array.isArray(article.keyTerms) && article.keyTerms.length > 0) {
+      const glos = document.createElement('section');
+      glos.className = 'reader-glossary';
+      glos.innerHTML = `<h4 class="reader-block-heading">Glossário &amp; Conceitos-Chave</h4>`;
+      const grid = document.createElement('div');
+      grid.className = 'reader-glossary-grid';
+      for (const kt of article.keyTerms) {
+        const card = document.createElement('div');
+        card.className = 'reader-term-card';
+        card.innerHTML = `
+          <div class="reader-term-name">${escapeHtml(kt.term)}</div>
+          <div class="reader-term-def">${inlineFormat(kt.definition)}</div>
+        `;
+        grid.appendChild(card);
+      }
+      glos.appendChild(grid);
+      content.appendChild(glos);
+    }
+  } else if (node.body) {
+    // Graceful fallback to card body
+    const sec = document.createElement('section');
+    sec.className = 'reader-section';
+    sec.innerHTML = `<h3>Nota de Pesquisa</h3>${formatRichText(node.body)}`;
+    content.appendChild(sec);
+  }
+
+  // Board Connections Footer
+  const relatedEdges = state.board.edges.filter((e) => e.from === node.id || e.to === node.id);
+  if (relatedEdges.length > 0) {
+    const connSec = document.createElement('section');
+    connSec.className = 'reader-connections';
+    connSec.innerHTML = `<h4 class="reader-block-heading">Conexões no Quadro (${relatedEdges.length})</h4>`;
+    const chips = document.createElement('div');
+    chips.className = 'reader-conn-chips';
+
+    for (const edge of relatedEdges) {
+      const isOutgoing = edge.from === node.id;
+      const otherId = isOutgoing ? edge.to : edge.from;
+      const otherNode = state.nodeMap.get(otherId);
+      if (!otherNode) continue;
+
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'reader-conn-chip';
+      chip.innerHTML = `
+        <span class="reader-conn-dir">${isOutgoing ? '→' : '←'}</span>
+        <span>${escapeHtml(otherNode.title)}</span>
+        ${edge.label ? `<span class="reader-conn-edge">${escapeHtml(edge.label)}</span>` : ''}
+      `;
+      chip.addEventListener('click', () => openNodeReader(otherId));
+      chips.appendChild(chip);
+    }
+
+    if (chips.children.length > 0) {
+      connSec.appendChild(chips);
+      content.appendChild(connSec);
+    }
+  }
+
+  // Bibliographic References
+  const combinedSources = [...(node.sources || []), ...(article?.sources || [])];
+  const seenUrls = new Set();
+  const uniqueSources = combinedSources.filter((s) => {
+    if (!s?.url || seenUrls.has(s.url)) return false;
+    seenUrls.add(s.url);
+    return true;
+  });
+  appendReaderSources(content, uniqueSources);
+
+  dom.readerModal.classList.remove('hidden');
+  dom.readerScroll.scrollTop = 0;
+}
+
+function openSymbolReader(symbolId) {
+  const sym = state.symbolMap.get(symbolId);
+  if (!sym) return;
+
+  state.activeReaderItem = { kind: 'symbol', id: sym.id };
+
+  const catObj = getSymbolCategoryObj(sym.category);
+  const catColor = catObj?.color || '#d4a853';
+
+  dom.readerCategoryBadge.textContent = catObj ? catObj.label : 'Atlas dos Símbolos';
+  dom.readerCategoryBadge.style.borderColor = catColor;
+  dom.readerCategoryBadge.style.color = catColor;
+
+  if (sym.unicode || sym.glyph) {
+    dom.readerUnicodeBadge.textContent = [sym.glyph, sym.unicode].filter(Boolean).join(' • ');
+    dom.readerUnicodeBadge.classList.remove('hidden');
+  } else {
+    dom.readerUnicodeBadge.classList.add('hidden');
+  }
+
+  dom.readerTitle.textContent = sym.name;
+  if (sym.origin) {
+    dom.readerSubtitle.textContent = sym.origin;
+    dom.readerSubtitle.classList.remove('hidden');
+  } else {
+    dom.readerSubtitle.classList.add('hidden');
+  }
+
+  dom.readerTags.innerHTML = '';
+  for (const t of sym.tags || []) {
+    const span = document.createElement('span');
+    span.className = 'reader-tag';
+    span.textContent = `#${t}`;
+    dom.readerTags.appendChild(span);
+  }
+
+  updateCanonButtonLabel(dom.readerCanonBtn, state.excludedIds.has(sym.id));
+
+  const content = dom.readerContent;
+  content.innerHTML = '';
+
+  // Primary Symbol Plate
+  content.appendChild(
+    createReaderFigureEl({
+      src: null,
+      caption: `Figura Principal — Glifo canônico: ${sym.name}${sym.unicode ? ` (${sym.unicode})` : ''}`,
+      symbolKey: sym.symbolKey,
+      glyph: sym.glyph,
+      color: catColor,
+      title: sym.name,
+      isPrimary: true,
+    })
+  );
+
+  // Short Meaning / Abstract
+  if (sym.shortMeaning) {
+    const abs = document.createElement('div');
+    abs.className = 'reader-abstract';
+    abs.innerHTML = `<span class="reader-abstract-label">Significado Essencial</span>${inlineFormat(sym.shortMeaning)}`;
+    content.appendChild(abs);
+  }
+
+  // Section 1: Visual Motivation & Geometry
+  if (sym.visualMotivation) {
+    const sec = document.createElement('section');
+    sec.className = 'reader-section';
+    sec.innerHTML = `<h3>1. Motivação Visual &amp; Construção Geométrica</h3>${formatRichText(sym.visualMotivation)}`;
+    content.appendChild(sec);
+  }
+
+  // Section 2: Historical Context & optional historical plate
+  if (sym.historicalContext || sym.image) {
+    const sec = document.createElement('section');
+    sec.className = 'reader-section';
+    sec.innerHTML = `<h3>2. Contexto Histórico &amp; Origem Paleográfica</h3>${formatRichText(sym.historicalContext || '')}`;
+    if (sym.image) {
+      sec.appendChild(
+        createReaderFigureEl({
+          src: sym.image,
+          caption: sym.imageCaption || `Fig. 1 — Registro histórico de ${sym.name}`,
+          symbolKey: sym.symbolKey,
+          glyph: sym.glyph,
+          color: catColor,
+          title: sym.name,
+          isPrimary: false,
+        })
+      );
+    }
+    content.appendChild(sec);
+  }
+
+  // Section 3: Circle Generator Usage
+  if (sym.circleUsage) {
+    const callout = document.createElement('aside');
+    callout.className = 'reader-generator-callout';
+    callout.innerHTML = `
+      <h4 class="reader-callout-title">⚙ Aplicação no Gerador de Círculos</h4>
+      ${formatRichText(sym.circleUsage)}
+    `;
+    content.appendChild(callout);
+  }
+
+  // Sources
+  appendReaderSources(content, sym.sources || []);
+
+  dom.readerModal.classList.remove('hidden');
+  dom.readerScroll.scrollTop = 0;
+}
+
+// ============================================================================
+// Dedicated "Atlas dos Símbolos" View & View Switcher
+// ============================================================================
+
+function getSymbolCategoryObj(catId) {
+  return state.symbolAtlas.categories.find((c) => c.id === catId) || null;
+}
+
+function getSymbolCategoryLabel(catId) {
+  return getSymbolCategoryObj(catId)?.label || catId || 'Símbolo';
+}
+
+function setActiveView(view) {
+  const next = view === 'atlas' ? 'atlas' : 'canvas';
+  state.activeView = next;
+  const isAtlas = next === 'atlas';
+
+  dom.viewBtnCanvas.classList.toggle('is-active', !isAtlas);
+  dom.viewBtnCanvas.setAttribute('aria-selected', String(!isAtlas));
+  dom.viewBtnAtlas.classList.toggle('is-active', isAtlas);
+  dom.viewBtnAtlas.setAttribute('aria-selected', String(isAtlas));
+  dom.railToggleAtlas.classList.toggle('is-active', isAtlas);
+
+  dom.atlasView.classList.toggle('hidden', !isAtlas);
+  dom.clusterNav.classList.toggle('hidden', isAtlas);
+  dom.hudZoom.classList.toggle('hidden', isAtlas);
+  dom.hudHint.classList.toggle('hidden', isAtlas);
+  dom.minimapBox.classList.toggle('hidden', isAtlas);
+
+  if (isAtlas) {
+    if (state.tagDrawerOpen) setTagDrawerOpen(false);
+    renderAtlasCategories();
+    renderAtlasGrid();
+  } else {
+    renderMinimap();
+  }
+}
+
+function symbolMatchesAtlasFilters(sym) {
+  if (state.atlasCategory !== 'all' && sym.category !== state.atlasCategory) {
+    return false;
+  }
+  const q = state.atlasSearchQuery.trim().toLowerCase();
+  if (q) {
+    const haystack = [
+      sym.name,
+      sym.glyph,
+      sym.unicode,
+      sym.origin,
+      sym.shortMeaning,
+      sym.visualMotivation,
+      sym.historicalContext,
+      ...(sym.tags || []),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    if (!haystack.includes(q)) return false;
+  }
+  return true;
+}
+
+function renderAtlasCategories() {
+  if (!dom.atlasCategories) return;
+  dom.atlasCategories.innerHTML = '';
+
+  const counts = new Map();
+  for (const sym of state.symbolAtlas.symbols) {
+    counts.set(sym.category, (counts.get(sym.category) || 0) + 1);
+  }
+
+  const allPill = document.createElement('button');
+  allPill.type = 'button';
+  allPill.className = `atlas-cat-pill ${state.atlasCategory === 'all' ? 'is-active' : ''}`;
+  allPill.innerHTML = `<span>Todos</span><span class="atlas-cat-count">${state.symbolAtlas.symbols.length}</span>`;
+  allPill.addEventListener('click', () => {
+    state.atlasCategory = 'all';
+    renderAtlasCategories();
+    renderAtlasGrid();
+  });
+  dom.atlasCategories.appendChild(allPill);
+
+  for (const cat of state.symbolAtlas.categories) {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = `atlas-cat-pill ${state.atlasCategory === cat.id ? 'is-active' : ''}`;
+    pill.style.setProperty('--cat-color', cat.color || '#d4a853');
+    pill.innerHTML = `
+      <span class="atlas-cat-dot" style="background:${cat.color || '#d4a853'}"></span>
+      <span>${escapeHtml(cat.label)}</span>
+      <span class="atlas-cat-count">${counts.get(cat.id) || 0}</span>
+    `;
+    pill.addEventListener('click', () => {
+      state.atlasCategory = cat.id;
+      renderAtlasCategories();
+      renderAtlasGrid();
+    });
+    dom.atlasCategories.appendChild(pill);
+  }
+}
+
+function renderAtlasGrid() {
+  if (!dom.atlasGrid) return;
+
+  const symbols = state.symbolAtlas.symbols;
+  const totalSymbols = symbols.length;
+  let canonSymbols = 0;
+  for (const s of symbols) {
+    if (!state.excludedIds.has(s.id)) canonSymbols++;
+  }
+
+  if (dom.atlasCanonCounter) {
+    dom.atlasCanonCounter.textContent = `${canonSymbols} / ${totalSymbols}`;
+  }
+  if (dom.railAtlasBadge) {
+    dom.railAtlasBadge.textContent = String(totalSymbols);
+    dom.railAtlasBadge.classList.toggle('hidden', totalSymbols === 0);
+  }
+  if (dom.atlasSearchClear) {
+    dom.atlasSearchClear.classList.toggle('hidden', state.atlasSearchQuery.trim().length === 0);
+  }
+
+  dom.atlasGrid.innerHTML = '';
+
+  const filtered = symbols.filter((sym) => {
+    if (!state.showExcluded && state.excludedIds.has(sym.id)) return false;
+    return symbolMatchesAtlasFilters(sym);
+  });
+
+  if (filtered.length === 0) {
+    dom.atlasGrid.innerHTML = `
+      <div class="atlas-empty">
+        ${totalSymbols === 0
+          ? 'Nenhum símbolo carregado em <code>data/symbols.json</code>.'
+          : 'Nenhum símbolo encontrado para os filtros atuais.'}
+      </div>
+    `;
+    return;
+  }
+
+  for (const sym of filtered) {
+    const catObj = getSymbolCategoryObj(sym.category);
+    const catColor = catObj?.color || '#d4a853';
+    const isExcluded = state.excludedIds.has(sym.id);
+
+    const card = document.createElement('article');
+    card.className = `atlas-card ${isExcluded ? 'is-excluded' : ''}`;
+    card.style.setProperty('--cat-color', catColor);
+
+    // Top row: category pill + canonical toggle
+    const top = document.createElement('div');
+    top.className = 'atlas-card-top';
+    const catSpan = document.createElement('span');
+    catSpan.className = 'atlas-card-cat';
+    catSpan.textContent = catObj ? catObj.label : sym.category || 'Símbolo';
+
+    const canonBtn = document.createElement('button');
+    canonBtn.type = 'button';
+    canonBtn.className = `btn-canon-toggle ${isExcluded ? 'is-excluded' : ''}`;
+    updateCanonButtonLabel(canonBtn, isExcluded);
+    canonBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleNodeCanonical(sym.id);
+    });
+
+    top.appendChild(catSpan);
+    top.appendChild(canonBtn);
+    card.appendChild(top);
+
+    // Emblem stage (SVG if available in SYMBOLS, else crisp Unicode glyph)
+    const emblem = document.createElement('div');
+    emblem.className = 'atlas-card-emblem';
+    if (sym.symbolKey && SYMBOLS[sym.symbolKey]) {
+      emblem.innerHTML = renderSymbolSVG(sym.symbolKey, { color: catColor, size: 74 });
+    } else {
+      emblem.innerHTML = `<span class="atlas-glyph-fallback">${escapeHtml(sym.glyph || '✦')}</span>`;
+    }
+    if (sym.unicode) {
+      const uni = document.createElement('span');
+      uni.className = 'atlas-unicode-chip';
+      uni.textContent = sym.unicode;
+      emblem.appendChild(uni);
+    }
+    card.appendChild(emblem);
+
+    // Body
+    const body = document.createElement('div');
+    body.className = 'atlas-card-body';
+    body.innerHTML = `
+      <h3 class="atlas-card-title">${escapeHtml(sym.name)}</h3>
+      ${sym.origin ? `<div class="atlas-card-origin">${escapeHtml(sym.origin)}</div>` : ''}
+      ${sym.shortMeaning ? `<p class="atlas-card-meaning">${escapeHtml(sym.shortMeaning)}</p>` : ''}
+      ${sym.visualMotivation ? `<p class="atlas-card-motivation">${escapeHtml(sym.visualMotivation)}</p>` : ''}
+    `;
+    card.appendChild(body);
+
+    // Tags
+    if (Array.isArray(sym.tags) && sym.tags.length > 0) {
+      const tagsWrap = document.createElement('div');
+      tagsWrap.className = 'atlas-card-tags';
+      for (const tag of sym.tags.slice(0, 4)) {
+        const tBtn = document.createElement('button');
+        tBtn.type = 'button';
+        tBtn.className = 'card-tag';
+        tBtn.textContent = `#${tag}`;
+        tBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.atlasSearchQuery = tag;
+          dom.atlasSearchInput.value = tag;
+          renderAtlasGrid();
+        });
+        tagsWrap.appendChild(tBtn);
+      }
+      card.appendChild(tagsWrap);
+    }
+
+    // Footer
+    const footer = document.createElement('div');
+    footer.className = 'atlas-card-footer';
+    footer.innerHTML = `<span>📖 Ler dossiê completo</span><span>→</span>`;
+    card.appendChild(footer);
+
+    card.addEventListener('click', () => openSymbolReader(sym.id));
+    dom.atlasGrid.appendChild(card);
+  }
 }
 
 // ============================================================================
@@ -1558,13 +2339,13 @@ function onNodePointerDown(e, node, el, isUserNote = false) {
 
   e.stopPropagation();
   state.draggingNode = { node, el, isUserNote };
+  state.dragMoved = false;
   state.dragStart = {
     mouseX: e.clientX,
     mouseY: e.clientY,
     nodeX: node.x,
     nodeY: node.y,
   };
-  el.classList.add('is-dragging');
   el.setPointerCapture(e.pointerId);
 }
 
@@ -1615,9 +2396,15 @@ function bindEvents() {
       return;
     }
 
-    // Dragging a card or user note
+    // Dragging a card or user note (only engage drag after 5px threshold so clean clicks open Reader Modal)
     if (state.draggingNode) {
       const { node, el, isUserNote } = state.draggingNode;
+      const dist = Math.hypot(e.clientX - state.dragStart.mouseX, e.clientY - state.dragStart.mouseY);
+      if (!state.dragMoved && dist < 5) return;
+      if (!state.dragMoved) {
+        state.dragMoved = true;
+        el.classList.add('is-dragging');
+      }
       const dx = (e.clientX - state.dragStart.mouseX) / state.cam.scale;
       const dy = (e.clientY - state.dragStart.mouseY) / state.cam.scale;
       node.x = Math.round(state.dragStart.nodeX + dx);
@@ -1642,14 +2429,23 @@ function bindEvents() {
 
     if (state.draggingNode) {
       const { node, el, isUserNote } = state.draggingNode;
+      const wasMoved = state.dragMoved;
       el.classList.remove('is-dragging');
-      if (isUserNote) {
-        saveUserNotesState();
-      } else {
-        state.customPositions[node.id] = { x: node.x, y: node.y };
-        savePositionsState();
+      if (wasMoved) {
+        if (isUserNote) {
+          saveUserNotesState();
+        } else {
+          state.customPositions[node.id] = { x: node.x, y: node.y };
+          savePositionsState();
+        }
+      } else if (!isUserNote) {
+        const selectedText = window.getSelection ? window.getSelection().toString().trim() : '';
+        if (!selectedText) {
+          openNodeReader(node.id);
+        }
       }
       state.draggingNode = null;
+      state.dragMoved = false;
     }
 
     if (state.isPanning) {
@@ -1681,15 +2477,25 @@ function bindEvents() {
     }
     if (e.key === '/' && !typing) {
       e.preventDefault();
-      dom.searchInput.focus();
+      if (state.activeView === 'atlas') {
+        dom.atlasSearchInput.focus();
+      } else {
+        dom.searchInput.focus();
+      }
     }
     if (e.key === 'Escape') {
-      dom.canonModal.classList.add('hidden');
-      dom.lightboxModal.classList.add('hidden');
-      if (state.tagDrawerOpen) setTagDrawerOpen(false);
+      if (!dom.lightboxModal.classList.contains('hidden')) {
+        dom.lightboxModal.classList.add('hidden');
+      } else if (!dom.readerModal.classList.contains('hidden')) {
+        dom.readerModal.classList.add('hidden');
+      } else if (!dom.canonModal.classList.contains('hidden')) {
+        dom.canonModal.classList.add('hidden');
+      } else if (state.tagDrawerOpen) {
+        setTagDrawerOpen(false);
+      }
       if (typing) document.activeElement.blur();
     }
-    if (e.key === '0' && !typing) {
+    if (e.key === '0' && !typing && state.activeView === 'canvas') {
       fitBounds(getWorldBounds(), true);
     }
   });
@@ -1701,13 +2507,44 @@ function bindEvents() {
     }
   });
 
-  // Topbar breadcrumb fit-all
-  dom.brandFitAll.addEventListener('click', () => fitBounds(getWorldBounds(), true));
+  // Topbar breadcrumb fit-all & View Switcher
+  dom.brandFitAll.addEventListener('click', () => {
+    if (state.activeView !== 'canvas') setActiveView('canvas');
+    fitBounds(getWorldBounds(), true);
+  });
+
+  dom.viewBtnCanvas.addEventListener('click', () => setActiveView('canvas'));
+  dom.viewBtnAtlas.addEventListener('click', () => setActiveView('atlas'));
+
+  dom.railToggleAtlas.addEventListener('click', () => {
+    setActiveView(state.activeView === 'atlas' ? 'canvas' : 'atlas');
+  });
+
+  // Atlas search input
+  dom.atlasSearchInput.addEventListener('input', () => {
+    state.atlasSearchQuery = dom.atlasSearchInput.value;
+    renderAtlasGrid();
+  });
+  dom.atlasSearchClear.addEventListener('click', () => {
+    dom.atlasSearchInput.value = '';
+    state.atlasSearchQuery = '';
+    renderAtlasGrid();
+  });
+
+  // Academic Reader Modal canonical toggle
+  dom.readerCanonBtn.addEventListener('click', () => {
+    if (!state.activeReaderItem) return;
+    toggleNodeCanonical(state.activeReaderItem.id);
+  });
 
   // Left vertical Milanote rail actions
-  dom.railAddNote.addEventListener('click', () => addUserNoteAtViewportCenter());
+  dom.railAddNote.addEventListener('click', () => {
+    if (state.activeView !== 'canvas') setActiveView('canvas');
+    addUserNoteAtViewportCenter();
+  });
 
   dom.railToggleTags.addEventListener('click', () => {
+    if (state.activeView !== 'canvas') setActiveView('canvas');
     setTagDrawerOpen(!state.tagDrawerOpen);
   });
 
@@ -1757,8 +2594,12 @@ function bindEvents() {
     const wy = (c.y - state.cam.y) / state.cam.scale;
     animateCameraTo(c.x - wx, c.y - wy, 1);
   });
-  dom.fitAll.addEventListener('click', () => fitBounds(getWorldBounds(), true));
+  dom.fitAll.addEventListener('click', () => {
+    if (state.activeView !== 'canvas') setActiveView('canvas');
+    fitBounds(getWorldBounds(), true);
+  });
   dom.resetLayout.addEventListener('click', () => {
+    if (state.activeView !== 'canvas') setActiveView('canvas');
     localStorage.removeItem(STORAGE_POSITIONS_KEY);
     state.customPositions = {};
     reflowClusterLayouts();
@@ -1830,7 +2671,7 @@ function bindEvents() {
     });
   });
 
-  [dom.canonModal, dom.lightboxModal].forEach((backdrop) => {
+  [dom.canonModal, dom.readerModal, dom.lightboxModal].forEach((backdrop) => {
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) backdrop.classList.add('hidden');
     });
@@ -1855,11 +2696,47 @@ function bindEvents() {
 // Bootstrap
 // ============================================================================
 
+async function loadArticles() {
+  try {
+    const res = await fetch('./data/articles.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && typeof data === 'object') {
+      state.articles = data;
+    }
+  } catch {
+    // Graceful fallback: cards still render their own body/image/sources in Reader Modal
+    state.articles = {};
+  }
+}
+
+async function loadSymbolAtlas() {
+  try {
+    const res = await fetch('./data/symbols.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const categories = Array.isArray(data?.categories) ? data.categories : [];
+    const symbols = Array.isArray(data?.symbols) ? data.symbols : [];
+    state.symbolAtlas = { categories, symbols };
+    state.symbolMap.clear();
+    for (const s of symbols) {
+      if (s && s.id) state.symbolMap.set(s.id, s);
+    }
+  } catch {
+    state.symbolAtlas = { categories: [], symbols: [] };
+    state.symbolMap.clear();
+  }
+}
+
 async function loadBoard(initialFit = true) {
   try {
-    const res = await fetch('./data/board.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const [boardRes] = await Promise.all([
+      fetch('./data/board.json', { cache: 'no-store' }),
+      loadArticles(),
+      loadSymbolAtlas(),
+    ]);
+    if (!boardRes.ok) throw new Error(`HTTP ${boardRes.status}`);
+    const data = await boardRes.json();
     const clusters = Array.isArray(data.clusters) ? data.clusters : [];
     const nodes = Array.isArray(data.nodes) ? data.nodes : [];
     const edges = Array.isArray(data.edges) ? data.edges : [];
@@ -1886,6 +2763,7 @@ async function loadBoard(initialFit = true) {
   renderClusters();
   renderNodes();
   renderTagDrawerList();
+  renderAtlasCategories();
   applyFiltersAndCanonicalUI();
 
   // Wait one frame for card heights to settle, then reflow columns, draw edges & fit

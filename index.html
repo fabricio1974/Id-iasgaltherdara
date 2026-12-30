@@ -25,6 +25,25 @@
         <span class="breadcrumb-sep" aria-hidden="true">/</span>
         <span class="breadcrumb-current">Círculos de Transmutação</span>
       </button>
+      <div class="view-switcher" role="tablist" aria-label="Alternar visualização">
+        <button class="view-switch-btn is-active" id="view-btn-canvas" type="button" role="tab" aria-selected="true" title="Visualizar Quadro Infinito (Milanote)">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Quadro Infinito</span>
+        </button>
+        <button class="view-switch-btn" id="view-btn-atlas" type="button" role="tab" aria-selected="false" title="Abrir Atlas Individual de Símbolos">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="12,5 17.5,15.5 6.5,15.5" />
+            <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+          </svg>
+          <span>Atlas dos Símbolos</span>
+        </button>
+      </div>
     </div>
 
     <nav class="topbar-clusters" id="cluster-nav" aria-label="Atalhos de clusters"></nav>
@@ -55,6 +74,18 @@
 
   <!-- Authentic Milanote Left Vertical Tool Rail (64px) -->
   <aside class="milanote-rail" id="milanote-rail" aria-label="Ferramentas do quadro">
+    <button class="rail-btn" id="rail-toggle-atlas" type="button" title="Alternar entre Quadro Infinito e Atlas dos Símbolos">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <polygon points="12,5.2 17.6,15.2 6.4,15.2" />
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+      </svg>
+      <span>Atlas</span>
+      <span class="rail-badge rail-badge-gold hidden" id="rail-atlas-badge">0</span>
+    </button>
+
+    <div class="rail-divider" role="separator"></div>
+
     <button class="rail-btn" id="rail-add-note" type="button" title="Criar nova nota livre no centro da tela">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
@@ -172,15 +203,57 @@
   </main>
 
   <!-- Bottom-Left Zoom Controls (shifted cleanly right of the 64px rail) -->
-  <div class="hud-zoom" aria-label="Controles de visualização">
+  <div class="hud-zoom" id="hud-zoom" aria-label="Controles de visualização">
     <button id="zoom-out" type="button" title="Diminuir zoom (-)" aria-label="Diminuir zoom">−</button>
     <button id="zoom-reset" type="button" class="zoom-readout" title="Resetar para 100%">100%</button>
     <button id="zoom-in" type="button" title="Aumentar zoom (+)" aria-label="Aumentar zoom">+</button>
   </div>
 
-  <div class="hud-hint">
-    Arraste o fundo ou <kbd>Espaço</kbd>+arraste para mover • <kbd>Scroll</kbd> para zoom • Arraste qualquer card
+  <div class="hud-hint" id="hud-hint">
+    Arraste o fundo ou <kbd>Espaço</kbd>+arraste para mover • <kbd>Scroll</kbd> para zoom • Clique em qualquer card para ler o dossiê
   </div>
+
+  <!-- Dedicated Atlas dos Símbolos View -->
+  <section class="atlas-view hidden" id="atlas-view" aria-label="Atlas Individual de Símbolos Arcanos e Mitológicos">
+    <div class="atlas-inner">
+      <header class="atlas-header">
+        <div class="atlas-header-top">
+          <div class="atlas-title-group">
+            <span class="atlas-eyebrow">OPUS MAGNUM • CATÁLOGO PALEOGRÁFICO &amp; GEOMÉTRICO</span>
+            <h1 class="atlas-title">Atlas Individual de Símbolos Arcanos &amp; Mitológicos</h1>
+            <p class="atlas-subtitle">
+              Cada glifo documentado com motivação geométrica, origem histórica em manuscritos e regras de composição para o gerador de círculos. Clique em qualquer símbolo para abrir o dossiê completo.
+            </p>
+          </div>
+          <div class="atlas-stats-pill" id="atlas-stats-pill">
+            <span class="canon-dot"></span>
+            <strong id="atlas-canon-counter">0 / 0</strong>
+            <span>canônicos</span>
+          </div>
+        </div>
+
+        <div class="atlas-toolbar">
+          <div class="atlas-search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+            <input
+              type="text"
+              id="atlas-search-input"
+              placeholder="Buscar símbolo por nome, glifo, origem, significado ou tag..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="atlas-search-clear" class="icon-btn hidden" type="button" title="Limpar busca" aria-label="Limpar busca">✕</button>
+          </div>
+          <div class="atlas-categories" id="atlas-categories" role="tablist" aria-label="Filtrar por categoria"></div>
+        </div>
+      </header>
+
+      <div class="atlas-grid" id="atlas-grid"></div>
+    </div>
+  </section>
 
   <!-- Bottom-Right Minimap -->
   <div class="minimap-box" id="minimap-box" title="Clique ou arraste para navegar pelo quadro">
@@ -213,7 +286,7 @@
         </div>
         <div class="stat-box stat-total">
           <strong id="stat-total-count">0</strong>
-          <span>Total no Quadro</span>
+          <span>Total (Quadro + Atlas)</span>
         </div>
       </div>
 
@@ -234,6 +307,31 @@
         </section>
       </div>
     </div>
+  </div>
+
+  <!-- Academic Reader Modal ("Leitor de Dossiê Acadêmico") -->
+  <div class="modal-backdrop hidden" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <article class="modal-panel reader-panel">
+      <header class="reader-header">
+        <div class="reader-header-main">
+          <div class="reader-meta-row">
+            <span class="reader-category-badge" id="reader-category-badge">Pesquisa</span>
+            <span class="reader-unicode-badge hidden" id="reader-unicode-badge"></span>
+          </div>
+          <h2 class="reader-title" id="reader-title"></h2>
+          <p class="reader-subtitle hidden" id="reader-subtitle"></p>
+          <div class="reader-tags" id="reader-tags"></div>
+        </div>
+        <div class="reader-header-actions">
+          <button class="btn-canon-toggle reader-canon-btn" id="reader-canon-btn" type="button"></button>
+          <button class="modal-close" type="button" data-close="reader-modal" aria-label="Fechar dossiê">✕</button>
+        </div>
+      </header>
+
+      <div class="reader-scroll" id="reader-scroll">
+        <div class="reader-content" id="reader-content"></div>
+      </div>
+    </article>
   </div>
 
   <!-- Image / SVG Lightbox Modal -->

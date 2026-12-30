@@ -1,0 +1,1141 @@
+{
+  "categories": [
+    {
+      "id": "metais",
+      "label": "7 Metais Planetários",
+      "color": "#d4a853"
+    },
+    {
+      "id": "elementos",
+      "label": "4 Elementos",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "tria-prima",
+      "label": "Tria Prima & Substâncias",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "emblemas",
+      "label": "Emblemas & Operações",
+      "color": "#34d399"
+    },
+    {
+      "id": "mitologias",
+      "label": "Mitologias & Geometria",
+      "color": "#a855f7"
+    },
+    {
+      "id": "runas",
+      "label": "Runas & Tradições Arcaicas",
+      "color": "#f43f5e"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "sym-ind-sol",
+      "name": "Sol / Ouro",
+      "latinName": "Aurum / Sol",
+      "glyph": "☉",
+      "unicode": "U+2609",
+      "symbolKey": "sol",
+      "category": "metais",
+      "origin": "Egito Antigo & Papiros Greco-Egípcios (sécs. I–IV d.C.)",
+      "shortMeaning": "Perfeição solar, incorruptibilidade metálica do ouro e centelha divina criadora no centro do cosmos.",
+      "visualMotivation": "O glifo do Sol/Ouro (☉), conhecido na geometria clássica como *circumponto*, combina as duas primitivas gráficas mais absolutas da matemática euclidiana: o círculo perfeito sem início nem fim e o ponto central adimensional. Na paleografia greco-egípcia tardia, o signo deriva tanto do hieróglifo egípcio do disco solar (*Rá*, 𓇳) quanto dos diagramas astronômicos helenísticos em que um círculo com um raio ou ponto central indicava o astro irradiando luz em todas as direções simultaneamente.\n\nDo ponto de vista simbólico-geométrico, a circunferência externa representa a totalidade manifesta, a incorruptibilidade do ouro (único metal conhecido na Antiguidade que não oxida nem escurece ao fogo) e a eternidade cíclica. O ponto central — o *primum mobile* ou semente ígnea — simboliza a unidade indivisível de onde emana toda a circunferência, traduzindo visualmente a definição hermética de Deus como uma esfera cujo centro está em toda parte.",
+      "historicalContext": "Nos papiros alquímicos greco-egípcios dos séculos III e IV d.C. (como os Papiros de Leiden e Estocolmo e as cópias preservadas no *Codex Marcianus gr. 299*), o ouro (*chrysos*) já era sistematicamente pareado ao Sol na doutrina das correspondências simpáticas entre os sete planetas clássicos e os sete metais. Zósimo de Panópolis e os comentaristas alexandrinos interpretavam a fabricação do ouro (*chrysopoeia*) não apenas como metalurgia, mas como a maturação acelerada de um metal imperfeito até o estado solar.\n\nDurante o Renascimento, autores como Paracelso, John Dee (*Monas Hieroglyphica*, 1564) e Michael Maier consolidaram o circumponto como núcleo gráfico de quase todos os outros símbolos planetários e metálicos. Mesmo na transição para a química moderna — nas tabelas de afinidade de Étienne François Geoffroy (1718) e Torbern Bergman (1775) e nos manuscritos de Isaac Newton —, o símbolo ☉ permaneceu como notação técnica padrão para o ouro até ser substituído por 'Au' por Berzelius no século XIX.",
+      "circleUsage": "No Gerador de Círculos de Transmutação, o símbolo do Sol/Ouro funciona como âncora gravitacional absoluta: deve ocupar preferencialmente o núcleo exato do diagrama ou o topo superior (12 horas) de um eixo vertical polarizado em oposição direta à Lua (6 horas). Por ter silhueta limpa e simetria radial infinita, suporta traços mais espessos e brilhos dourados sem poluir o centro, servindo de contrapeso sereno a anéis externos carregados de tipografia latina ou runas angulares.",
+      "tags": [
+        "metais-planetarios",
+        "sol",
+        "ouro",
+        "simbolos",
+        "circumponto",
+        "chrysopoeia"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-luna",
+      "name": "Lua / Prata",
+      "latinName": "Argentum / Luna",
+      "glyph": "☽",
+      "unicode": "U+263D",
+      "symbolKey": "luna",
+      "category": "metais",
+      "origin": "Mesopotâmia, Egito & Manuscritos Gregos (sécs. II–IV d.C.)",
+      "shortMeaning": "Receptividade, reflexo da luz solar, pureza da prata e a fase branca (Albedo) da Grande Obra.",
+      "visualMotivation": "O crescente lunar (☽ ou ☾) é um dos sinais mais antigos da iconografia humana, derivado diretamente da observação empírica da fase crescente da Lua no céu noturno. Na gramática geométrica da alquimia renascentista, o crescente não é tratado como uma figura isolada, mas como um semicírculo — metade aberta do disco solar (☉) — funcionando como um cálice lateral pronto para receber, refletir e modular a luz que vem de fora.\n\nEssa forma de foice curva introduz uma direcionalidade imediata que o círculo solar não possui: ela aponta para a esquerda ou para a direita, criando tensão concava/convexa. Por isso, na teoria dos símbolos composta por John Dee e pelos tratados herméticos, o arco lunar representa a Alma (*Anima*), a umidade, a prata maleável e o princípio feminino receptivo que precisa se unir ao Sol para gerar a *Coniunctio*.",
+      "historicalContext": "A associação entre a Lua e a prata (*argyros*, *argentum*) remonta à Antiguidade mesopotâmica e egípcia, motivada pelo brilho branco-azulado frio do metal polido e por sua natureza mais maleável e reativa do que o ouro. Na alquimia greco-egípcia, a arte de produzir ou imitar prata era chamada *argyropoeia* — irmã complementar da *chrysopoeia* — e ocupava um estágio intermediário crucial no *Magnum Opus*, correspondendo à fase de purificação branca chamada *Albedo*.\n\nNos tratados iluminados medievais e barrocos como o *Rosarium Philosophorum* (1550) e o *Splendor Solis* (1582), a Rainha Branca (Lua/Prata) e o Rei Vermelho (Sol/Ouro) protagonizam as bodas químicas que originam o *Rebis* andrógino. Na química dos séculos XVII e XVIII, o glifo ☽ designava tanto a prata metálica quanto seus compostos, como o nitrato de prata (*lapis infernalis* ou 'cristais da Lua'), preservado até hoje no termo médico 'lunar caustic'.",
+      "circleUsage": "Use o crescente lunar como contrapeso binário ao Sol (eixo Norte-Sul ou Leste-Oeste) ou em pares espelhados abraçando um núcleo central como parênteses celestes. Para quebrar elegantemente a simetria radial — técnica célebre no Círculo de Clow (*Cardcaptor Sakura*) e nos astrolábios persas —, desloque um crescente de grande escala para fora do eixo central, criando um fluxo visual assimétrico em arco.",
+      "tags": [
+        "metais-planetarios",
+        "lua",
+        "prata",
+        "albedo",
+        "simbolos",
+        "coniunctio"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-mercurius",
+      "name": "Mercúrio / Azougue",
+      "latinName": "Hydrargyrum / Mercurius",
+      "glyph": "☿",
+      "unicode": "U+263F",
+      "symbolKey": "mercurius",
+      "category": "metais",
+      "origin": "Grécia Helenística & Alquimia Árabe-Latina (sécs. II–XVI)",
+      "shortMeaning": "O glifo síntese que une Espírito, Alma e Matéria; volatilidade, fluidez e mediação universal.",
+      "visualMotivation": "Mercúrio (☿) é o único dos sete símbolos planetários clássicos que sintetiza simultaneamente os três blocos gráficos primordiais da simbologia alquímica: o **crescente lunar** no topo (Alma/receptividade), o **círculo solar** no centro (Espírito/perfeição) e a **cruz equilátera** na base (Matéria/os quatro elementos). Paleograficamente, sua origem remonta a uma estilização abreviada do **caduceu** (o bastão alado com duas serpentes entrelaçadas de Hermes), que nos papiros astronômicos gregos de Oxirrinco era desenhado como um círculo encimado por dois chifres curvos e sustentado por uma haste vertical.\n\nNo final da Idade Média e no Renascimento, o traço horizontal da cruz foi acrescentado à haste inferior — provavelmente por simetria com Vênus (♀) e por influência teológico-hermética — transformando o glifo em um diagrama completo do ser humano e da transmutação: a matéria embaixo, a centelha divina no centro e a antena lunar no topo captando influências celestes.",
+      "historicalContext": "O mercúrio metálico (*hydrargyrum*, 'prata líquida', ou *azougue*, do árabe *az-zāwūq*) fascinava filósofos naturais por ser o único metal líquido à temperatura ambiente, capaz de dissolver ouro e prata em amálgamas e evaporar-se ao calor. No século VIII–IX, o *Corpus Jabirianum* (Geber) formulou a teoria **Enxofre–Mercúrio**, segundo a qual todos os metais da Terra nasciam da combinação subterrânea de um princípio ígneo/seco (Enxofre) e um princípio úmido/volátil (Mercúrio).\n\nNo século XVI, Paracelso elevou o Mercúrio a um dos três pilares da *Tria Prima* (ao lado do Enxofre e do Sal), identificando-o ao *Spiritus* que liga o corpo fixo à alma inflamável. Já John Dee demonstrou na *Monas Hieroglyphica* (1564) que o glifo de Mercúrio era a chave-mestra geométrica da qual todos os outros planetas podiam ser derivados por rotação e recomposição.",
+      "circleUsage": "Por possuir simetria bilateral estrita no eixo vertical e reunir curva, círculo e cruz, Mercúrio atua como o 'catalisador' visual perfeito em anéis intermediários que conectam o núcleo solar à borda material do círculo. Funciona excepcionalmente bem em medalhões de tríade (junto a Enxofre e Sal) ou no ponto de cruzamento onde dois círculos secundários se tangenciam.",
+      "tags": [
+        "metais-planetarios",
+        "mercurius",
+        "tria-prima",
+        "azougue",
+        "hermes",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Paracelsus",
+          "url": "https://www.sciencehistory.org/education/scientific-biographies/paracelsus/"
+        },
+        {
+          "label": "Esoteric Archives — Monas Hieroglyphica (John Dee)",
+          "url": "https://www.esotericarchives.com/dee/monad.htm"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-venus",
+      "name": "Vênus / Cobre",
+      "latinName": "Cuprum / Venus",
+      "glyph": "♀",
+      "unicode": "U+2640",
+      "symbolKey": "venus",
+      "category": "metais",
+      "origin": "Papiros Astronômicos Gregos & Chipre Clássico (sécs. II–XVI)",
+      "shortMeaning": "Atração harmônica, beleza, cobre polido (espelho de Afrodite) e triunfo do espírito sobre a matéria.",
+      "visualMotivation": "O glifo de Vênus/Cobre (♀) é formado por um círculo solar repousando diretamente sobre uma cruz equilátera — a imagem gráfica exata do espírito perfeito pairando acima da matéria dos quatro elementos. A leitura iconográfica tradicional identifica o símbolo ao **espelho de mão de cobre polido** da deusa Afrodite/Vênus, refletindo a beleza e a atração magnética entre substâncias afins.\n\nEstudos paleográficos modernos em papiros astronômicos gregos (como os de Oxirrinco), porém, mostram que a forma original derivou de uma abreviatura da letra grega **Phi (Φ)** — inicial de *Phosphoros* ('Portador da Luz', o nome grego do planeta Vênus como estrela da manhã). Apenas no século XVI a haste inferior de Φ recebeu a barra transversal horizontal, padronizando a cruz na base e consolidando a semelhança visual com o *Ankh* egípcio (☥).",
+      "historicalContext": "O cobre recebeu seu nome latino (*cuprum*, de *aes Cyprium*, 'metal de Chipre') precisamente da ilha de Chipre, o maior centro de mineração de cobre do Mediterrâneo antigo e, simultaneamente, o berço mitológico do culto a Afrodite. Na metalurgia e na *chymistry* antiga, o cobre era célebre por sua ductilidade, por sua cor avermelhada quente e pela facilidade com que se ligava a outros metais (formando bronze com estanho e latão com zinco) ou gerava sais de cores vibrantes como o verde-azulado do verdete e do vitríolo de cobre.\n\nNa alquimia simbólica e na iatroquímica, Vênus representava a força de atração e coesão (*amor* empédocliano) que suavizava a aspereza do ferro de Marte. Em 1751, o naturalista sueco Carl Linnaeus adotou o glifo alquímico ♀ para designar o sexo feminino na botânica e na biologia, garantindo-lhe sobrevida universal na ciência moderna.",
+      "circleUsage": "Em círculos de transmutação, Vênus é o par dialético ideal de Marte (♂): coloque-os em polos opostos (Leste–Oeste ou em dois vértices simétricos de um hexagrama) para representar equilíbrio entre coesão e ruptura. Seu eixo vertical forte ajuda a ancorar medalhões laterais sem competir visualmente com a densidade de um núcleo central complexo.",
+      "tags": [
+        "metais-planetarios",
+        "venus",
+        "cobre",
+        "simbolos",
+        "paleografia"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-mars",
+      "name": "Marte / Ferro",
+      "latinName": "Ferrum / Mars",
+      "glyph": "♂",
+      "unicode": "U+2642",
+      "symbolKey": "mars",
+      "category": "metais",
+      "origin": "Papiros Greco-Egípcios & Império Bizantino (sécs. II–XII)",
+      "shortMeaning": "Impulso cinético, corte, calor marcial, dureza do ferro e energia projetada para fora.",
+      "visualMotivation": "O símbolo de Marte/Ferro (♂) rompe deliberadamente a quietude estática do círculo ao projetar uma **seta diagonal a 45°** saindo da circunferência para cima e para a direita. Na leitura emblemática clássica, trata-se do **escudo redondo e da lança** do deus da guerra Ares/Marte — uma tradução visual imediata de força ativa, penetração, calor e movimento vetorial.\n\nDo ponto de vista paleográfico, historiadores da astronomia (como Alexander Jones) rastrearam o glifo até uma abreviatura grega de *Thouros* (Θοῦρος, 'o Impetuoso', epíteto grego do planeta Marte): a letra **Theta (Θ)** combinada ao **Rho (Ρ)** ou uma lança estilizada emergindo do círculo nos manuscritos bizantinos do século XI–XII. Diferentemente de Vênus (♀), cuja cruz ancora a energia para baixo, a seta diagonal de Marte quebra a simetria ortogonal e injeta dinamismo cinético na composição.",
+      "historicalContext": "A ligação entre Marte e o ferro (*ferrum*) era evidente para os antigos: o planeta brilha com tom vermelho-ferrugem no céu noturno, e o ferro — forjado em fogo intenso e temperado em água — era o metal das espadas, armaduras, arados e da cor avermelhada do sangue (rico em hemoglobina/ferro). Na prática laboratorial da *chymistry*, o ferro ocupava papel central nos experimentos de Isaac Newton e George Starkey com o *Régulo Marcial de Antimônio*, no qual ferro e estibnita eram fundidos em cadinho produzindo uma bela estrutura cristalina em forma de estrela.\n\nNas tabelas químicas do século XVIII (Geoffroy, Bergman), o símbolo ♂ identificava tanto o ferro quanto seus compostos medicinais ('tônica marcial', vitríolo de ferro). Assim como Vênus, foi popularizado por Carl Linnaeus no século XVIII para designar o sexo masculino na história natural.",
+      "circleUsage": "Por ser inerentemente diagonal e vetorial, Marte é excelente para círculos de combate, ignição ou quebra de simetria (Proposta 2). Alinhe a ponta da seta de ♂ tangente ao anel externo ou apontando para um satélite externo (como no Triângulo da Arte da *Goetia*) para sugerir disparo direcional de energia.",
+      "tags": [
+        "metais-planetarios",
+        "marte",
+        "ferro",
+        "simbolos",
+        "assimetria",
+        "cinetica"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Indiana University — The Chymistry of Isaac Newton",
+          "url": "https://webapp1.dlib.indiana.edu/newton/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-jupiter",
+      "name": "Júpiter / Estanho",
+      "latinName": "Stannum / Iuppiter",
+      "glyph": "♃",
+      "unicode": "U+2643",
+      "symbolKey": "jupiter",
+      "category": "metais",
+      "origin": "Manuscritos Astronômicos Greco-Bizantinos (sécs. IV–XV)",
+      "shortMeaning": "Expansão, soberania, maleabilidade sonora do estanho e elevação da alma sobre a matéria.",
+      "visualMotivation": "Visualmente semelhante a um algarismo '4' caligráfico, o glifo de Júpiter/Estanho (♃) nasceu de uma **abreviatura paleográfica grega da letra Zeta (Ζ)** — inicial de *Zeus* — cortada por um traço de abreviação diagonal ou vertical que, ao longo de séculos de cópia manuscrita bizantina e latina, fundiu-se em uma curva superior acoplada a uma cruz inferior.\n\nNa hermenêutica geométrica renascentista (que reinterpreta os signos paleográficos como fórmulas filosóficas), o símbolo ♃ é lido como o **crescente da Alma elevado acima e à esquerda da cruz da Matéria**. Essa configuração o torna o inverso estrutural exato de Saturno (♄): enquanto Saturno subjuga o crescente sob o peso da cruz, Júpiter liberta e expande o arco lunar acima do plano material, sugerindo generosidade, crescimento e autoridade.",
+      "historicalContext": "O estanho (*stannum*, grego *kassiteros*) foi associado a Júpiter (e, na tradição grega mais antiga, brevemente ao eletro) por seu brilho prateado caloroso, seu ponto de fusão acessível e o célebre 'grito do estanho' (o estalo acústico emitido quando uma barra pura é dobrada, devido à maclação cristalina). Essencial desde a Idade do Bronze para endurecer o cobre, o estanho era visto pelos alquimistas como um metal 'intermediário' nobre, muito próximo da prata e fácil de fundir.\n\nNa magia talismânica renascentista (como na *Clavicula Salomonis* e em Heinrich Cornelius Agrippa), os pentáculos de Júpiter eram gravados em placas de estanho puro para atrair prosperidade, justiça e expansão intelectual, frequentemente acompanhados pelo quadrado mágico 4×4 (cuja soma de cada linha é 34 e o total é 136).",
+      "circleUsage": "Júpiter possui uma silhueta assimétrica elegante e levemente aberta à esquerda, ideal para compor anéis de 7 planetas (como no heptagrama do *Azoth* / *V.I.T.R.I.O.L.*) ou para equilibrar visualmente o glifo de Saturno (♄) em lados opostos de um eixo diagonal. Em círculos com quadrados mágicos centrais (estilo Pentáculos de Salomão), funciona como assinatura-chefe de grades 4×4.",
+      "tags": [
+        "metais-planetarios",
+        "jupiter",
+        "estanho",
+        "paleografia",
+        "zeus",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Esoteric Archives — The Key of Solomon",
+          "url": "https://www.esotericarchives.com/solomon/ksol.htm"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-saturn",
+      "name": "Saturno / Chumbo",
+      "latinName": "Plumbum / Saturnus",
+      "glyph": "♄",
+      "unicode": "U+2644",
+      "symbolKey": "saturn",
+      "category": "metais",
+      "origin": "Manuscritos Greco-Bizantinos (sécs. IV–XV)",
+      "shortMeaning": "Gravidade, tempo, limites, densidade do chumbo e a matéria-prima sombria da Nigredo.",
+      "visualMotivation": "O símbolo de Saturno/Chumbo (♄) — frequentemente comparado à **foice de Cronos/Saturno** — tem origem paleográfica documentada na ligadura cursiva grega das letras **Kappa e Rho (κρ)**, iniciais de *Kronos* (Κρόνος), cortada por um traço horizontal de abreviação nos manuscritos astronômicos da Antiguidade Tardia.\n\nNa leitura geométrico-alquímica renascentista, ♄ é o espelho invertido de Júpiter (♃): aqui, a **cruz pesada da Matéria domina o topo**, enquanto o **crescente da Alma pende para baixo**, comprimido pela gravidade e pelo tempo. Essa silhueta vertical descendente, com gancho inferior em espiral contida, comunica imediatamente peso, restrição, silêncio e maturação lenta nas profundezas da terra.",
+      "historicalContext": "O chumbo (*plumbum*) — metal mais denso, escuro, macio e de aparência mais 'melancólica' dentre os sete metais clássicos — correspondia a Saturno, o planeta mais lento e distante conhecido antes da invenção do telescópio (cuja órbita leva quase 30 anos). Por sua aparente imperfeição, o chumbo tornou-se o ponto de partida simbólico por excelência da transmutação ('transformar chumbo em ouro') e o emblema da fase inicial de putrefação e dissolução (*Nigredo*).\n\nCuriosamente, na prática química real, o chumbo era indispensável no processo de **copelação** — técnica metalúrgica usada para purificar ouro e prata removendo impurezas oxidadas. Nos grimórios salomônicos (como a Prancha II dos Pentáculos de Saturno), o glifo ♄ preside o quadrado mágico primordial 3×3 (soma 15), associado a contenção, selamento e proteção rigorosa.",
+      "circleUsage": "Posicione Saturno na base inferior (6 horas) de um círculo alquímico para ancorar visualmente a gravidade da composição, ou em anéis de selamento/contenção que exigem atmosfera austera e pesada. Combina com traços densos em alto contraste monocromático, grades 3×3 centrais e inscrições de *Nigredo* ou *V.I.T.R.I.O.L.*",
+      "tags": [
+        "metais-planetarios",
+        "saturno",
+        "chumbo",
+        "nigredo",
+        "paleografia",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "Esoteric Archives — The Key of Solomon",
+          "url": "https://www.esotericarchives.com/solomon/ksol.htm"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-ignis",
+      "name": "Fogo / Ignis",
+      "latinName": "Ignis",
+      "glyph": "🜂",
+      "unicode": "U+1F702",
+      "symbolKey": "ignis",
+      "category": "elementos",
+      "origin": "Filosofia Natural Aristotélica & Notação Alquímica Europeia (sécs. XV–XVII)",
+      "shortMeaning": "Energia ascendente, calor seco, força ativa de transformação e combustão purificadora.",
+      "visualMotivation": "O símbolo do Fogo (🜂) é um **triângulo equilátero apontando para cima** — a abstração geométrica mais pura da chama que se eleva em ponta aguda contra a gravidade. Na física qualitativa de Aristóteles, o Fogo reúne as qualidades **Quente e Seco**, sendo o mais leve e ativo dos quatro elementos sublunares, cujo movimento natural é sempre ascendente rumo à esfera celeste.\n\nGeometricamente, o triângulo é o primeiro polígono capaz de encerrar uma área no plano (3 lados) e remete ao **tetraedro** — o sólido platônico de menor número de faces e vértices mais agudos, que Platão no *Timeu* (55d–56b) associou ao Fogo precisamente por sua capacidade 'cortante' e penetrante. Sua forma fechada, sem barras internas, comunica potência indivisa e impulso vertical puro.",
+      "historicalContext": "Embora a doutrina dos quatro elementos remonte a Empédocles (séc. V a.C.), Platão e Aristóteles, os quatro glifos triangulares padronizados (🜂 🜄 🜁 🜃) só se cristalizaram na Europa entre o final da Idade Média e o século XVI, consolidando-se nas compilações impressas de Basílio Valentim (1671), Johann Conrad Barchusen e Torbern Bergman (1775).\n\nNa prática do laboratório alquímico, o Fogo não era apenas um conceito teórico, mas o principal instrumento técnico: os tratados distinguiam quatro 'graus de fogo' controlados no forno (*athanor*), do calor brando do banho-maria à chama viva de calcinação. No sistema de Paracelso, o elemento Fogo é habitado pela **Salamandra** — referência direta usada por Hiromu Arakawa na luva de alquimia das chamas de Roy Mustang em *Fullmetal Alchemist*.",
+      "circleUsage": "O triângulo ascendente (🜂) é o bloco construtor mais versátil do gerador: em grande escala, estrutura todo o esqueleto interno do círculo (como na Quadratura do Círculo); em escala de medalhão, deve ocupar o topo (12 horas) ou os vértices superiores de uma estrela. Sobreposto ao triângulo descendente da Água (🜄), forma instantaneamente o Hexagrama hermético.",
+      "tags": [
+        "quatro-elementos",
+        "fogo",
+        "ignis",
+        "triangulo",
+        "aristoteles",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Perseus Digital Library — Plato, Timaeus 55d",
+          "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D55d"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-aqua",
+      "name": "Água / Aqua",
+      "latinName": "Aqua",
+      "glyph": "🜄",
+      "unicode": "U+1F704",
+      "symbolKey": "aqua",
+      "category": "elementos",
+      "origin": "Filosofia Natural Aristotélica & Notação Alquímica Europeia (sécs. XV–XVII)",
+      "shortMeaning": "Fluxo descendente, dissolução (Solve), receptividade fria e úmida, cálice da matéria.",
+      "visualMotivation": "O glifo da Água (🜄) é o espelho vertical exato do Fogo: um **triângulo equilátero com o vértice voltado para baixo**. Essa inversão gráfica traduz diretamente a física observável dos líquidos: a água escorre para baixo sob a ação da gravidade, acumula-se em bacias e assume a forma de um cálice ou funil receptor.\n\nNa teoria aristotélica, a Água combina as qualidades **Frio e Úmido**, opondo-se diametralmente ao Fogo (Quente e Seco). A simplicidade binária entre 🜂 (ponta para cima) e 🜄 (ponta para baixo) cria um sistema mnemônico perfeito: sem precisar de letras, o olho lê imediatamente a polaridade entre ascensão ígnea e descida fluida, entre evaporação e condensação.",
+      "historicalContext": "Nos manuscritos alquímicos gregos antigos, a água comum e as 'águas divinas' (*hydor theion*, frequentemente soluções sulfurosas ou ácidos) eram indicadas por linhas onduladas inspiradas no hieróglifo egípcio da água (𓈖). A partir do Renascimento europeu, o triângulo invertido (🜄) padronizou-se como símbolo universal da Água elementar e serviu de raiz gráfica para diversos reagentes líquidos: combinado com a letra 'R', indicava *Aqua Regia* (água-régia, capaz de dissolver ouro); com 'F', indicava *Aqua Fortis* (ácido nítrico); com 'V', *Aqua Vitae* (etanol destilado).\n\nNo plano simbólico da Grande Obra, a Água representa a operação de *Solve* (dissolver os corpos rígidos para permitir sua recomposição), correspondendo também ao icosaedro de 20 faces no *Timeu* de Platão.",
+      "circleUsage": "Use o triângulo da Água (🜄) na base (6 horas) ou invertido em camadas concêntricas contra um triângulo maior de Fogo para gerar tensões geométricas de 6 pontas. Em círculos de cura, dissolução ou purificação, priorize a orientação descendente combinada a anéis ondulados finos e medalhões lunares.",
+      "tags": [
+        "quatro-elementos",
+        "agua",
+        "aqua",
+        "triangulo",
+        "solve",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-aer",
+      "name": "Ar / Aer",
+      "latinName": "Aer",
+      "glyph": "🜁",
+      "unicode": "U+1F701",
+      "symbolKey": "aer",
+      "category": "elementos",
+      "origin": "Notação Alquímica Renascentista & Barroca (sécs. XV–XVII)",
+      "shortMeaning": "Elevação moderada, sopro vital (Pneuma), sublimação de vapores e mediação entre fogo e água.",
+      "visualMotivation": "O símbolo do Ar (🜁) constrói-se tomando o triângulo ascendente do Fogo (🜂) e **cortando seu terço superior com uma barra horizontal**. Essa engenharia gráfica é extraordinariamente engenhosa: o triângulo apontando para cima indica que o Ar compartilha com o Fogo a tendência ascendente e a leveza (qualidade **Quente**), mas a barra horizontal atua como um teto ou camada atmosférica que impede o Ar de subir indefinidamente como a chama, mantendo-o suspenso no espaço intermediário.\n\nAlém disso, se você observar o **Hexagrama** (estrela de 6 pontas formada por 🜂 + 🜄), verá que a base do triângulo invertido da Água corta exatamente o topo do triângulo do Fogo, recortando de forma natural o glifo do Ar (🜁) dentro da própria geometria da estrela!",
+      "historicalContext": "Na cosmologia aristotélica, o Ar reúne as qualidades **Quente e Úmido**, servindo de ponte entre a secura do Fogo e o frio da Água. Na filosofia estoica e hermética, o Ar estava intimamente ligado ao *pneuma* (sopro cósmico vital), enquanto no *Timeu* de Platão correspondia ao **octaedro** regular.\n\nNa *chymistry* dos séculos XVI a XVIII, o símbolo 🜁 ganhou nova importância experimental com o estudo dos 'ares' (gases) por Jan Baptist van Helmont (que cunhou a palavra 'gás' a partir do grego *chaos*), Robert Boyle e Joseph Priestley. Na simbologia de laboratório, o Ar relacionava-se às operações de **sublimação** e **destilação**, nas quais substâncias sobem como vapor no alambique antes de condensarem novamente.",
+      "circleUsage": "Nos quatro pontos cardeais de um círculo elemental, o Ar (🜁) tradicionalmente ocupa o Leste (ou o quadrante superior direito), contrabalançando a Terra (🜃) no lado oposto. A barra horizontal interna cria um detalhe gráfico nítido que funciona muito bem quando alinhado a linhas de horizonte ou cordas horizontais que cruzam o diagrama.",
+      "tags": [
+        "quatro-elementos",
+        "ar",
+        "aer",
+        "triangulo",
+        "sublimacao",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Robert Boyle",
+          "url": "https://plato.stanford.edu/entries/boyle/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-terra",
+      "name": "Terra / Terra",
+      "latinName": "Terra",
+      "glyph": "🜃",
+      "unicode": "U+1F703",
+      "symbolKey": "terra",
+      "category": "elementos",
+      "origin": "Notação Alquímica Renascentista & Barroca (sécs. XV–XVII)",
+      "shortMeaning": "Solidez, gravidade, fixação (Coagula), receptáculo mineral e fundamento estável da matéria.",
+      "visualMotivation": "O símbolo da Terra (🜃) é o triângulo descendente da Água (🜄) **cortado em sua ponta inferior por uma barra horizontal**. Visualmente, a ponta descendente expressa o movimento gravitacional rumo ao centro do mundo (elemento pesado e **Frio**), enquanto a barra horizontal representa o solo firme, o estrato rochoso ou o limite físico que interrompe a queda e fixa a substância em estado sólido (**Seco**).\n\nAssim como o Ar nasce geometricamente do recorte superior do Hexagrama, a Terra (🜃) surge exatamente na ponta inferior da estrela de 6 pontas quando a base horizontal do triângulo do Fogo intercepta o vértice do triângulo da Água. Os quatro símbolos elementais formam, assim, um sistema modular fechado de simetria perfeita.",
+      "historicalContext": "Na física antiga, a Terra (**Fria e Seca**) era o mais denso e estável dos quatro elementos, correspondendo ao **cubo** (hexaedro) no *Timeu* de Platão devido à estabilidade das faces quadradas apoiadas sobre o plano. Na alquimia prática, o termo 'terra' designava resíduos sólidos não voláteis obtidos após calcinação ou destilação — como a célebre *caput mortuum* ('cabeça morta') ou *terra damnata* que restava no fundo da retorta.\n\nEntretanto, longe de ser desprezada, a Terra era reverenciada no axioma hermético *V.I.T.R.I.O.L.* (*Visita Interiora Terrae...*) como o ventre mineral onde os metais amadurecem lentamente e onde ocorre a operação final de *Coagula* (fixação do volátil em corpo sólido incorruptível).",
+      "circleUsage": "Coloque o glifo da Terra (🜃) no quadrante inferior ou no ponto cardinal Norte/Oeste (oposto ao Ar 🜁) para conferir sensação de peso arquitetônico e aterramento ao círculo. Combina naturalmente com molduras quadradas internas (Quadratura do Círculo), traços mais espessos e o símbolo de Saturno (♄) ou do Sal (🜔).",
+      "tags": [
+        "quatro-elementos",
+        "terra",
+        "coagula",
+        "triangulo",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Perseus Digital Library — Plato, Timaeus 55e",
+          "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D55e"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-sulfur",
+      "name": "Enxofre / Sulfur",
+      "latinName": "Sulfur",
+      "glyph": "🜍",
+      "unicode": "U+1F70D",
+      "symbolKey": "sulfur",
+      "category": "tria-prima",
+      "origin": "Alquimia Islâmica (Jabir) & Renascimento Alemão (Paracelso, séc. XVI)",
+      "shortMeaning": "Princípio da combustibilidade, cor e calor ativo; a Alma (Anima) na Tria Prima de Paracelso.",
+      "visualMotivation": "O símbolo clássico do Enxofre (🜍) é uma composição direta e eloquentemente legível: o **triângulo ascendente do Fogo (🜂)** erguido diretamente sobre a **cruz equilátera da Matéria (+)**. Em termos gráficos, ele diz exatamente o que o enxofre é no laboratório: 'fogo aprisionado em corpo material' — uma substância sólida amarela que entra em combustão imediata ao contato com a chama.\n\nEm tratados seiscentistas e setecentistas também existe uma variante antiga com a cruz dupla de Lorena na base (frequentemente associada ao 'enxofre filosófico' ou ao Leviatã em contextos ocultistas modernos), mas a forma canônica da *chymistry* histórica e do bloco Unicode (U+1F70D) é o triângulo ígneo sobre a cruz simples, mantendo simetria vertical rigorosa e leitura imediata em escalas pequenas.",
+      "historicalContext": "Antes mesmo de Paracelso, o enxofre já constituía metade da teoria metalúrgica **Enxofre–Mercúrio** desenvolvida no *Corpus Jabirianum* (sécs. VIII–IX) e refinada por autores árabes e latinos como Al-Razi, Avicena e Pseudo-Geber (*Summa Perfectionis*). Os alquimistas observavam que o enxofre natural reagia vigorosamente com o mercúrio líquido para formar o **cinábrio** vermelho-sangue (sulfeto de mercúrio, HgS), fenômeno visto como a prova empírica da geração de novos corpos pela união de opostos.\n\nNo século XVI, Paracelso (1493–1541) incorporou o Enxofre à sua ***Tria Prima*** — ao lado do Mercúrio e do Sal — definindo-o como o princípio da inflamabilidade, da oleosidade, da cor e da **Alma** presente em todos os seres minerais, vegetais e animais.",
+      "circleUsage": "O Enxofre (🜍) funciona como vértice ativo em composições ternárias (triângulos inscritos com Enxofre, Mercúrio e Sal nos três cantos). Por sua silhueta em 'flecha-cruz' apontada para cima, encaixa-se perfeitamente no topo ou nos raios ascendentes de círculos de ignição, calcinação e energia ígnea.",
+      "tags": [
+        "tria-prima",
+        "enxofre",
+        "sulfur",
+        "paracelso",
+        "jabir",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Paracelsus: Medicine to Magic",
+          "url": "https://www.sciencehistory.org/stories/magazine/paracelsus-the-alchemist-who-wed-medicine-to-magic/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-sal",
+      "name": "Sal / Sal",
+      "latinName": "Sal",
+      "glyph": "🜔",
+      "unicode": "U+1F714",
+      "symbolKey": "sal",
+      "category": "tria-prima",
+      "origin": "Iatroquímica de Paracelso & Tabelas Químicas (sécs. XVI–XVIII)",
+      "shortMeaning": "Princípio da solidez, cristalização, preservação e incombustibilidade; o Corpo (Corpus) na Tria Prima.",
+      "visualMotivation": "O glifo do Sal (🜔) apresenta uma elegância minimalista absoluta: um **círculo perfeito cortado exatamente ao meio por uma linha horizontal**. Essa geometria lembra imediatamente uma bacia rasa de evaporação salina vista de perfil — ou o plano horizontal do horizonte onde a água se evapora deixando para trás os cristais brancos e cúbicos do sal.\n\nEm comparação aos outros dois membros da *Tria Prima* — o Enxofre (🜍, vertical e pontiagudo) e o Mercúrio (☿, vertical e tripartido) —, o Sal (🜔) é o único cuja linha interna é estritamente **horizontal e contida dentro do círculo**. Visualmente, essa horizontalidade transmite repouso, sedimentação, estrutura cristalina e o corpo fixo que sustenta o espírito e a alma.",
+      "historicalContext": "A introdução do **Sal** como terceiro princípio fundamental da matéria foi a grande revolução teórica de **Paracelso** no início do século XVI. Ao observar a combustão de um galho de madeira, Paracelso argumentava que a chama era o Enxofre, a fumaça volátil era o Mercúrio e as cinzas fixas e incorruptíveis que restavam no fundo eram o Sal.\n\nNa iatroquímica (medicina química) dos séculos XVI e XVII, o termo 'sal' abrangia uma vasta família de substâncias cristalinas solúveis em água — do sal-gema ao salitre, sal amoníaco e sais metálicos — essenciais na preparação de medicamentos minerais. Na notação de Torbern Bergman (1775) e nos dicionários químicos do Iluminismo, o círculo bipartido (🜔) manteve-se como o signo canônico do sal comum e da categoria geral dos sais.",
+      "circleUsage": "No Gerador de Círculos, o Sal (🜔) é o âncora visual de estabilidade: use-o na base de um triângulo da *Tria Prima* ou como ponto focal em medalhões simétricos quando o círculo já tiver muitas formas pontiagudas. Sua barra horizontal dialoga diretamente com divisões equatoriais, linhas de horizonte e o símbolo da Terra (🜃).",
+      "tags": [
+        "tria-prima",
+        "sal",
+        "paracelso",
+        "iatroquimica",
+        "cristalizacao",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Paracelsus",
+          "url": "https://www.sciencehistory.org/education/scientific-biographies/paracelsus/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-antimony",
+      "name": "Antimônio / Antimonium",
+      "latinName": "Antimonium / Stibium",
+      "glyph": "♁",
+      "unicode": "U+2641",
+      "symbolKey": "antimony",
+      "category": "tria-prima",
+      "origin": "Alquimia Renascentista & Barroca (Basílio Valentim, sécs. XVI–XVII)",
+      "shortMeaning": "O 'Lobo Cinzento' purificador do ouro; o globo crucígero da soberania material e da transformação radical.",
+      "visualMotivation": "O símbolo do Antimônio (♁) é um **círculo coroado por uma cruz equilátera no topo** — a inversão exata do glifo de Vênus (♀) e a forma icônica do **Globo Crucígero** (*globus cruciger*), insígnia imperial da cristandade medieval que representa o mundo encimado pela cruz.\n\nPor que um semimetal tóxico recebeu a forma de uma insígnia real? Porque na alquimia prática o antimônio era chamado de 'o grande purificador' e de *Lobo dos Metais* (*Lupus Metallorum*): ao ser fundido com ouro impuro, ele devora todos os outros metais (prata, cobre, chumbo) e, ao ser posteriormente queimado em copela, devolve o ouro em estado de pureza absoluta. A cruz sobre o círculo também sinaliza a natureza selvagem, terrestre e áspera da substância que precisa ser 'crucificada' e domada pelo alquimista no cadinho.",
+      "historicalContext": "O antimônio (na forma de seu minério natural, a estibnita — Sb₂S₃) tornou-se a substância mais celebrada da alquimia europeia dos séculos XVI e XVII, especialmente após a publicação do célebre tratado ***Triumphwagen Antimonii*** (*O Carro Triunfal do Antimônio*, 1604), atribuído ao monge beneditino Basílio Valentim (provavelmente compilado por Johann Thölde).\n\nPraticantes da *chymistry* como George Starkey (Eirenaeus Philalethes), Robert Boyle e **Isaac Newton** dedicaram anos de experimentos laboratoriais ao antimônio, fascinados pela formação do *Régulo Estrelado de Antimônio* — uma superfície metálica que, ao esfriar lentamente sob escória, cristalizava-se em raios radiantes como uma estrela de seis ou mais pontas, interpretada por Newton como sinal de afinidades ocultas da matéria.",
+      "circleUsage": "Por possuir a cruz no topo apontando para fora, o Antimônio (♁) atua como um 'coroamento' arquitetônico excelente no ápice (12 horas) de um círculo de purificação ou em oposição vertical direta a Vênus (♀). Em círculos inspirados em grimórios ou na estética imperial/barroca, seu contorno de globo crucígero confere autoridade instantânea.",
+      "tags": [
+        "tria-prima",
+        "antimonio",
+        "basilio-valentim",
+        "newton",
+        "globo-crucigero",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Indiana University — The Chymistry of Isaac Newton",
+          "url": "https://webapp1.dlib.indiana.edu/newton/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-quintessence",
+      "name": "Quintessência / Éter",
+      "latinName": "Quinta Essentia / Aether",
+      "glyph": "✦",
+      "unicode": "Glifo composto (U+2726 ref.)",
+      "symbolKey": "quintessence",
+      "category": "tria-prima",
+      "origin": "Cosmologia Aristotélica, João de Rupescissa (séc. XIV) & Alquimia Renascentista",
+      "shortMeaning": "O quinto elemento celeste incorruptível que transcende e unifica os quatro elementos terrestres.",
+      "visualMotivation": "Diferentemente dos quatro elementos terrestres (que usam triângulos de 3 lados), a **Quintessência** (*Quinta Essentia*) é representada na geometria hermética por uma **estrela de cinco pontas inscrita em pentágono e círculo** (ou pelo número romano 'V' / pentáculo celeste). A escolha do número **5** é rigorosamente motivada: os quatro elementos sublunares formam a cruz ou o quadrado da matéria corruptível (4), enquanto o quinto elemento — o Éter celeste — é o vértice extra que eleva a matéria ao plano incorruptível das estrelas.\n\nNo *Timeu* de Platão, essa quinta essência corresponde ao **dodecaedro** (poliedro cujas 12 faces são todas pentágonos regulares), que o Demiurgo utilizou para 'bordar o universo inteiro com constelações'. Inscrever o pentágono e o pentagrama dentro de um círculo sintetiza visualmente o casamento entre a perfeição esférica dos céus e a proporção áurea (φ) da vida.",
+      "historicalContext": "Aristóteles postulou o *Aether* (Éter) como o quinto elemento eterno e imutável de que seriam feitos os astros e as esferas celestes, em oposição aos quatro elementos terrestres sujeitos a geração e corrupção. No século XIV, o franciscano **João de Rupescissa** (*De consideratione quintae essentiae*, c. 1351) revolucionou a alquimia medieval ao propor que a Quintessência podia ser extraída aqui na Terra — especialmente por meio da destilação repetida do vinho (*aqua ardens* / álcool puro) e de ervas medicinais — criando a base da farmacologia destilatória e da futura iatroquímica de Paracelso.\n\nNa tradição renascentista e barroca (Ramon Llull pseudoepigráfico, Paracelso, Heinrich Khunrath), a Quintessência tornou-se quase sinônimo da virtude curativa da Pedra Filosofal e do *Azoth* universal.",
+      "circleUsage": "Use o emblema da Quintessência como núcleo central de círculos com simetria pentagonal (N=5, como na *Alkahestry* de *Fullmetal Alchemist*) ou como selo-coroa quando os quatro elementos já ocupam os pontos cardeais. Sua dupla camada (pentágono + estrela de 5 pontas dentro de círculo) gera riqueza óptica sem exigir ornamentos externos.",
+      "tags": [
+        "tria-prima",
+        "quintessencia",
+        "eter",
+        "pentagono",
+        "geometria",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Plato's Timaeus",
+          "url": "https://plato.stanford.edu/entries/plato-timaeus"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-philosopher-stone",
+      "name": "Pedra Filosofal / Quadratura do Círculo",
+      "latinName": "Lapis Philosophorum",
+      "glyph": "❖",
+      "unicode": "Emblema composto (Emblema XXI)",
+      "symbolKey": "philosopher_stone",
+      "category": "emblemas",
+      "origin": "Michael Maier — Atalanta Fugiens, Emblema XXI (1618)",
+      "shortMeaning": "A fórmula geométrica suprema do Magnum Opus: união do círculo, quadrado e triângulo na Pedra Filosofal.",
+      "visualMotivation": "Este emblema — conhecido como a **Quadratura Alquímica do Círculo** — é uma obra-prima de arquitetura visual em quatro camadas concêntricas aninhadas: um **círculo externo**, um **quadrado** inscrito (ou circunscrito ao triângulo), um **triângulo equilátero** e um **círculo interno** com ponto central. Cada figura cumpre uma função filosófica precisa e insubstituível: o círculo externo simboliza a unidade cósmica e o *Rebis* (masculino e feminino unidos); o quadrado representa os **4 Elementos** harmonizados; o triângulo codifica a ***Tria Prima*** (Corpo, Alma e Espírito); e o círculo interior é a própria **Pedra Filosofal**, a unidade restaurada no centro da matéria.\n\nO desenho aproveita deliberadamente o célebre problema matemático clássico da impossibilidade de 'quadrar o círculo' apenas com régua e compasso: para os alquimistas, o que parecia impossível à geometria puramente racional tornava-se alcançável na arte hermética pela conciliação dos opostos.",
+      "historicalContext": "A codificação visual definitiva deste símbolo aparece no **Emblema XXI** da ***Atalanta Fugiens*** (Oppenheim, 1618), do médico e humanista alemão **Michael Maier** (1568–1622), com gravura em cobre executada por **Matthäus Merian**. O lema latino do emblema prescreve literalmente o algoritmo do desenho: *\"Fac ex mare et foemina circulum, inde quadrangulum, hinc triangulum, fac circulum et habebis lapidem Philosophorum\"* ('Faze do macho e da fêmea um círculo, deste um quadrado, daí um triângulo, faze um círculo e terás a Pedra dos Filósofos').\n\nEmbora Maier tenha popularizado a imagem no século XVII (em diálogo com a corte hermética de Rodolfo II em Praga), a fórmula verbal já circulava em textos alquímicos atribuídos a Arnaldo de Vilanova e ao *Rosarium Philosophorum*. Hoje, essa sequência concêntrica (círculo → polígono → triângulo → núcleo) é o arquétipo direto de praticamente todos os círculos de transmutação na cultura visual moderna.",
+      "circleUsage": "É o esqueleto-mestre da **Proposta 1 (Arquitetura Hermética Clássica)**: utilize-o tanto como macroestrutura do círculo inteiro quanto como medalhão focal no centro exato do diagrama. Para máxima clareza óptica, diferencie as 4 figuras por espessura de traço (círculo externo grosso, triângulo médio, quadrado fino e circumponto central preenchido).",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Maier_Atalanta_Fugiens_Emblem_21.jpeg?width=900",
+      "imageCaption": "Emblema XXI da Atalanta Fugiens (Michael Maier / Matthäus Merian, 1618) — A Quadratura Alquímica do Círculo.",
+      "tags": [
+        "emblemas",
+        "pedra-filosofal",
+        "quadratura",
+        "michael-maier",
+        "atalanta-fugiens",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "Brown University — Furnace and Fugue (Atalanta Fugiens)",
+          "url": "https://furnaceandfugue.org/"
+        },
+        {
+          "label": "Oosterhoff — Essay on Emblem 21 (Furnace & Fugue)",
+          "url": "https://furnaceandfugue.org/essays/oosterhoff/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-ouroboros",
+      "name": "Ouroboros",
+      "latinName": "Ouroboros / Serpens qui caudam devorat",
+      "glyph": "⟳",
+      "unicode": "Emblema composto (U+27F3 ref.)",
+      "symbolKey": "ouroboros",
+      "category": "emblemas",
+      "origin": "Egito Antigo (Tumba de Tutancâmon) & Chrysopoeia de Cleópatra (sécs. III–XI)",
+      "shortMeaning": "Eterno retorno, autossuficiência da matéria, conservação cíclica de energia ('O Todo é Um').",
+      "visualMotivation": "O **Ouroboros** (do grego *oura*, 'cauda', e *boros*, 'que devora') desenha uma serpente ou dragão curvado em anel perfeito que morde a própria cauda. Sua motivação visual é uma lição de física simbólica: ao fechar a boca sobre a extremidade oposta do corpo, o animal cria um **circuito fechado autossustentável** no qual destruição e nutrição, fim e recomeço, morte e regeneração ocorrem simultaneamente no mesmo ponto.\n\nEm muitas iluminuras alquímicas (como na *Chrysopoeia de Cleópatra*), metade do corpo da serpente é desenhada escura e a outra metade clara (ou com escamas e patas), incorporando a dualidade luz/trevas, volátil/fixo e *Solve/Coagula* dentro de uma única linha circular contínua.",
+      "historicalContext": "A mais antiga representação conhecida do Ouroboros surge no **Egito Antigo**, gravada em um dos santuários dourados da tumba de Tutancâmon (séc. XIV a.C.) e nos textos funerários do *Livro do Submundo*, onde a serpente cósmica protege o disco solar durante sua travessia noturna. Na Alexandria greco-egípcia, o símbolo migrou diretamente para a alquimia: no tratado ***Chrysopoeia de Cleópatra*** (preservado no *Codex Marcianus gr. 299*, Veneza), o Ouroboros envolve o célebre axioma grego ***ἓν τὸ πᾶν*** (*Hen to Pan*, 'O Todo é Um'), ladeado por desenhos técnicos de alambiques.\n\nNos séculos seguintes, o Ouroboros reaparece em Zósimo de Panópolis, no *Emblema XIV* de Michael Maier e até no famoso relato do químico alemão **August Kekulé** (1865), que atribuiu a um devaneio com uma serpente mordendo a própria cauda sua intuição sobre a estrutura cíclica em anel do **benzeno** (C₆H₆). Na cultura pop, tornou-se a marca central dos Homúnculos e o lema *\"Um é Tudo, Tudo é Um\"* em *Fullmetal Alchemist*.",
+      "circleUsage": "O Ouroboros justifica conceitualmente **por que o círculo de transmutação precisa ser fechado**: use-o como anel de contenção perimetral (com uma pequena descontinuidade na cabeça da serpente indicando o sentido horário ou anti-horário do fluxo) ou como moldura circular de um núcleo de regeneração.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chrysopoea_of_Cleopatra_1.png?width=900",
+      "imageCaption": "Chrysopoeia de Cleópatra (Codex Marcianus gr. 299) — Ouroboros envolvendo o axioma grego ἓν τὸ πᾶν ('O Todo é Um').",
+      "tags": [
+        "emblemas",
+        "ouroboros",
+        "alexandria",
+        "hen-to-pan",
+        "fma",
+        "ciclo"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Collection des anciens alchimistes grecs (Berthelot)",
+          "url": "https://archive.org/details/collectiondesanc01bert"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-caduceus",
+      "name": "Caduceu de Hermes",
+      "latinName": "Caduceus / Kerykeion",
+      "glyph": "☤",
+      "unicode": "U+2624",
+      "symbolKey": "caduceus",
+      "category": "emblemas",
+      "origin": "Mesopotâmia (Ningishzida) & Grécia Antiga (Hermes, séc. VI a.C.)",
+      "shortMeaning": "Equilíbrio dinâmico de forças opostas, eixo central (Axis Mundi) e mediação hermética.",
+      "visualMotivation": "O **Caduceu** (do grego *kerykeion*, 'bastão de arauto') articula três elementos geométricos em simetria bilateral perfeita: uma **haste vertical rígida** (eixo de equilíbrio), **duas serpentes sinuosas** que se cruzam em hélice dupla oposta (polaridades ativas e passivas, Enxofre e Mercúrio, Sol e Lua) e um par de **asas no topo** (volatilidade e elevação espiritual).\n\nO desenho resolve visualmente o conflito entre forças antagônicas: em vez de se anularem, as duas ondas senoidais das serpentes cruzam-se harmonicamente em nós regulares ao longo do bastão, criando uma cadência visual de expansão e contração que sobe da base material até o ápice alado.",
+      "historicalContext": "Embora popularizado pelos gregos como o bastão de **Hermes** (mensageiro dos deuses, guia das almas e patrono do comércio e da eloquência), a iconografia das duas serpentes entrelaçadas em torno de um bastão já aparece milênios antes na Mesopotâmia, no vaso de libação do rei sumério Gudea de Lagash (c. 2100 a.C.), dedicado ao deus **Ningishzida**.\n\nNa alquimia helenística e renascentista — associada à figura lendária de **Hermes Trismegisto** ('Três Vezes Grande') —, o Caduceu simbolizava a pacificação do Enxofre ígneo e do Mercúrio volátil no vaso hermético, gerando o glifo abreviado de Mercúrio (☿). Academicamente, vale notar a distinção rigorosa: o verdadeiro símbolo clássico da medicina é o **Bastão de Asclépio** (apenas uma serpente, sem asas), enquanto o Caduceu de duas serpentes só foi adotado como emblema médico nos Estados Unidos em 1902 por equívoco histórico do Corpo Médico do Exército.",
+      "circleUsage": "Em círculos de transmutação, o Caduceu é um excelente **eixo vertical central** (como em brasões ou círculos de simetria bilateral estilo *Elden Ring*), dividindo o diagrama em hemisférios esquerdo (Lunar/Passivo) e direito (Solar/Ativo) enquanto as asas coroam o topo do anel interno.",
+      "tags": [
+        "emblemas",
+        "caduceu",
+        "hermes",
+        "dualidade",
+        "eixo-vertical",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "World History Encyclopedia — Caduceus",
+          "url": "https://www.worldhistory.org/Caduceus/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-amalgam",
+      "name": "Amálgama / Coniunctio",
+      "latinName": "Amalgama / Coniunctio",
+      "glyph": "☨",
+      "unicode": "Glifo composto (U+1F75B ref.)",
+      "symbolKey": "amalgam",
+      "category": "emblemas",
+      "origin": "Notação Alquímica Europeia (sécs. XVI–XVIII, Bergman & Valentine)",
+      "shortMeaning": "Fusão íntima de metais em liga (especialmente com mercúrio) e a operação alquímica da Conjunção.",
+      "visualMotivation": "O símbolo de **Amálgama** (e sua contraparte operacional, a *Coniunctio*) combina uma **haste vertical com terminais pontuais** (polos superior e inferior) atravessada por **duas barras horizontais paralelas** (ou entrelaçadas com o signo 'A' / ondas em variantes barrocas). Graficamente, a dupla travessia horizontal sobre o eixo vertical cria uma imagem imediata de **costura, ponte e entrelaçamento**: duas naturezas originalmente distintas são amarradas em dois níveis paralelos até formarem uma massa homogênea.\n\nOs dois pontos nas extremidades do eixo vertical reforçam a ideia de contenção polar: o processo não se dispersa, mas converge ao longo da coluna central onde as barras operam a ligação molecular.",
+      "historicalContext": "O termo *amalgama* (registrado no latim medieval por Alberto Magno e Tomás de Aquino, possivelmente derivado do grego *malagma*, 'emplastro emoliente', ou do árabe *al-malgham*) designava a liga macia obtida quando o mercúrio líquido dissolve outro metal como ouro, prata, cobre ou estanho. Na metalurgia prática desde a Antiguidade — inclusive nos aparatos descritos por Maria, a Judia e Zósimo —, a amalgamação era indispensável tanto para extrair ouro de minérios quanto para dourar bronze e prata a fogo.\n\nNo plano teórico da Grande Obra, o amálgama servia como demonstração tangível da ***Coniunctio*** (a quarta das Doze Portas de George Ripley): a união irreversível de opostos (fixo e volátil, sólido e líquido) que dá origem a uma terceira substância nova.",
+      "circleUsage": "Use o símbolo de Amálgama exatamente nos **nós de junção** onde dois círculos secundários se sobrepõem, ou como elemento de costura em barras radiais que ligam o anel externo ao núcleo. Seu desenho ortogonal limpo oferece ótimo contraste contra arcos curvos e anéis de texto.",
+      "tags": [
+        "emblemas",
+        "amalgama",
+        "coniunctio",
+        "operacoes-alquimicas",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Alchemical Symbols (U+1F700)",
+          "url": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+        },
+        {
+          "label": "Science History Institute — Fire and Gold: The Art of Alchemy",
+          "url": "https://www.sciencehistory.org/exhibitions/fire-and-gold-the-art-of-alchemy-1450-1850/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-monas",
+      "name": "Monas Hieroglyphica (John Dee)",
+      "latinName": "Monas Hieroglyphica",
+      "glyph": "☿♈",
+      "unicode": "Superglifo composto (1564)",
+      "symbolKey": "quintessence",
+      "category": "emblemas",
+      "origin": "John Dee — Antuérpia (1564)",
+      "shortMeaning": "O superglifo matemático-hermético que condensa Lua, Sol, 4 Elementos e o Fogo de Áries em um único signo.",
+      "visualMotivation": "A ***Monas Hieroglyphica*** ('Mônada Hieroglífica') é a tentativa mais ambiciosa do Renascimento de criar uma **linguagem gráfica universal** construída exclusivamente com régua e compasso. John Dee empilhou quatro símbolos clássicos sobre um único eixo vertical: no topo, o **crescente da Lua (☽)**; no centro, o **círculo com ponto do Sol (☉)**; abaixo, a **cruz dos 4 Elementos (+)**; e na base extrema, os dois arcos do signo zodiacal de **Áries (♈)**, representando o fogo iniciador da alquimia.\n\nEm 24 teoremas geométricos rigorosos, Dee demonstrou que, rotacionando, dobrando ou destacando partes dessa única figura, é possível extrair todos os sete símbolos planetários, a proporção ternária e quaternária do cosmos e os segredos da transmutação — antecipando em quatro séculos a ideia moderna de um **gerador paramétrico de sigilos**.",
+      "historicalContext": "Publicada em Antuérpia em 1564 e dedicada ao imperador Maximiliano II de Habsburgo, a *Monas Hieroglyphica* foi escrita em apenas doze dias pelo matemático, astrônomo e conselheiro da rainha Elizabeth I, **John Dee** (1527–1608). Dee acreditava ter recuperado a 'escrita real' (*scriptura realis*) anterior à confusão de Babel — um símbolo que não apenas representava a natureza, mas expressava suas leis matemáticas subjacentes.\n\nA obra exerceu influência imensa sobre o rosacrucianismo do século XVII (a *Mônada* aparece gravada na *Bodas Químicas de Christian Rosenkreutz*, 1616) e sobre toda a tradição de círculos mágicos geométricos modernos, ao lado do *Sigillum Dei Aemeth* e do alfabeto enoquiano do próprio Dee.",
+      "circleUsage": "Na composição procedural, a lição da *Monas* é o **empilhamento modular de primitivas ao longo de um eixo focal**: em vez de espalhar símbolos soltos, funda um glifo composto no centro exato do círculo (como nossa chave `quintessence` combinada a anéis solares/lunares) para criar uma assinatura irrepetível por semente.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monas_Hieroglyphica.jpg?width=900",
+      "imageCaption": "Frontispício da Monas Hieroglyphica (John Dee, Antuérpia, 1564) — superglifo construído em 24 teoremas geométricos.",
+      "tags": [
+        "emblemas",
+        "monas-hieroglyphica",
+        "john-dee",
+        "geometria",
+        "procedural",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Monas Hieroglyphica (Getty, 1591)",
+          "url": "https://archive.org/details/monashieroglyphi00deej"
+        },
+        {
+          "label": "Esoteric Archives — Monas Hieroglyphica (Joseph Peterson)",
+          "url": "https://www.esotericarchives.com/dee/monad.htm"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-eye-horus",
+      "name": "Olho de Hórus / Wedjat",
+      "latinName": "Oculus Hori / Wedjat",
+      "glyph": "𓂀",
+      "unicode": "U+13080",
+      "symbolKey": "eye_of_horus",
+      "category": "mitologias",
+      "origin": "Egito Antigo (Reino Antigo ao Papiro de Rhind, c. 2500–1550 a.C.)",
+      "shortMeaning": "Restauração da integridade, proteção cósmica e sistema de frações binárias (1/2 a 1/64).",
+      "visualMotivation": "O ***Wedjat*** ('o Inteiro' ou 'o Restaurado') funde a anatomia de um **olho humano** (sobrancelha arqueada, pálpebras em amêndoa e pupila circular) com duas marcas faciais características do **falcão-peregrino** (animal sagrado de Hórus): uma gota vertical descendo sob a íris e uma espiral curva voltada para trás, imitando a plumagem escura sob o olho da ave.\n\nEssa combinação cria uma silhueta assimétrica inconfundível de altíssima legibilidade. Na tradição metrológica egípcia, cada uma das seis partes gráficas do olho foi associada a uma fração binária da medida de grãos *hekat*: `1/2` (lado interno), `1/4` (pupila), `1/8` (sobrancelha), `1/16` (lado externo), `1/32` (espiral curva) e `1/64` (linha vertical) — cuja soma totaliza `63/64`, deixando uma lacuna simbólica de `1/64` completada magicamente pelo deus Thoth.",
+      "historicalContext": "Segundo o mito osiriano, o olho esquerdo de Hórus (associado à Lua) foi arrancado e despedaçado por Seth na batalha pelo trono do Egito, sendo posteriormente reunido e curado por **Thoth** (deus da escrita, da matemática e precursor sincrético de Hermes Trismegisto). Por isso, o *Wedjat* tornou-se o amuleto funerário e protetor mais difundido de toda a história egípcia, pintado em sarcófagos, proas de barcos e joias de faiança.\n\nEmbora egiptólogos modernos (como Jim Ritter) observem que os sinais hieráticos das frações do *hekat* no **Papiro Matemático de Rhind** (c. 1550 a.C.) evoluíram primeiro de traços cursivos independentes antes de serem reinterpretados simbolicamente como as partes do *Wedjat* no Reino Novo, essa fusão entre matemática binária e restauração mágica encantou a tradição hermética até hoje.",
+      "circleUsage": "Além de servir como emblema central de vigilância e proteção, o *Wedjat* inspira uma **regra matemática genial de quebra de simetria**: divida um anel do círculo em seis arcos decrescentes (`180°, 90°, 45°, 22.5°, 11.25°, 5.625°`), deixando deliberadamente uma fenda aberta de `5,625°` ('o vazio de Thoth') como portal de entrada de fluxo!",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eye_of_Horus_(fractions).svg?width=900",
+      "imageCaption": "Decomposição metrológica do Olho de Hórus (Wedjat) nas frações binárias 1/2 a 1/64 (soma = 63/64).",
+      "tags": [
+        "mitologia",
+        "egito",
+        "olho-de-horus",
+        "wedjat",
+        "assimetria",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "British Museum — Rhind Mathematical Papyrus (EA10057)",
+          "url": "https://www.britishmuseum.org/collection/object/Y_EA10057"
+        },
+        {
+          "label": "World History Encyclopedia — Eye of Horus",
+          "url": "https://www.worldhistory.org/Eye_of_Horus/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-ankh",
+      "name": "Ankh / Crux Ansata",
+      "latinName": "Crux Ansata",
+      "glyph": "☥",
+      "unicode": "U+2625",
+      "symbolKey": "ankh",
+      "category": "mitologias",
+      "origin": "Egito Antigo (I Dinastia, c. 3000 a.C.)",
+      "shortMeaning": "A própria Vida, sopro divino eterno, união entre o laço solar e a cruz terrestre.",
+      "visualMotivation": "O ***Ankh*** (hieróglifo `𓋹`, latinizado como *Crux Ansata*, 'cruz com alça') é composto por uma **cruz em T** encimada por um **laço oval em gota**. Sua origem material exata ainda gera debate entre egiptólogos: as hipóteses acadêmicas mais respeitadas apontam para a estilização de uma **correia de sandália** vista de cima (Alan Gardiner, dado que a palavra egípcia para correia de sandália partilhava as mesmas consoantes `ꜥnḫ`), um nó mágico de cintura (*tyet*) ou uma vértebra torácica de touro.\n\nIndependentemente do referente arqueológico primitivo, sua eficácia visual é incomparável: o laço superior funciona como uma empunhadura anatômica (os deuses egípcios sempre o seguram pelo laço para levá-lo às narinas do faraó) e, na leitura hermética posterior, sintetiza o princípio feminino/cíclico (oval) sobre o princípio masculino/estável (T), antecipando formalmente o glifo de Vênus (♀).",
+      "historicalContext": "Presente desde a Primeira Dinastia egípcia (c. 3000 a.C.), o *Ankh* significava literalmente 'vida' (*ꜥnḫ*) e era um dos atributos mais frequentes nas mãos de divindades como Ísis, Osíris, Rá e Anúbis. Na arte de Amarna, os raios do disco solar Aten terminavam em pequenas mãos oferecendo *ankhs* à família real, visualizando a luz como fonte física da vida.\n\nCom a cristianização do Egito nos séculos IV e V d.C., a Igreja Copta adotou o formato da *Crux Ansata* como uma das primeiras expressões gráficas da cruz cristã (frequentemente inscrita em coroas de louros em estelas funerárias coptas). No século XVII, o jesuíta erudito Athanasius Kircher reintroduziu o *Ankh* no imaginário esotérico europeu em seu *Oedipus Aegyptiacus*.",
+      "circleUsage": "Use o *Ankh* para estabelecer um **eixo vertical de simetria bilateral** atravessando o núcleo do círculo (especialmente em círculos de cura, vitalidade ou ressurreição). Seu laço superior encaixa-se elegantemente em molduras ovais ou na lente central de uma *Vesica Piscis*.",
+      "tags": [
+        "mitologia",
+        "egito",
+        "ankh",
+        "crux-ansata",
+        "vida",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "World History Encyclopedia — Ankh",
+          "url": "https://www.worldhistory.org/Ankh/"
+        },
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-hexagram",
+      "name": "Hexagrama / Selo de Salomão",
+      "latinName": "Sigillum Salomonis",
+      "glyph": "✡",
+      "unicode": "U+2721",
+      "symbolKey": "hexagram",
+      "category": "mitologias",
+      "origin": "Antiguidade Mediterrânea, Tradição Judaico-Islâmica & Alquimia Europeia",
+      "shortMeaning": "Síntese dos 4 Elementos, união do alto e do baixo (Macrocosmo ↔ Microcosmo) e selo de contenção.",
+      "visualMotivation": "O **Hexagrama** (estrela de 6 pontas, notação de Schläfli `{6/2}`) nasce da sobreposição concêntrica de dois triângulos equiláteros opostos: o **triângulo ascendente do Fogo (🜂)** e o **triângulo descendente da Água (🜄)**. Essa interseção produz um fenômeno geométrico extraordinário: além de conter os triângulos do Fogo e da Água em tamanho integral, o cruzamento de suas bases recorta automaticamente os glifos do **Ar (🜁)** na ponta superior e da **Terra (🜃)** na ponta inferior, formando um **hexágono regular** no centro.\n\nEm uma única operação de seis linhas retas, o Hexagrama resume toda a física dos quatro elementos e o axioma da *Tábua de Esmeralda*: *\"O que está embaixo é como o que está em cima\"*. Seus seis vértices também acomodam perfeitamente os seis planetas móveis ao redor do Sol central.",
+      "historicalContext": "O motivo geométrico do hexagrama aparece de forma independente em múltiplas culturas antigas — na arquitetura da Índia (*Shatkona*, união de Shiva e Shakti), em sinagogas da Galileia (Cafarnaum, sécs. III–IV d.C.) e na arte islâmica medieval, onde tanto o hexagrama quanto o pentagrama eram chamados de **Selo de Salomão** (*Khatam Sulayman*), associados ao anel lendário com que o rei comandava espíritos.\n\nA partir da Idade Média tardia e do Renascimento, o hexagrama assumiu dois caminhos paralelos: tornou-se o emblema identitário do judaísmo (*Magen David*, Escudo de Davi, consolidado em Praga no século XIV–XVII) e, simultaneamente, o diagrama-chave dos grimórios salomônicos (*Clavicula Salomonis*, *Lemegeton*) e da alquimia europeia (onde simbolizava a união dos princípios opostos e o *Alcohol* / *Agua de Fogo*). Em *Fullmetal Alchemist*, é a matriz dominante da alquimia de Amestris.",
+      "circleUsage": "É a estrela mais equilibrada para estruturar círculos herméticos clássicos (Proposta 1): seus 6 vértices podem ancorar medalhões planetários, enquanto o hexágono central abriga o núcleo focal. Para evitar rigidez excessiva, varie a espessura entre os dois triângulos (um em traço duplo, outro em traço simples ou pontilhado).",
+      "tags": [
+        "mitologia",
+        "hexagrama",
+        "selo-de-salomao",
+        "quatro-elementos",
+        "geometria",
+        "fma"
+      ],
+      "sources": [
+        {
+          "label": "Esoteric Archives — The Key of Solomon",
+          "url": "https://www.esotericarchives.com/solomon/ksol.htm"
+        },
+        {
+          "label": "Unicode Consortium — Dingbats (U+2700)",
+          "url": "https://www.unicode.org/charts/PDF/U2700.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-pentagram",
+      "name": "Pentagrama Pitagórico / Hygieia",
+      "latinName": "Pentagramma / Hygieia",
+      "glyph": "⛧",
+      "unicode": "U+26E7",
+      "symbolKey": "pentagram",
+      "category": "mitologias",
+      "origin": "Mesopotâmia (c. 3000 a.C.) & Escola Pitagórica Grega (séc. VI a.C.)",
+      "shortMeaning": "Saúde cósmica (Hygieia), proporção áurea (φ), microcosmo humano e proteção geométrica contínua.",
+      "visualMotivation": "O **Pentagrama** (polígono estrelado `{5/2}`) é desenhado em um único traço contínuo ininterrupto (*unicursal*), fechando-se sobre si mesmo em cinco vértices e gerando um pentágono invertido no centro. Sua propriedade matemática mais célebre é a presença recursiva da **Razão Áurea (φ = (1+√5)/2 ≈ 1,618)**: cada segmento dividido pelo cruzamento de outra linha obedece exatamente à proporção áurea, permitindo inscrever pentagramas menores ao infinito no interior do pentágono central.\n\nPor possuir simetria **ímpar de ordem 5**, o pentagrama cria uma tensão visual viva e orgânica — distinta da estabilidade estática do quadrado (4) ou do hexagrama (6). Na antropometria renascentista (como em Heinrich Cornelius Agrippa, *De Occulta Philosophia*, 1533), as cinco pontas mapeiam a cabeça e os quatro membros do ser humano inscrito no círculo (o Microcosmo).",
+      "historicalContext": "As primeiras ocorrências arqueológicas do pentagrama surgem em cerâmicas e tábuas cuneiformes de Uruk e Jemdet Nasr na Suméria (c. 3000 a.C.), onde o signo *UB* indicava os cantos ou regiões do universo. Na Grécia Antiga, os **pitagóricos** adotaram o pentagrama como senha secreta de reconhecimento da irmandade, chamando-o ***Hygieia*** ('Saúde/Plenitude') e inscrevendo as cinco letras gregas `Υ-Γ-Ι-Ε-Α` em suas cinco pontas — que também correspondiam aos quatro elementos mais o Éter.\n\nDurante a Idade Média cristã, o pentagrama simbolizava as cinco chagas de Cristo e as cinco virtudes cavaleirescas (como no escudo de Sir Gawain em *Sir Gawain e o Cavaleiro Verde*, séc. XIV). Apenas no século XIX, com o ocultista francês Éliphas Lévi (*Dogme et Rituel de la Haute Magie*, 1854), estabeleceu-se a distinção popular moderna entre o pentagrama com ponta para cima (espírito dominando a matéria) e invertido. Na Ásia Oriental, sua contraparte funcional é o ciclo de controle (*Ke*) do *Wu Xing* taoísta (inspiração da *Alkahestry* em FMA).",
+      "circleUsage": "Use o Pentagrama em círculos de simetria ímpar (N=5) para evocação oriental (*Alkahestry*), proteção unicursal ou magia de precisão matemática. Para uma quebra de simetria elegante, aninhe um sub-pentagrama menor em apenas **um** dos cinco braços externos, criando um ponto claro de ignição.",
+      "tags": [
+        "mitologia",
+        "grecia",
+        "pentagrama",
+        "pitagoras",
+        "razao-aurea",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Pythagoreanism",
+          "url": "https://plato.stanford.edu/entries/pythagoreanism"
+        },
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-vesica",
+      "name": "Vesica Piscis / Mandorla",
+      "latinName": "Vesica Piscis",
+      "glyph": "◈",
+      "unicode": "Geometria Euclidiana (Proposição I.1)",
+      "symbolKey": "vesica_piscis",
+      "category": "mitologias",
+      "origin": "Euclides — Elementos (c. 300 a.C.) & Arquitetura Gótica Medieval",
+      "shortMeaning": "Interseção criadora de dois mundos, razão geométrica √3 e matriz da Coniunctio.",
+      "visualMotivation": "A ***Vesica Piscis*** (em latim, 'bexiga de peixe') é a lente em forma de amêndoa gerada quando **dois círculos de mesmo raio** são traçados de modo que o centro de cada um repouse exatamente sobre a circunferência do outro. É literalmente a **primeira construção geométrica dos *Elementos* de Euclides (Livro I, Proposição 1)**, usada para construir o triângulo equilátero com régua e compasso.\n\nA proporção matemática exata entre a altura e a largura dessa lente central é a raiz quadrada de três (√3 ≈ 1,732, chamada pelos antigos de 'medida do peixe'). Visualmente, ela encarna o conceito de limiar e geração: dois domínios separados (céu e terra, Sol e Lua, reagente A e reagente B) interseccionam-se para abrir uma zona compartilhada — o 'ventre' geométrico de onde nasce uma terceira realidade.",
+      "historicalContext": "Na arte cristã bizantina e gótica medieval, a lente da *Vesica Piscis* tornou-se a ***Mandorla*** (do italiano 'amêndoa'), moldura luminosa que envolve Cristo em Majestade ou a Virgem nos tímpanos das catedrais, simbolizando a interseção entre o divino e o humano. Mestres pedreiros medievais utilizavam a geometria da *Vesica* para traçar arcos ogivais pontiagudos e determinar proporções estruturais de plantas e rosáceas sem depender de cálculo decimal.\n\nNa filosofia hermética e na geometria sagrada renascentista (como em Albrecht Dürer e nos comentaristas de Vitrúvio), a *Vesica Piscis* funciona como a célula-mãe da Flor da Vida e como diagrama perfeito da *Coniunctio* alquímica.",
+      "circleUsage": "A *Vesica Piscis* é uma das ferramentas mais poderosas para escapar da monotonia de um único círculo centralizado: gere **dois círculos interseccionados** (iguais ou em razão áurea `r2 = r1 / φ`) e reserve a lente central para o símbolo do produto final da transmutação, enquanto os dois hemisférios externos carregam os reagentes!",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vesica_Piscis.svg?width=900",
+      "imageCaption": "Construção euclidiana da Vesica Piscis — interseção de dois círculos gerando a razão √3 e dois triângulos equiláteros.",
+      "tags": [
+        "mitologia",
+        "cristianismo",
+        "vesica-piscis",
+        "geometria",
+        "assimetria",
+        "coniunctio"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Vesica Piscis",
+          "url": "https://commons.wikimedia.org/wiki/File:Vesica_Piscis.svg"
+        },
+        {
+          "label": "World History Encyclopedia — Gothic Architecture",
+          "url": "https://www.worldhistory.org/Gothic_Architecture/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-flower-life",
+      "name": "Flor da Vida",
+      "latinName": "Flos Vitae / Roseta Hexagonal",
+      "glyph": "❀",
+      "unicode": "Padrão geométrico composto",
+      "symbolKey": "flower_of_life",
+      "category": "mitologias",
+      "origin": "Assíria (Palácio de Assurbanípal, c. 645 a.C.), Egito (Osireion) & Leonardo da Vinci",
+      "shortMeaning": "Malha hexagonal de círculos sobrepostos que codifica simetria cristalina, pétalas e proporções poligonais.",
+      "visualMotivation": "A **Flor da Vida** (e seu núcleo inicial de 7 círculos, a *Semente da Vida*) é construída pela repetição iterativa de círculos idênticos centrados nos pontos de interseção de uma **rede triangular hexagonal regular**. Cada novo círculo corta os vizinhos formando exatamente seis pétalas em *Vesica Piscis* ao redor de cada centro, gerando uma textura hipnótica de círculos e lentes sem nenhum traço arbitrário.\n\nDo ponto de vista estético-matemático, sua força reside no fato de ser uma **grade geradora universal**: conectando os centros de seus círculos, obtêm-se diretamente triângulos equiláteros, hexágonos, hexagramas e projeções bidimensionais de cubos (o chamado 'Cubo de Metatron' na geometria sagrada contemporânea).",
+      "historicalContext": "O padrão de círculos sobrepostos em malha hexagonal é um dos motivos ornamentais mais antigos e difundidos do mundo antigo: exemplos arqueológicos autênticos incluem o limiar de alabastro do palácio de **Assurbanípal em Nínive** (c. 645 a.C., hoje no Museu do Louvre), mosaicos romanos, colunas do templo **Osireion em Abidos** (Egito, grafite provavelmente do período ptolomaico ou romano) e a arte medieval europeia e islâmica.\n\nNo Renascimento, **Leonardo da Vinci** estudou extensivamente a geometria de flores de círculos sobrepostos em seus cadernos (*Codex Atlanticus*, fólios 307v e 459r), explorando áreas equivalentes, engrenagens e proporções florais. Nota historiográfica: o nome poético 'Flor da Vida' é uma cunhagem moderna do final do século XX, mas a construção geométrica é milenar e rigorosamente documentada.",
+      "circleUsage": "Na Proposta 3 (Sincretismo Mitológico & Geometria Sagrada), utilize a malha de 7 círculos da *Semente/Flor da Vida* em **traço fino semitransparente** no fundo do núcleo central, servindo de grade harmônica sobre a qual repousam polígonos mais grossos ou glifos planetários.",
+      "tags": [
+        "mitologia",
+        "geometria",
+        "flor-da-vida",
+        "hexagono",
+        "leonardo-da-vinci",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Overlapping circles grid",
+          "url": "https://commons.wikimedia.org/wiki/Category:Flower_of_Life"
+        },
+        {
+          "label": "World History Encyclopedia — Ashurbanipal",
+          "url": "https://www.worldhistory.org/Ashurbanipal/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-tree-life",
+      "name": "Árvore da Vida / 10 Sephiroth",
+      "latinName": "Arbor Vitae / Etz Chaim",
+      "glyph": "☥",
+      "unicode": "Grafo cabalístico (10 nós, 22 arestas)",
+      "symbolKey": "tree_of_life",
+      "category": "mitologias",
+      "origin": "Cabala Judaica (Sefer Yetzirah / Zohar) & Athanasius Kircher (1653)",
+      "shortMeaning": "Mapa das 10 emanações divinas (Sephiroth) e 22 caminhos (alfabeto hebraico) entre o infinito e a matéria.",
+      "visualMotivation": "A **Árvore da Vida** (*Etz Chaim*) é um **grafo hierárquico de 10 nós** (as *Sephiroth*, de *Kether* no ápice a *Malkuth* na base) organizados em **três pilares verticais** — o Pilar da Severidade à esquerda, o Pilar da Misericórdia à direita e o Pilar do Equilíbrio no centro — interligados por **22 arestas** correspondentes às 22 letras do alfabeto hebraico.\n\nGraficamente, a Árvore da Vida combina simetria bilateral estrita (pilares esquerdo e direito espelhados) com uma **assimetria vertical e direcional marcante**: o fluxo de criação desce de cima para baixo em um zigue-zague quebrado chamado **Raio Fulgurante** (*1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10*), transformando um diagrama estático em um circuito elétrico de emanação cósmica.",
+      "historicalContext": "A doutrina das dez *Sephiroth* e dos vinte e dois caminhos tem suas raízes no tratado místico judaico ***Sefer Yetzirah*** (*Livro da Formação*, sécs. III–VI) e floresceu na Provença e na Espanha medieval com o *Bahir* e o *Zohar* (séc. XIII). A partir do Renascimento, humanistas como **Giovanni Pico della Mirandola** (1463–1494), Johannes Reuchlin e Heinrich Khunrath integraram a Cabala ao hermetismo e à alquimia cristã.\n\nA versão diagramática exata que se tornou padrão no esoterismo ocidental (e que serviu de referência literal para a **Porta da Verdade** de Edward Elric em *Fullmetal Alchemist*) foi publicada pelo erudito jesuíta **Athanasius Kircher** em ***Oedipus Aegyptiacus*** (Vol. II, Roma, 1653), onde cada esfera e caminho recebe correspondências planetárias, angélicas e metálicas.",
+      "circleUsage": "Inscreva o grafo vertical da Árvore da Vida dentro de um círculo ou portal oval como esqueleto estrutural (Proposta 3). Para uma quebra de simetria magistral, desenhe os 22 caminhos em linhas finas suaves e destaque em **traço grosso luminoso** apenas o zigue-zague assimétrico do Raio Fulgurante ligando os 10 nós.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kircher_Tree_of_Life.png?width=900",
+      "imageCaption": "Diagrama das 10 Sephiroth e 22 caminhos publicado por Athanasius Kircher em Oedipus Aegyptiacus (1653).",
+      "tags": [
+        "mitologia",
+        "cabala",
+        "arvore-da-vida",
+        "sephiroth",
+        "kircher",
+        "fma"
+      ],
+      "sources": [
+        {
+          "label": "Internet Archive — Oedipus Aegyptiacus Vol. II (Athanasius Kircher, 1653)",
+          "url": "https://archive.org/details/AthanasiiKircheriOedipusAegyptiacusVolII1653"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy — Pico della Mirandola",
+          "url": "https://plato.stanford.edu/entries/pico-della-mirandola"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-chi-rho",
+      "name": "Chi-Rho / Cristograma",
+      "latinName": "Chrismon / Labarum",
+      "glyph": "☧",
+      "unicode": "U+2627",
+      "symbolKey": "chi_rho",
+      "category": "mitologias",
+      "origin": "Império Romano Tardio / Constantino I (séc. IV d.C.)",
+      "shortMeaning": "Monograma solar de seis raios fundindo as letras gregas Chi (Χ) e Rho (Ρ) em um eixo vertical assimétrico.",
+      "visualMotivation": "O ***Chi-Rho*** (☧, também chamado *Chrismon*) sobrepõe as duas primeiras letras maiúsculas da palavra grega *Christos* (ΧΡΙΣΤΟΣ): a letra **Chi (Χ)** em cruz diagonal e a letra **Rho (Ρ)** atravessando exatamente o ponto central de interseção. Do ponto de vista estritamente geométrico, essa fusão cria uma **estrela solar de 6 raios** (idêntica a um asterisco hexagonal), mas com uma **assimetria deliberada no topo direito** gerada pelo laço curvo do Rho.\n\nEssa pequena curva no ápice rompe a simetria rotacional pura sem desestabilizar a coluna vertical, conferindo ao glifo um ar instantâneo de estandarte, selo imperial e autoridade epigráfica.",
+      "historicalContext": "Antes do cristianismo, a ligadura `☧` já era usada por escribas e filólogos gregos nas margens de papiros como abreviatura de *chrestos* ('útil/excelente', marcando passagens importantes) e em moedas ptolomaicas. No século IV d.C., o imperador **Constantino I** transformou o *Chi-Rho* no estandarte militar imperial (*Labarum*) após a Batalha da Ponte Mílvia (312 d.C.), frequentemente inscrevendo-o dentro de uma coroa circular de louros flanqueado pelas letras **Alfa (Α)** e **Ômega (Ω)**.\n\nNa Idade Média e no Renascimento hermético-cristão (como nos escritos de Heinrich Khunrath e nos manifestos rosacruzes do século XVII), o monograma continuou a dialogar com círculos solares, rodas de seis raios e selos de proteção.",
+      "circleUsage": "Excelente como selo axial central em círculos de estética medieval/gótica ou acompanhado pelas letras `Α` e `Ω` à esquerda e à direita para criar equilíbrio horizontal em torno de um eixo vertical dominante. Seus seis braços conectam-se organicamente a anéis hexagonais e rosáceas.",
+      "tags": [
+        "mitologia",
+        "cristianismo",
+        "chi-rho",
+        "monograma",
+        "eixo-vertical",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Miscellaneous Symbols (U+2600)",
+          "url": "https://www.unicode.org/charts/PDF/U2600.pdf"
+        },
+        {
+          "label": "World History Encyclopedia — Chi-Rho",
+          "url": "https://www.worldhistory.org/Chi-Rho/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-triquetra",
+      "name": "Triquetra / Triskelion",
+      "latinName": "Triquetra / Triskelion",
+      "glyph": "☘",
+      "unicode": "Emblema composto (C₃ / D₃)",
+      "symbolKey": "triquetra",
+      "category": "mitologias",
+      "origin": "Neolítico Irlandês (Newgrange, c. 3200 a.C.) & Arte Celta / Insular",
+      "shortMeaning": "Fluxo ternário perpétuo, entrelaçamento sem fim e quiralidade rotacional (rotação sem espelhamento).",
+      "visualMotivation": "A **Triquetra** (três arcos pontiagudos entrelaçados em *Vesica Piscis* radial, frequentemente atravessados por um círculo) e seu parente mais antigo, o **Triskelion** (espiral tripla de três braços curvos), exploram a potência dinâmica da **simetria ternária (120°)**. Enquanto a Triquetra clássica possui simetria diedral (D₃, com eixos de espelhamento) e evoca um nó unicursal contínuo sem começo nem fim, a espiral tripla do Triskelion possui **simetria puramente rotacional quiral (C₃, sem reflexão)**.\n\nEssa ausência de espelhamento no Triskelion faz o cérebro humano perceber movimento rotativo perpétuo mesmo em uma imagem estática — uma lição valiosa de design cinético para círculos arcanos.",
+      "historicalContext": "A mais célebre espiral tripla da Antiguidade está esculpida na pedra de entrada do túmulo de passagem neolítico de **Newgrange**, na Irlanda (c. 3200 a.C.), alinhada astronomicamente ao solstício de inverno — muito antes da chegada dos povos celtas históricos. Mais tarde, na Idade do Ferro (cultura de La Tène) e na arte insular medieval (como no *Livro de Kells*, c. 800 d.C., e em pedras rúnicas escandinavas), a Triquetra floresceu como ornamento de entrelaçamento (*knotwork*) associado a tríades cosmológicas (terra, mar e céu) e, no cristianismo celta, à Santíssima Trindade.",
+      "circleUsage": "Use a Triquetra no centro de círculos de simetria ternária (N=3 ou N=6) para suavizar a dureza de triângulos retos com curvas orgânicas entrelaçadas. Aplique o princípio da **quiralidade rotacional (C₃)** do Triskelion nos anéis externos — inclinando arcos e setas todos no mesmo sentido — para dar sensação de rotação contínua ao círculo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Triple-Spiral-Symbol.svg?width=900",
+      "imageCaption": "Espiral Tripla (Triskelion de Newgrange) — exemplo clássico de simetria rotacional quiral (C₃) de 120°.",
+      "tags": [
+        "mitologia",
+        "celta",
+        "triquetra",
+        "triskelion",
+        "quiralidade",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "Wikimedia Commons — Triple Spiral Symbol",
+          "url": "https://commons.wikimedia.org/wiki/File:Triple-Spiral-Symbol.svg"
+        },
+        {
+          "label": "World History Encyclopedia — Newgrange",
+          "url": "https://www.worldhistory.org/Newgrange/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-vegvisir",
+      "name": "Vegvísir Islandês",
+      "latinName": "Vegvísir (Galdrastafur)",
+      "glyph": "᛭",
+      "unicode": "Galdrastafur composto (Manuscrito Huld, 1860)",
+      "symbolKey": "vegvisir",
+      "category": "runas",
+      "origin": "Islândia Pós-Medieval — Manuscrito Huld (ÍB 383 4to, 1860)",
+      "shortMeaning": "Bússola mágica de orientação ('aquele que mostra o caminho'); obra-prima de assimetria radial em 8 braços.",
+      "visualMotivation": "O ***Vegvísir*** é uma aula magistral de **quebra de simetria controlada sobre uma grade regular**. Sua espinha dorsal é uma rosa-dos-ventos rigorosamente simétrica de **8 raios separados por exatamente 45°**; contudo, **cada um dos oito braços termina em um conjunto completamente diferente de garfos, barras transversais, tridentes, ângulos e pontas**.\n\nO resultado visual é fascinante: à distância, o olho lê estabilidade radial e equilíbrio de bússola; de perto, cada direção revela um código gráfico irrepetível, evocando um instrumento de navegação arcano no qual cada ponto cardeal possui uma função própria.",
+      "historicalContext": "Do ponto de vista estritamente acadêmico, é fundamental desmistificar um anacronismo popular: o *Vegvísir* **não é um símbolo da Era Viking** (sécs. VIII–XI). Seu registro histórico mais antigo conhecido aparece apenas no século XIX, na página 60 do **Manuscrito Huld** (*ÍB 383 4to*, compilado por Geir Vigfússon em Akureyri, Islândia, em 1860), pertencente à tradição islandesa pós-medieval dos ***galdrastafir*** ('bastões mágicos', que sincretizavam folclore nórdico com a magia salomônica e cabalística da Europa continental).\n\nA legenda original do manuscrito declara: *\"Se este signo for carregado, jamais se perderá o caminho em tempestades ou mau tempo, mesmo quando o caminho não for conhecido.\"* Sua arquitetura de oito hastes distintas tornou-o uma das referências mais inspiradoras para o design procedural moderno.",
+      "circleUsage": "O *Vegvísir* é a referência-ouro da **Proposta 4 (Grimório Rúnico & Sigilo Procedural)**: em vez de repetir o mesmo ornamento nos 8 raios de uma estrela, gere **terminações únicas por raio** (combinando setas, travessões e forquilhas derivadas da semente) dentro de um anel de runas Elder Futhark.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vegvisir-huld-p60.png?width=900",
+      "imageCaption": "Vegvísir original do Manuscrito Huld (ÍB 383 4to, p. 60, Islândia, 1860) — 8 raios a 45° com terminações assimétricas.",
+      "tags": [
+        "runas",
+        "nordico",
+        "vegvisir",
+        "galdrastafir",
+        "assimetria",
+        "grimorios"
+      ],
+      "sources": [
+        {
+          "label": "Handrit.is (Biblioteca Nacional da Islândia) — Manuscrito Huld (ÍB 383 4to)",
+          "url": "https://handrit.is/manuscript/view/is/IB04-0383"
+        },
+        {
+          "label": "Wikimedia Commons — Vegvísir (Huld p. 60)",
+          "url": "https://commons.wikimedia.org/wiki/File:Vegvisir-huld-p60.png"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-valknut",
+      "name": "Valknut",
+      "latinName": "Valknut ('Nó dos Caídos')",
+      "glyph": "❖",
+      "unicode": "Nó geométrico composto (3 triângulos)",
+      "symbolKey": "valknut",
+      "category": "runas",
+      "origin": "Escandinávia da Era Viking (Pedras de Tängelgårda & Stora Hammars, sécs. VII–IX)",
+      "shortMeaning": "Três triângulos entrelaçados associados a Odin, à passagem entre mundos e ao vínculo do destino.",
+      "visualMotivation": "O **Valknut** consiste em **três triângulos equiláteros entrelaçados** de modo que cada triângulo passa por cima e por baixo dos outros dois (formando um nó borromeano em sua versão tricursal, ou um laço contínuo único em sua versão unicursal). Essa sobreposição descentralizada produz **nove vértices** (número sagrado na cosmologia nórdica, dos Nove Mundos de *Yggdrasil*) e uma silhueta de alta densidade angular sem nenhuma curva.\n\nAo contrário de um triângulo único estático, o entrelaçamento de três planos inclinados cria sensação imediata de profundidade tridimensional e travamento mecânico indestrutível — como uma fechadura geométrica.",
+      "historicalContext": "O símbolo é autenticamente atestado na arqueologia escandinava da Era Vendel e da Era Viking: surge gravado nas pedras historiadas de **Stora Hammars** e **Tängelgårda** (Gotlândia, Suécia, sécs. VII–IX), sempre em cenas associadas a guerreiros caídos, corvos e à figura de **Odin**, bem como entalhado na madeira do célebre barco funerário de **Oseberg** (Noruega, c. 834 d.C.).\n\nHistoriadores e filólogos ressaltam que o nome moderno *Valknut* (do norueguês para 'nó dos mortos em batalha') não aparece nas sagas medievais — foi cunhado posteriormente para descrever o motivo arqueológico, que estudiosos como Hilda Ellis Davidson relacionam ao poder de Odin de 'atar e desatar' a mente dos guerreiros em batalha.",
+      "circleUsage": "Por ser inteiramente composto de linhas retas agudas em 60°, o Valknut gera um contraste dramático quando inscrito no centro de anéis perfeitamente circulares. Combine-o com molduras rúnicas de alto contraste monocromático e simetria ternária (3 ou 9 nós satélites).",
+      "tags": [
+        "runas",
+        "nordico",
+        "valknut",
+        "odin",
+        "triangulo",
+        "geometria"
+      ],
+      "sources": [
+        {
+          "label": "World History Encyclopedia — Viking Art & Symbols",
+          "url": "https://www.worldhistory.org/Viking_Art/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-labrys",
+      "name": "Labrys Minoico",
+      "latinName": "Labrys (Bipennis)",
+      "glyph": "⚒",
+      "unicode": "Emblema arcaico (U+2692 ref.)",
+      "symbolKey": "labrys",
+      "category": "runas",
+      "origin": "Creta Minoica (Palácio de Cnossos, c. 1700–1400 a.C.)",
+      "shortMeaning": "Machado ritual de lâmina dupla, simetria bilateral de corte, soberania sagrada e raiz do Labirinto.",
+      "visualMotivation": "O ***Labrys*** apresenta uma das silhuetas mais reconhecíveis do Mediterrâneo da Idade do Bronze: um **cabo vertical central** ladeado por **duas lâminas curvas simétricas** em forma de asas de borboleta ou crescentes espelhados voltados para fora. Visualmente, o símbolo funde a rigidez do eixo axial (linha reta) com a expansão côncava/convexa de duas meias-luas opostas, equilibrando perfeitamente peso e leveza.\n\nEm selos e afrescos minoicos, as lâminas eram frequentemente duplicadas em camadas concêntricas (lâmina dentro de lâmina), acentuando seu caráter cerimonial — muitos *labrydes* de bronze e ouro encontrados em cavernas sagradas de Creta eram finos demais para uso prático em batalha, provando sua natureza puramente ritual e simbólica.",
+      "historicalContext": "O termo *labrys* (provavelmente de origem lídia ou pré-grega, preservado por Plutarco) designava o machado ritual de dois gumes que constituía o emblema religioso supremo da **civilização minoica** em Creta (especialmente em Cnossos, Zakros e na caverna de Arkalochori). A palavra ***labirinto*** (*labyrinthos*) é amplamente associada pelos linguistas à expressão 'Casa do Machado Duplo', referindo-se ao complexo palacial de Cnossos onde o símbolo aparecia gravado em pilares de pedra.\n\nCuriosamente, na iconografia minoica, o *Labrys* nunca aparece empunhado por figuras masculinas, mas quase sempre por divindades femininas ou sacerdotisas, frequentemente entre os chifres de consagração de um touro — ligando-o a rituais de renovação e soberania.",
+      "circleUsage": "No Gerador de Círculos, o *Labrys* atua como **âncora axial de corte e equilíbrio** (semelhante ao Caduceu, mas com presença mais arcaica e geométrica). Fica impecável no núcleo de círculos inspirados em labirintos concêntricos (como Chartres) ou pareado a dois crescentes lunares nos flancos.",
+      "tags": [
+        "runas",
+        "minoico",
+        "labrys",
+        "labirinto",
+        "eixo-vertical",
+        "simbolos"
+      ],
+      "sources": [
+        {
+          "label": "World History Encyclopedia — Minoan Civilization",
+          "url": "https://www.worldhistory.org/Minoan_Civilization/"
+        },
+        {
+          "label": "World History Encyclopedia — Labyrinth",
+          "url": "https://www.worldhistory.org/Labyrinth/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-fehu",
+      "name": "Runa Fehu (ᚠ) & Algiz (ᛉ)",
+      "latinName": "Fehu / Algiz (Elder Futhark)",
+      "glyph": "ᚠ",
+      "unicode": "U+16A0 / U+16C9",
+      "symbolKey": "fehu",
+      "category": "runas",
+      "origin": "Escrita Rúnica Germânica — Elder Futhark (sécs. II–VIII d.C.)",
+      "shortMeaning": "Energia móvel e prosperidade (Fehu ᚠ) pareada à proteção bifurcada de guarda (Algiz ᛉ).",
+      "visualMotivation": "As runas do ***Elder Futhark*** foram projetadas sob uma restrição ergonômica e material implacável: eram **entalhadas a faca em madeira, osso ou pedra**, onde curvas e traços perfeitamente horizontais (paralelos às fibras da madeira) lascavam ou ficavam ilegíveis. Por isso, toda a geometria rúnica obedece a **hastes verticais rígidas cortadas por ramos diagonais ascendentes ou descendentes**.\n\nEm ***Fehu*** (`ᚠ`, primeira runa do alfabeto, 'gado/riqueza móvel'), dois ramos diagonais projetam-se para cima e para a direita a partir de uma única haste vertical, criando um vetor assimétrico de impulso e transmissão. Já em ***Algiz*** (`ᛉ`, decima quinta runa, valor fonético *-z* / *elhaz*), dois ramos simétricos abrem-se em 'Y' no topo da haste central, lembrando chifres de alce ou braços erguidos em escudo — a forma gráfica mais icônica de defesa e canalização vertical.",
+      "historicalContext": "O *Elder Futhark* (24 runas, nomeado a partir dos seis primeiros sons: F-U-Þ-A-R-K) é a forma mais antiga do alfabeto rúnico, atestado em cerca de 400 inscrições arqueológicas entre os séculos II e VIII d.C. (como o Pente de Vimose, a Pedra de Kylver e os chifres de ouro de Gallehus). Historicamente, as runas eram antes de tudo um **sistema de escrita prática** para marcar posse, memoriais e nomes, mas também aparecem em amuletos (bracteatas de ouro) e invocações poéticas como a *Sigrdrífumál* na *Edda Poética*.\n\nNa estética dos círculos arcanos modernos (e diretamente na nossa Referência 6), as 24 runas substituem as inscrições latinas nos anéis perimetrais, criando uma textura epigráfica angular e tribal.",
+      "circleUsage": "Use `fehu` (e seu par `algiz`) em **anéis tipográficos perimetrais** ou nos vértices nodais da Proposta 4: o contraste entre os traços estritamente retilíneos das runas e a curvatura limpa dos anéis concêntricos cria leitura nítida mesmo em resoluções pequenas. `Algiz` também funciona com perfeição como terminação protetora em pontas de raios radiais.",
+      "tags": [
+        "runas",
+        "elder-futhark",
+        "fehu",
+        "algiz",
+        "nordico",
+        "tipografia-circular"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Runic Block (U+16A0)",
+          "url": "https://www.unicode.org/charts/PDF/U16A0.pdf"
+        },
+        {
+          "label": "World History Encyclopedia — Runes",
+          "url": "https://www.worldhistory.org/Runes/"
+        }
+      ]
+    },
+    {
+      "id": "sym-ind-othala",
+      "name": "Runa Othala (ᛟ) & Sowilo (ᛋ)",
+      "latinName": "Othala / Sowilo (Elder Futhark)",
+      "glyph": "ᛟ",
+      "unicode": "U+16DF / U+16CB",
+      "symbolKey": "othala",
+      "category": "runas",
+      "origin": "Escrita Rúnica Germânica — Elder Futhark (sécs. II–VIII d.C.)",
+      "shortMeaning": "Herança, recinto fechado e ancoragem (Othala ᛟ) em contraste com o relâmpago solar (Sowilo ᛋ).",
+      "visualMotivation": "***Othala*** (`ᛟ`, 24ª e última runa do *Elder Futhark*, valor fonético `/o/`, 'propriedade ancestral/herança') distingue-se visualmente da maioria das outras runas por possuir um **losango fechado no topo** sustentado por duas pernas diagonais cruzadas na base — como uma casa, um recinto cercado ou um laço de contenção territorial.\n\nEm contraponto direto, ***Sowilo*** (`ᛋ`, 16ª runa, 'Sol') abandona qualquer fechamento e reduz-se a um **zigue-zague diagonal em raio** de três segmentos retos, capturando a descarga súbita da luz solar ou do relâmpago sem violar a regra rúnica da ausência de curvas. Juntas, elas ilustram os dois extremos expressivos do *Elder Futhark*: o recinto estável (`ᛟ`) e o vetor cinético puro (`ᛋ`).",
+      "historicalContext": "Enquanto *Fehu* (`ᚠ`) abre o ciclo de 24 runas representando a riqueza móvel (rebanhos), *Othala* (`ᛟ`) fecha o *Elder Futhark* representando o patrimônio imóvel, a terra herdada e a linhagem — estrutura circular que reflete a organização social dos povos germânicos antigos. Atestada em inscrições clássicas como a Pedra de Kylver (Gotlândia, c. 400 d.C.) e a Pedra de Tune (Noruega), *Othala* possui grande valor epigráfico e histórico.\n\n*Nota historiográfica importante:* tanto *Othala* (em variante estilizada com serifa) quanto *Sowilo* duplicada foram apropriadas de forma ilegítima por regimes extremistas no século XX; no estudo acadêmico da epigrafia germânica e na arte fantástica histórica, utilizam-se estritamente suas formas autênticas do *Elder Futhark* clássico em contexto neutro e erudito.",
+      "circleUsage": "No Gerador de Círculos, `othala` funciona como um excelente **selo de ancoragem e fechamento** na base (6 horas) ou em medalhões de contenção, graças ao seu losango fechado e base estável em 'A' invertido. Já `sowilo` serve como acento cinético em anéis rúnicos ou raios diagonais de descarga energética.",
+      "tags": [
+        "runas",
+        "elder-futhark",
+        "othala",
+        "sowilo",
+        "nordico",
+        "grimorios"
+      ],
+      "sources": [
+        {
+          "label": "Unicode Consortium — Runic Block (U+16A0)",
+          "url": "https://www.unicode.org/charts/PDF/U16A0.pdf"
+        },
+        {
+          "label": "World History Encyclopedia — Runes",
+          "url": "https://www.worldhistory.org/Runes/"
+        }
+      ]
+    }
+  ]
+}
