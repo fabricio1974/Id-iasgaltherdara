@@ -1,5 +1,5 @@
 /**
- * OPUS MAGNUM — Milanote-style Infinite Canvas Engine
+ * OPUS MAGNUM — Authentic Dark Milanote Infinite Canvas Engine
  * Pure ES Module, zero external dependencies.
  */
 
@@ -12,6 +12,15 @@ import {
 
 const STORAGE_EXCLUDED_KEY = 'alchemy_canon_excluded_v1';
 const STORAGE_POSITIONS_KEY = 'alchemy_node_positions_v1';
+const STORAGE_USER_NOTES_KEY = 'alchemy_user_notes_v1';
+
+const CLUSTER_TAB_LABELS = {
+  'cluster-history': 'I. História',
+  'cluster-symbology': 'II. Simbologia',
+  'cluster-mythology': 'III. Mitologias',
+  'cluster-visual-refs': 'IV. Animes & Refs',
+  'cluster-proposals': 'V. 4 Propostas',
+};
 
 // ============================================================================
 // Application State
@@ -19,19 +28,26 @@ const STORAGE_POSITIONS_KEY = 'alchemy_node_positions_v1';
 
 const state = {
   board: { clusters: [], nodes: [], edges: [] },
+  clusterEls: new Map(),
   nodeMap: new Map(),
   nodeEls: new Map(),
+  userNotes: [],
+  userNoteEls: new Map(),
   excludedIds: new Set(),
   customPositions: {},
   showExcluded: true,
+  connectorMode: 'all', // 'all' | 'hover'
+  tagDrawerOpen: false,
+  tagSearchQuery: '',
   searchQuery: '',
   activeTags: new Set(),
   hoveredNodeId: null,
   proposalSeeds: new Map(),
   proposalOpts: new Map(),
+  reflowTimer: null,
 
   // Viewport camera
-  cam: { x: 80, y: 120, scale: 0.55 },
+  cam: { x: 88, y: 80, scale: 0.55 },
   spacePressed: false,
   isPanning: false,
   panStart: { x: 0, y: 0, camX: 0, camY: 0 },
@@ -42,7 +58,7 @@ const state = {
   pinchStartScale: 1,
   pinchMid: { x: 0, y: 0 },
 
-  // Dragging node
+  // Dragging node or user note
   draggingNode: null,
   dragStart: { mouseX: 0, mouseY: 0, nodeX: 0, nodeY: 0 },
 
@@ -59,19 +75,39 @@ const dom = {
   viewport: document.getElementById('viewport'),
   world: document.getElementById('world'),
   clustersLayer: document.getElementById('clusters-layer'),
+  edgesLayer: document.getElementById('edges-layer'),
   edgesPaths: document.getElementById('edges-paths'),
   edgesLabels: document.getElementById('edges-labels'),
   nodesLayer: document.getElementById('nodes-layer'),
+  brandFitAll: document.getElementById('brand-fit-all'),
   clusterNav: document.getElementById('cluster-nav'),
+  searchInput: document.getElementById('search-input'),
+  searchClear: document.getElementById('search-clear'),
+  canonCounter: document.getElementById('canon-counter'),
+  openCanonModal: document.getElementById('open-canon-modal'),
+
+  // Left vertical Milanote rail
+  railAddNote: document.getElementById('rail-add-note'),
+  railToggleTags: document.getElementById('rail-toggle-tags'),
+  railTagsBadge: document.getElementById('rail-tags-badge'),
+  railToggleEdges: document.getElementById('rail-toggle-edges'),
+  railEdgesMode: document.getElementById('rail-edges-mode'),
+  railToggleExcluded: document.getElementById('rail-toggle-excluded'),
+  excludedBadge: document.getElementById('excluded-badge'),
+  railOpenCanon: document.getElementById('rail-open-canon'),
+  fitAll: document.getElementById('fit-all'),
+  resetLayout: document.getElementById('reset-layout'),
+
+  // Floating Tag Filter Drawer
+  tagDrawer: document.getElementById('tag-drawer'),
+  tagDrawerClose: document.getElementById('tag-drawer-close'),
+  tagDrawerCount: document.getElementById('tag-drawer-count'),
+  tagSearchInput: document.getElementById('tag-search-input'),
   tagsList: document.getElementById('tags-list'),
   tagsReset: document.getElementById('tags-reset'),
   tagsFocus: document.getElementById('tags-focus'),
-  searchInput: document.getElementById('search-input'),
-  searchClear: document.getElementById('search-clear'),
-  toggleShowExcluded: document.getElementById('toggle-show-excluded'),
-  excludedBadge: document.getElementById('excluded-badge'),
-  canonCounter: document.getElementById('canon-counter'),
-  openCanonModal: document.getElementById('open-canon-modal'),
+
+  // Canonical DB Modal
   canonModal: document.getElementById('canon-modal'),
   statCanonCount: document.getElementById('stat-canon-count'),
   statExcludedCount: document.getElementById('stat-excluded-count'),
@@ -83,17 +119,19 @@ const dom = {
   btnCopyCanon: document.getElementById('btn-copy-canon'),
   btnDownloadCanon: document.getElementById('btn-download-canon'),
   btnRestoreAll: document.getElementById('btn-restore-all'),
+
+  // Lightbox Modal
   lightboxModal: document.getElementById('lightbox-modal'),
   lightboxMedia: document.getElementById('lightbox-media'),
   lightboxTitle: document.getElementById('lightbox-title'),
   lightboxCaption: document.getElementById('lightbox-caption'),
   lightboxBody: document.getElementById('lightbox-body'),
   lightboxSources: document.getElementById('lightbox-sources'),
+
+  // Zoom & Minimap
   zoomIn: document.getElementById('zoom-in'),
   zoomOut: document.getElementById('zoom-out'),
   zoomReset: document.getElementById('zoom-reset'),
-  fitAll: document.getElementById('fit-all'),
-  resetLayout: document.getElementById('reset-layout'),
   minimapCanvas: document.getElementById('minimap-canvas'),
   minimapCoords: document.getElementById('minimap-coords'),
   toastContainer: document.getElementById('toast-container'),
@@ -123,6 +161,16 @@ function loadPersistedState() {
   } catch {
     state.customPositions = {};
   }
+
+  try {
+    const rawNotes = localStorage.getItem(STORAGE_USER_NOTES_KEY);
+    if (rawNotes) {
+      const arr = JSON.parse(rawNotes);
+      if (Array.isArray(arr)) state.userNotes = arr;
+    }
+  } catch {
+    state.userNotes = [];
+  }
 }
 
 function saveExcludedState() {
@@ -136,6 +184,14 @@ function saveExcludedState() {
 function savePositionsState() {
   try {
     localStorage.setItem(STORAGE_POSITIONS_KEY, JSON.stringify(state.customPositions));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function saveUserNotesState() {
+  try {
+    localStorage.setItem(STORAGE_USER_NOTES_KEY, JSON.stringify(state.userNotes));
   } catch {
     // Ignore storage quota errors
   }
@@ -191,6 +247,20 @@ function showToast(message) {
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
+}
+
+function isTypingTarget(el) {
+  if (!el) return false;
+  return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable;
+}
+
+function getVisibleViewportCenter() {
+  const railW = 64;
+  const topH = 48;
+  return {
+    x: railW + (window.innerWidth - railW) / 2,
+    y: topH + (window.innerHeight - topH) / 2,
+  };
 }
 
 // ============================================================================
@@ -262,6 +332,7 @@ function getWorldBounds(onlyNodeIds = null) {
   for (const n of state.board.nodes) {
     if (onlyNodeIds && !onlyNodeIds.has(n.id)) continue;
     const el = state.nodeEls.get(n.id);
+    if (el && el.classList.contains('is-excluded-hidden')) continue;
     const w = n.w || (el ? el.offsetWidth : 340);
     const h = el ? el.offsetHeight : 260;
     minX = Math.min(minX, n.x);
@@ -270,23 +341,36 @@ function getWorldBounds(onlyNodeIds = null) {
     maxY = Math.max(maxY, n.y + h);
   }
 
+  if (!onlyNodeIds) {
+    for (const note of state.userNotes) {
+      const el = state.userNoteEls.get(note.id);
+      const w = note.w || (el ? el.offsetWidth : 280);
+      const h = el ? el.offsetHeight : 160;
+      minX = Math.min(minX, note.x);
+      minY = Math.min(minY, note.y);
+      maxX = Math.max(maxX, note.x + w);
+      maxY = Math.max(maxY, note.y + h);
+    }
+  }
+
   if (!isFinite(minX)) return { minX: 0, minY: 0, maxX: 1600, maxY: 1000 };
   return { minX, minY, maxX, maxY };
 }
 
 function fitBounds(bounds, animate = true) {
-  const padTop = 132;
+  const padLeft = 88;
+  const padRight = 32;
+  const padTop = 68;
   const padBottom = 64;
-  const padX = 48;
-  const vw = window.innerWidth - padX * 2;
-  const vh = window.innerHeight - padTop - padBottom;
+  const vw = Math.max(200, window.innerWidth - padLeft - padRight);
+  const vh = Math.max(200, window.innerHeight - padTop - padBottom);
   const bw = Math.max(200, bounds.maxX - bounds.minX);
   const bh = Math.max(200, bounds.maxY - bounds.minY);
   const scale = clamp(Math.min(vw / bw, vh / bh), 0.16, 1.15);
 
   const cx = (bounds.minX + bounds.maxX) / 2;
   const cy = (bounds.minY + bounds.maxY) / 2;
-  const targetX = window.innerWidth / 2 - cx * scale;
+  const targetX = padLeft + vw / 2 - cx * scale;
   const targetY = padTop + vh / 2 - cy * scale;
 
   if (animate) {
@@ -301,18 +385,141 @@ function focusCluster(clusterId) {
   const cluster = state.board.clusters.find((c) => c.id === clusterId);
   if (!cluster) return;
   fitBounds(
-    { minX: cluster.x - 20, minY: cluster.y - 20, maxX: cluster.x + cluster.w + 20, maxY: cluster.y + cluster.h + 20 },
+    {
+      minX: cluster.x - 24,
+      minY: cluster.y - 20,
+      maxX: cluster.x + cluster.w + 24,
+      maxY: cluster.y + cluster.h + 24,
+    },
     true
   );
 }
 
 // ============================================================================
-// Rendering Clusters, Nodes, and Edges
+// Automatic Non-Overlapping Column Reflow & Dynamic Cluster Sizing
+// ============================================================================
+
+function scheduleReflow(delay = 80) {
+  if (state.reflowTimer) clearTimeout(state.reflowTimer);
+  state.reflowTimer = setTimeout(() => {
+    state.reflowTimer = null;
+    reflowClusterLayouts();
+  }, delay);
+}
+
+function reflowClusterLayouts() {
+  if (!state.board.clusters.length) return;
+
+  // 1. Group clusters into horizontal rows by their original Y coordinate (150px bucket)
+  const sortedClusters = [...state.board.clusters].sort(
+    (a, b) => a._origY - b._origY || a._origX - b._origX
+  );
+
+  const rows = [];
+  for (const c of sortedClusters) {
+    let row = rows.find((r) => Math.abs(c._origY - r.anchorY) <= 150);
+    if (!row) {
+      row = { anchorY: c._origY, minOrigY: c._origY, clusters: [] };
+      rows.push(row);
+    }
+    row.minOrigY = Math.min(row.minOrigY, c._origY);
+    row.clusters.push(c);
+  }
+
+  let prevRowMaxBottom = null;
+
+  // 2. Reflow each row top-to-bottom with a clean 120px breathing gap between rows
+  for (const row of rows) {
+    const rowTop = prevRowMaxBottom === null ? row.minOrigY : prevRowMaxBottom + 120;
+    let rowMaxBottom = rowTop;
+
+    for (const cluster of row.clusters) {
+      cluster.x = cluster._origX;
+      cluster.y = rowTop;
+
+      const clusterNodes = state.board.nodes.filter((n) => n.clusterId === cluster.id);
+      const autoNodes = clusterNodes.filter((n) => !state.customPositions[n.id]);
+
+      // Group auto-layout nodes into vertical columns by _origX (40px tolerance)
+      autoNodes.sort((a, b) => a._origX - b._origX || a._origY - b._origY);
+      const columns = [];
+      for (const node of autoNodes) {
+        let col = columns.find((c) => Math.abs(node._origX - c.anchorX) <= 40);
+        if (!col) {
+          col = { anchorX: node._origX, nodes: [] };
+          columns.push(col);
+        }
+        col.nodes.push(node);
+      }
+
+      let maxBottom = cluster.y + 92;
+      let maxRight = cluster.x + cluster._origW - 40;
+      let hasVisibleNode = false;
+
+      for (const col of columns) {
+        col.nodes.sort((a, b) => a._origY - b._origY);
+        let cursorY = cluster.y + 92;
+
+        for (const node of col.nodes) {
+          const el = state.nodeEls.get(node.id);
+          if (!el) continue;
+
+          node.x = node._origX;
+          if (el.classList.contains('is-excluded-hidden')) {
+            node.y = cursorY;
+            el.style.left = `${node.x}px`;
+            el.style.top = `${node.y}px`;
+            continue;
+          }
+
+          node.y = cursorY;
+          el.style.left = `${node.x}px`;
+          el.style.top = `${node.y}px`;
+
+          const w = el.offsetWidth || node.w || 350;
+          const h = el.offsetHeight || 240;
+
+          hasVisibleNode = true;
+          maxBottom = Math.max(maxBottom, node.y + h);
+          maxRight = Math.max(maxRight, node.x + w);
+          cursorY += h + 26; // 26px clean Milanote vertical gutter
+        }
+      }
+
+      if (hasVisibleNode) {
+        cluster.h = Math.max(320, maxBottom - cluster.y + 44);
+        cluster.w = Math.max(cluster._origW, maxRight - cluster.x + 40);
+      } else {
+        cluster.h = cluster._origH;
+        cluster.w = cluster._origW;
+      }
+
+      const frameEl = state.clusterEls.get(cluster.id);
+      if (frameEl) {
+        frameEl.style.left = `${cluster.x}px`;
+        frameEl.style.top = `${cluster.y}px`;
+        frameEl.style.width = `${cluster.w}px`;
+        frameEl.style.height = `${cluster.h}px`;
+      }
+
+      rowMaxBottom = Math.max(rowMaxBottom, cluster.y + cluster.h);
+    }
+
+    prevRowMaxBottom = rowMaxBottom;
+  }
+
+  renderEdges();
+  renderMinimap();
+}
+
+// ============================================================================
+// Rendering Clusters, Nodes, User Notes & Edges
 // ============================================================================
 
 function renderClusters() {
   dom.clustersLayer.innerHTML = '';
   dom.clusterNav.innerHTML = '';
+  state.clusterEls.clear();
 
   const countsByCluster = new Map();
   for (const n of state.board.nodes) {
@@ -328,7 +535,7 @@ function renderClusters() {
     frame.style.top = `${cluster.y}px`;
     frame.style.width = `${cluster.w}px`;
     frame.style.height = `${cluster.h}px`;
-    frame.style.borderTop = `3px solid ${color}`;
+    frame.style.borderTop = `2px solid ${color}`;
 
     const count = countsByCluster.get(cluster.id) || 0;
     frame.innerHTML = `
@@ -341,10 +548,14 @@ function renderClusters() {
       </div>
     `;
     dom.clustersLayer.appendChild(frame);
+    state.clusterEls.set(cluster.id, frame);
 
-    // Quick-jump button in top HUD
-    const shortTitle = cluster.title.split('—')[0].split('&')[0].trim();
+    // Sleek Milanote-style topbar cluster jump tab
+    const shortTitle =
+      CLUSTER_TAB_LABELS[cluster.id] ||
+      cluster.title.split('—')[0].split(',')[0].split('&')[0].trim();
     const jumpBtn = document.createElement('button');
+    jumpBtn.type = 'button';
     jumpBtn.className = 'cluster-jump-btn';
     jumpBtn.title = `Ir para: ${cluster.title}`;
     jumpBtn.innerHTML = `<span class="cluster-jump-dot" style="background:${color}"></span><span>${escapeHtml(shortTitle)}</span>`;
@@ -377,6 +588,11 @@ function createCardElement(node) {
 
   const isExcluded = state.excludedIds.has(node.id);
 
+  // Pinboard style: for `image` cards, place the archival-backed media cleanly at the top
+  if (node.type === 'image' && node.image) {
+    el.appendChild(createImageFigure(node));
+  }
+
   // Header
   const header = document.createElement('div');
   header.className = 'card-header';
@@ -403,6 +619,14 @@ function createCardElement(node) {
   header.appendChild(canonBtn);
   el.appendChild(header);
 
+  // Caption for `image` cards right below header
+  if (node.type === 'image' && node.image && node.imageCaption) {
+    const cap = document.createElement('div');
+    cap.className = 'card-caption';
+    cap.textContent = node.imageCaption;
+    el.appendChild(cap);
+  }
+
   // Symbol Visual
   if (node.type === 'symbol') {
     const stage = document.createElement('div');
@@ -412,14 +636,14 @@ function createCardElement(node) {
     } else {
       stage.innerHTML = renderSymbolSVG(node.symbolKey || 'philosopher_stone', {
         color: getClusterColor(node.clusterId),
-        size: 78,
+        size: 76,
       });
     }
     el.appendChild(stage);
   }
 
-  // Image Visual (for `image` cards or `note` cards with optional image)
-  if ((node.type === 'image' || node.type === 'note') && node.image) {
+  // Image Visual for `note` cards with optional image
+  if (node.type === 'note' && node.image) {
     el.appendChild(createImageFigure(node));
     if (node.imageCaption) {
       const cap = document.createElement('div');
@@ -491,7 +715,7 @@ function createCardElement(node) {
   });
 
   // Card drag initiation
-  el.addEventListener('pointerdown', (e) => onNodePointerDown(e, node, el));
+  el.addEventListener('pointerdown', (e) => onNodePointerDown(e, node, el, false));
 
   return el;
 }
@@ -506,13 +730,18 @@ function createImageFigure(node) {
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
 
+  img.addEventListener('load', () => {
+    scheduleReflow(80);
+  });
+
   img.addEventListener('error', () => {
     wrap.innerHTML = `
       <div class="img-fallback">
-        ${renderSymbolSVG(node.symbolKey || 'ouroboros', { color: '#6c7489', size: 46 })}
+        ${renderSymbolSVG(node.symbolKey || 'ouroboros', { color: '#6c6457', size: 44 })}
         <span>Imagem indisponível offline/remota<br><small>${escapeHtml(node.imageCaption || node.title)}</small></span>
       </div>
     `;
+    scheduleReflow(80);
   });
 
   const hint = document.createElement('span');
@@ -645,7 +874,7 @@ function updateCanonButtonLabel(btn, isExcluded) {
   if (isExcluded) {
     btn.innerHTML = `<span class="default-label">✕ Removido</span><span class="hover-label">↺ Restaurar</span>`;
   } else {
-    btn.innerHTML = `<span class="default-label">✓ Canônico</span><span class="hover-label">✕ Remover do Banco</span>`;
+    btn.innerHTML = `<span class="default-label">✓ Canônico</span><span class="hover-label">✕ Remover</span>`;
   }
 }
 
@@ -653,6 +882,7 @@ function renderNodes() {
   dom.nodesLayer.innerHTML = '';
   state.nodeMap.clear();
   state.nodeEls.clear();
+  state.userNoteEls.clear();
 
   for (const node of state.board.nodes) {
     if (state.customPositions[node.id]) {
@@ -664,6 +894,121 @@ function renderNodes() {
     state.nodeEls.set(node.id, el);
     dom.nodesLayer.appendChild(el);
   }
+
+  for (const note of state.userNotes) {
+    const el = createUserNoteElement(note);
+    state.userNoteEls.set(note.id, el);
+    dom.nodesLayer.appendChild(el);
+  }
+}
+
+// ============================================================================
+// User Sticky Notes (+ Nota)
+// ============================================================================
+
+function createUserNoteElement(note) {
+  const el = document.createElement('article');
+  el.className = 'node-card is-user-note';
+  el.dataset.userNoteId = note.id;
+  el.style.left = `${note.x}px`;
+  el.style.top = `${note.y}px`;
+  el.style.width = `${note.w || 280}px`;
+
+  const header = document.createElement('div');
+  header.className = 'user-note-header';
+
+  const badge = document.createElement('span');
+  badge.className = 'user-note-badge';
+  badge.textContent = 'Nota Livre';
+
+  const delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'btn-delete-note';
+  delBtn.title = 'Excluir nota';
+  delBtn.setAttribute('aria-label', 'Excluir nota');
+  delBtn.textContent = '✕';
+  delBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    deleteUserNote(note.id);
+  });
+
+  header.appendChild(badge);
+  header.appendChild(delBtn);
+
+  const titleEl = document.createElement('h3');
+  titleEl.className = 'user-note-title';
+  titleEl.contentEditable = 'true';
+  titleEl.spellcheck = false;
+  titleEl.dataset.placeholder = 'Título da nota...';
+  titleEl.textContent = note.title || '';
+
+  const bodyEl = document.createElement('div');
+  bodyEl.className = 'user-note-body';
+  bodyEl.contentEditable = 'true';
+  bodyEl.dataset.placeholder = 'Escreva suas anotações, ideias ou referências...';
+  bodyEl.textContent = note.body || '';
+
+  const syncText = () => {
+    note.title = titleEl.textContent.trim();
+    note.body = bodyEl.textContent;
+    saveUserNotesState();
+  };
+
+  titleEl.addEventListener('input', syncText);
+  bodyEl.addEventListener('input', syncText);
+  titleEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      bodyEl.focus();
+    }
+  });
+
+  el.appendChild(header);
+  el.appendChild(titleEl);
+  el.appendChild(bodyEl);
+
+  el.addEventListener('pointerdown', (e) => onNodePointerDown(e, note, el, true));
+  return el;
+}
+
+function addUserNoteAtViewportCenter() {
+  const center = getVisibleViewportCenter();
+  const noteW = 280;
+  const noteH = 160;
+  const jitter = (state.userNotes.length % 5) * 16;
+  const worldX = Math.round((center.x - state.cam.x) / state.cam.scale - noteW / 2 + jitter);
+  const worldY = Math.round((center.y - state.cam.y) / state.cam.scale - noteH / 2 + jitter);
+
+  const note = {
+    id: `user-note-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    x: worldX,
+    y: worldY,
+    w: noteW,
+    title: '',
+    body: '',
+  };
+
+  state.userNotes.push(note);
+  saveUserNotesState();
+
+  const el = createUserNoteElement(note);
+  state.userNoteEls.set(note.id, el);
+  dom.nodesLayer.appendChild(el);
+  renderMinimap();
+
+  const titleEl = el.querySelector('.user-note-title');
+  if (titleEl) titleEl.focus();
+  showToast('Nova nota criada no centro da tela');
+}
+
+function deleteUserNote(noteId) {
+  state.userNotes = state.userNotes.filter((n) => n.id !== noteId);
+  const el = state.userNoteEls.get(noteId);
+  if (el) el.remove();
+  state.userNoteEls.delete(noteId);
+  saveUserNotesState();
+  renderMinimap();
+  showToast('Nota removida');
 }
 
 // ============================================================================
@@ -726,6 +1071,14 @@ function computeEdgeGeometry(fromBox, toBox) {
   };
 }
 
+function syncConnectorModeUI() {
+  const isAll = state.connectorMode === 'all';
+  dom.edgesLayer.classList.toggle('mode-hover', !isAll);
+  dom.edgesLayer.classList.toggle('mode-all', isAll);
+  dom.railToggleEdges.classList.toggle('is-active', isAll);
+  dom.railEdgesMode.textContent = isAll ? 'Todas' : 'Hover';
+}
+
 function renderEdges() {
   dom.edgesPaths.innerHTML = '';
   dom.edgesLabels.innerHTML = '';
@@ -758,7 +1111,7 @@ function renderEdges() {
       g.dataset.from = edge.from;
       g.dataset.to = edge.to;
 
-      const textW = Math.max(44, edge.label.length * 6.8 + 16);
+      const textW = Math.max(44, edge.label.length * 6.5 + 16);
       const rect = document.createElementNS(ns, 'rect');
       rect.setAttribute('class', 'edge-label-bg');
       rect.setAttribute('x', (geom.mx - textW / 2).toFixed(1));
@@ -778,6 +1131,7 @@ function renderEdges() {
     }
   }
 
+  syncConnectorModeUI();
   updateEdgeHighlights();
 }
 
@@ -808,10 +1162,20 @@ function updateEdgeHighlights() {
 }
 
 // ============================================================================
-// Tag Filtering, Search & Canonical State Sync
+// Tag Drawer, Filtering, Search & Canonical State Sync
 // ============================================================================
 
-function renderTagStrip() {
+function setTagDrawerOpen(open) {
+  state.tagDrawerOpen = open;
+  dom.tagDrawer.classList.toggle('hidden', !open);
+  dom.railToggleTags.classList.toggle('is-active', open || state.activeTags.size > 0);
+  dom.railToggleTags.setAttribute('aria-expanded', String(open));
+  if (open) {
+    setTimeout(() => dom.tagSearchInput.focus(), 40);
+  }
+}
+
+function renderTagDrawerList() {
   const counts = new Map();
   for (const node of state.board.nodes) {
     for (const t of node.tags || []) {
@@ -819,7 +1183,11 @@ function renderTagStrip() {
     }
   }
 
-  const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const q = state.tagSearchQuery.trim().toLowerCase();
+  const sorted = [...counts.entries()]
+    .filter(([tag]) => !q || tag.toLowerCase().includes(q))
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
   dom.tagsList.innerHTML = '';
 
   for (const [tag, count] of sorted) {
@@ -870,10 +1238,18 @@ function nodeMatchesFilters(node) {
 }
 
 function applyFiltersAndCanonicalUI() {
-  const hasFilter = state.searchQuery.trim().length > 0 || state.activeTags.size > 0;
+  const activeTagCount = state.activeTags.size;
+  const hasFilter = state.searchQuery.trim().length > 0 || activeTagCount > 0;
   dom.tagsReset.classList.toggle('hidden', !hasFilter);
   dom.tagsFocus.classList.toggle('hidden', !hasFilter);
   dom.searchClear.classList.toggle('hidden', state.searchQuery.trim().length === 0);
+
+  // Sync tag filter count badges on rail + drawer header
+  dom.railTagsBadge.textContent = String(activeTagCount);
+  dom.railTagsBadge.classList.toggle('hidden', activeTagCount === 0);
+  dom.tagDrawerCount.textContent = `${activeTagCount} ${activeTagCount === 1 ? 'ativa' : 'ativas'}`;
+  dom.tagDrawerCount.classList.toggle('hidden', activeTagCount === 0);
+  dom.railToggleTags.classList.toggle('is-active', state.tagDrawerOpen || activeTagCount > 0);
 
   // Update tag pills active state
   dom.tagsList.querySelectorAll('.tag-pill').forEach((pill) => {
@@ -908,6 +1284,7 @@ function applyFiltersAndCanonicalUI() {
 
   const total = state.board.nodes.length;
   dom.excludedBadge.textContent = String(excludedCount);
+  dom.railToggleExcluded.classList.toggle('is-active', state.showExcluded);
   dom.canonCounter.textContent = `${canonCount} / ${total}`;
 
   renderEdges();
@@ -929,6 +1306,9 @@ function toggleNodeCanonical(nodeId) {
   }
   saveExcludedState();
   applyFiltersAndCanonicalUI();
+  if (!state.showExcluded) {
+    reflowClusterLayouts();
+  }
 }
 
 // ============================================================================
@@ -938,19 +1318,23 @@ function toggleNodeCanonical(nodeId) {
 function buildCanonicalExportPayload() {
   const canonicalNodes = state.board.nodes
     .filter((n) => !state.excludedIds.has(n.id))
-    .map((n) => ({ ...n, canonical: true }));
+    .map((n) => {
+      const { _origX, _origY, ...clean } = n;
+      return { ...clean, canonical: true };
+    });
 
   const canonicalIds = new Set(canonicalNodes.map((n) => n.id));
   const canonicalEdges = state.board.edges.filter(
     (e) => canonicalIds.has(e.from) && canonicalIds.has(e.to)
   );
+  const cleanClusters = state.board.clusters.map(({ _origX, _origY, _origW, _origH, ...c }) => c);
 
   return {
     exportedAt: new Date().toISOString(),
     canonicalCount: canonicalNodes.length,
     excludedCount: state.excludedIds.size,
     excludedIds: [...state.excludedIds],
-    clusters: state.board.clusters,
+    clusters: cleanClusters,
     nodes: canonicalNodes,
     edges: canonicalEdges,
   };
@@ -998,17 +1382,22 @@ function createCanonListItem(node, isExcluded) {
   actions.className = 'canon-item-actions';
 
   const jumpBtn = document.createElement('button');
+  jumpBtn.type = 'button';
   jumpBtn.className = 'btn-ghost';
   jumpBtn.textContent = 'Ir';
   jumpBtn.addEventListener('click', () => {
     dom.canonModal.classList.add('hidden');
     const box = getNodeBox(node.id);
     if (box) {
-      fitBounds({ minX: box.x - 160, minY: box.y - 120, maxX: box.x + box.w + 160, maxY: box.y + box.h + 120 }, true);
+      fitBounds(
+        { minX: box.x - 160, minY: box.y - 120, maxX: box.x + box.w + 160, maxY: box.y + box.h + 120 },
+        true
+      );
     }
   });
 
   const toggleBtn = document.createElement('button');
+  toggleBtn.type = 'button';
   toggleBtn.className = isExcluded ? 'btn-secondary' : 'btn-ghost';
   toggleBtn.textContent = isExcluded ? '↺ Restaurar' : '✕ Remover';
   toggleBtn.addEventListener('click', () => toggleNodeCanonical(node.id));
@@ -1093,7 +1482,7 @@ function renderMinimap() {
     ctx.strokeRect(p.x, p.y, c.w * scale, c.h * scale);
   }
 
-  // Draw nodes
+  // Draw board nodes
   const hasFilter = state.searchQuery.trim().length > 0 || state.activeTags.size > 0;
   for (const n of state.board.nodes) {
     const isExcluded = state.excludedIds.has(n.id);
@@ -1111,6 +1500,16 @@ function renderMinimap() {
       ctx.fillStyle = 'rgba(212, 168, 83, 0.72)';
     }
     ctx.fillRect(p.x, p.y, Math.max(2.5, box.w * scale), Math.max(2, box.h * scale));
+  }
+
+  // Draw user sticky notes
+  for (const note of state.userNotes) {
+    const el = state.userNoteEls.get(note.id);
+    const w = note.w || (el ? el.offsetWidth : 280);
+    const h = el ? el.offsetHeight : 160;
+    const p = toMini(note.x, note.y);
+    ctx.fillStyle = '#fde68a';
+    ctx.fillRect(p.x, p.y, Math.max(3, w * scale), Math.max(2.5, h * scale));
   }
 
   // Draw current viewport rectangle
@@ -1133,8 +1532,9 @@ function panFromMinimapEvent(e) {
   const worldX = minX + (mx - padX) / scale;
   const worldY = minY + (my - padY) / scale;
 
-  state.cam.x = window.innerWidth / 2 - worldX * state.cam.scale;
-  state.cam.y = window.innerHeight / 2 - worldY * state.cam.scale;
+  const center = getVisibleViewportCenter();
+  state.cam.x = center.x - worldX * state.cam.scale;
+  state.cam.y = center.y - worldY * state.cam.scale;
   applyCameraTransform();
 }
 
@@ -1142,18 +1542,22 @@ function panFromMinimapEvent(e) {
 // Pointer, Drag, Pan, Zoom & Touch Interactions
 // ============================================================================
 
-function onNodePointerDown(e, node, el) {
+function onNodePointerDown(e, node, el, isUserNote = false) {
   // Middle mouse or Space+drag pans instead of dragging card
   if (e.button === 1 || state.spacePressed) return;
   if (e.button !== 0) return;
 
-  // Don't hijack clicks on interactive inner elements
-  if (e.target.closest('button, a, input, label, .card-media, .proposal-svg-stage')) {
+  // Don't hijack clicks on interactive inner elements or contenteditable fields
+  if (
+    e.target.closest(
+      'button, a, input, label, .card-media, .proposal-svg-stage, [contenteditable="true"]'
+    )
+  ) {
     return;
   }
 
   e.stopPropagation();
-  state.draggingNode = { node, el };
+  state.draggingNode = { node, el, isUserNote };
   state.dragStart = {
     mouseX: e.clientX,
     mouseY: e.clientY,
@@ -1211,16 +1615,16 @@ function bindEvents() {
       return;
     }
 
-    // Dragging a card
+    // Dragging a card or user note
     if (state.draggingNode) {
-      const { node, el } = state.draggingNode;
+      const { node, el, isUserNote } = state.draggingNode;
       const dx = (e.clientX - state.dragStart.mouseX) / state.cam.scale;
       const dy = (e.clientY - state.dragStart.mouseY) / state.cam.scale;
       node.x = Math.round(state.dragStart.nodeX + dx);
       node.y = Math.round(state.dragStart.nodeY + dy);
       el.style.left = `${node.x}px`;
       el.style.top = `${node.y}px`;
-      renderEdges();
+      if (!isUserNote) renderEdges();
       renderMinimap();
       return;
     }
@@ -1237,10 +1641,14 @@ function bindEvents() {
     state.touchPoints.delete(e.pointerId);
 
     if (state.draggingNode) {
-      const { node, el } = state.draggingNode;
+      const { node, el, isUserNote } = state.draggingNode;
       el.classList.remove('is-dragging');
-      state.customPositions[node.id] = { x: node.x, y: node.y };
-      savePositionsState();
+      if (isUserNote) {
+        saveUserNotesState();
+      } else {
+        state.customPositions[node.id] = { x: node.x, y: node.y };
+        savePositionsState();
+      }
       state.draggingNode = null;
     }
 
@@ -1265,20 +1673,23 @@ function bindEvents() {
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' && document.activeElement !== dom.searchInput) {
+    const typing = isTypingTarget(document.activeElement);
+
+    if (e.code === 'Space' && !typing) {
       state.spacePressed = true;
       dom.viewport.style.cursor = 'grab';
     }
-    if (e.key === '/' && document.activeElement !== dom.searchInput) {
+    if (e.key === '/' && !typing) {
       e.preventDefault();
       dom.searchInput.focus();
     }
     if (e.key === 'Escape') {
       dom.canonModal.classList.add('hidden');
       dom.lightboxModal.classList.add('hidden');
-      if (document.activeElement === dom.searchInput) dom.searchInput.blur();
+      if (state.tagDrawerOpen) setTagDrawerOpen(false);
+      if (typing) document.activeElement.blur();
     }
-    if (e.key === '0' && document.activeElement !== dom.searchInput) {
+    if (e.key === '0' && !typing) {
       fitBounds(getWorldBounds(), true);
     }
   });
@@ -1290,19 +1701,67 @@ function bindEvents() {
     }
   });
 
-  // Zoom HUD buttons
-  dom.zoomIn.addEventListener('click', () => zoomAt(window.innerWidth / 2, window.innerHeight / 2, 1.22));
-  dom.zoomOut.addEventListener('click', () => zoomAt(window.innerWidth / 2, window.innerHeight / 2, 1 / 1.22));
+  // Topbar breadcrumb fit-all
+  dom.brandFitAll.addEventListener('click', () => fitBounds(getWorldBounds(), true));
+
+  // Left vertical Milanote rail actions
+  dom.railAddNote.addEventListener('click', () => addUserNoteAtViewportCenter());
+
+  dom.railToggleTags.addEventListener('click', () => {
+    setTagDrawerOpen(!state.tagDrawerOpen);
+  });
+
+  dom.tagDrawerClose.addEventListener('click', () => setTagDrawerOpen(false));
+
+  dom.tagSearchInput.addEventListener('input', () => {
+    state.tagSearchQuery = dom.tagSearchInput.value;
+    renderTagDrawerList();
+  });
+
+  dom.railToggleEdges.addEventListener('click', () => {
+    state.connectorMode = state.connectorMode === 'all' ? 'hover' : 'all';
+    syncConnectorModeUI();
+    showToast(
+      state.connectorMode === 'all'
+        ? 'Conexões: Todas visíveis'
+        : 'Conexões: Modo limpo (Hover)'
+    );
+  });
+
+  dom.railToggleExcluded.addEventListener('click', () => {
+    state.showExcluded = !state.showExcluded;
+    applyFiltersAndCanonicalUI();
+    reflowClusterLayouts();
+    showToast(
+      state.showExcluded ? 'Exibindo cards descartados' : 'Ocultando cards descartados'
+    );
+  });
+
+  dom.railOpenCanon.addEventListener('click', () => {
+    renderCanonModal();
+    dom.canonModal.classList.remove('hidden');
+  });
+
+  // Zoom & layout controls
+  dom.zoomIn.addEventListener('click', () => {
+    const c = getVisibleViewportCenter();
+    zoomAt(c.x, c.y, 1.22);
+  });
+  dom.zoomOut.addEventListener('click', () => {
+    const c = getVisibleViewportCenter();
+    zoomAt(c.x, c.y, 1 / 1.22);
+  });
   dom.zoomReset.addEventListener('click', () => {
-    const cx = (window.innerWidth / 2 - state.cam.x) / state.cam.scale;
-    const cy = (window.innerHeight / 2 - state.cam.y) / state.cam.scale;
-    animateCameraTo(window.innerWidth / 2 - cx, window.innerHeight / 2 - cy, 1);
+    const c = getVisibleViewportCenter();
+    const wx = (c.x - state.cam.x) / state.cam.scale;
+    const wy = (c.y - state.cam.y) / state.cam.scale;
+    animateCameraTo(c.x - wx, c.y - wy, 1);
   });
   dom.fitAll.addEventListener('click', () => fitBounds(getWorldBounds(), true));
-  dom.resetLayout.addEventListener('click', async () => {
+  dom.resetLayout.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_POSITIONS_KEY);
     state.customPositions = {};
-    await loadBoard(false);
+    reflowClusterLayouts();
     showToast('Posições originais restauradas');
   });
 
@@ -1325,12 +1784,6 @@ function bindEvents() {
   dom.tagsFocus.addEventListener('click', () => {
     const matched = new Set(state.board.nodes.filter(nodeMatchesFilters).map((n) => n.id));
     if (matched.size > 0) fitBounds(getWorldBounds(matched), true);
-  });
-
-  // Show excluded toggle
-  dom.toggleShowExcluded.addEventListener('change', () => {
-    state.showExcluded = dom.toggleShowExcluded.checked;
-    applyFiltersAndCanonicalUI();
   });
 
   // Canonical modal actions
@@ -1365,6 +1818,7 @@ function bindEvents() {
     state.excludedIds.clear();
     saveExcludedState();
     applyFiltersAndCanonicalUI();
+    reflowClusterLayouts();
     showToast('Todos os cards foram restaurados ao Banco Canônico.');
   });
 
@@ -1406,11 +1860,23 @@ async function loadBoard(initialFit = true) {
     const res = await fetch('./data/board.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    state.board = {
-      clusters: Array.isArray(data.clusters) ? data.clusters : [],
-      nodes: Array.isArray(data.nodes) ? data.nodes : [],
-      edges: Array.isArray(data.edges) ? data.edges : [],
-    };
+    const clusters = Array.isArray(data.clusters) ? data.clusters : [];
+    const nodes = Array.isArray(data.nodes) ? data.nodes : [];
+    const edges = Array.isArray(data.edges) ? data.edges : [];
+
+    // Preserve original coordinates for deterministic column reflow
+    for (const c of clusters) {
+      c._origX = c.x;
+      c._origY = c.y;
+      c._origW = c.w;
+      c._origH = c.h;
+    }
+    for (const n of nodes) {
+      n._origX = n.x;
+      n._origY = n.y;
+    }
+
+    state.board = { clusters, nodes, edges };
   } catch (err) {
     console.error('Erro ao carregar data/board.json:', err);
     showToast('Erro ao carregar data/board.json. Verifique se está rodando via servidor HTTP.');
@@ -1419,12 +1885,12 @@ async function loadBoard(initialFit = true) {
 
   renderClusters();
   renderNodes();
-  renderTagStrip();
+  renderTagDrawerList();
   applyFiltersAndCanonicalUI();
 
-  // Wait one frame for card heights to settle before drawing edges & fitting
+  // Wait one frame for card heights to settle, then reflow columns, draw edges & fit
   requestAnimationFrame(() => {
-    renderEdges();
+    reflowClusterLayouts();
     if (initialFit) {
       fitBounds(getWorldBounds(), false);
     } else {
@@ -1434,5 +1900,6 @@ async function loadBoard(initialFit = true) {
 }
 
 loadPersistedState();
+syncConnectorModeUI();
 bindEvents();
 loadBoard(true);

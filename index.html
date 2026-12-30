@@ -10,47 +10,42 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Top Floating HUD -->
-  <header class="hud-top" id="hud-top">
-    <div class="hud-brand">
-      <svg class="brand-sigil" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="none" stroke="#d4a853" stroke-width="1.2" />
-        <circle cx="20" cy="20" r="14.5" fill="none" stroke="#d4a853" stroke-width="0.6" stroke-dasharray="2 2" />
-        <polygon points="20,5 33,27.5 7,27.5" fill="none" stroke="#eef1f7" stroke-width="1" />
-        <polygon points="20,35 7,12.5 33,12.5" fill="none" stroke="#d4a853" stroke-width="0.9" opacity="0.8" />
-        <circle cx="20" cy="20" r="3.5" fill="none" stroke="#38bdf8" stroke-width="1.1" />
-      </svg>
-      <div class="brand-text">
-        <h1>OPUS MAGNUM</h1>
-        <span>Quadro de Pesquisa • Círculos de Transmutação</span>
+  <!-- Slim Milanote Top Bar (48px) -->
+  <header class="milanote-topbar" id="hud-top">
+    <div class="topbar-left">
+      <button class="brand-breadcrumb" id="brand-fit-all" type="button" title="Enquadrar todo o quadro (0)">
+        <svg class="brand-sigil" viewBox="0 0 40 40" width="24" height="24" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="#d4a853" stroke-width="1.3" />
+          <circle cx="20" cy="20" r="14" fill="none" stroke="#d4a853" stroke-width="0.6" stroke-dasharray="2 2" />
+          <polygon points="20,5 33,27.5 7,27.5" fill="none" stroke="#eef1f7" stroke-width="1.1" />
+          <polygon points="20,35 7,12.5 33,12.5" fill="none" stroke="#d4a853" stroke-width="1" opacity="0.85" />
+          <circle cx="20" cy="20" r="3.2" fill="none" stroke="#38bdf8" stroke-width="1.1" />
+        </svg>
+        <span class="breadcrumb-root">Opus Magnum</span>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current">Círculos de Transmutação</span>
+      </button>
+    </div>
+
+    <nav class="topbar-clusters" id="cluster-nav" aria-label="Atalhos de clusters"></nav>
+
+    <div class="topbar-right">
+      <div class="hud-search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Buscar cards, tags... (/)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="search-clear" class="icon-btn hidden" type="button" title="Limpar busca" aria-label="Limpar busca">✕</button>
       </div>
-    </div>
 
-    <div class="hud-search">
-      <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="7" />
-        <line x1="16.5" y1="16.5" x2="21" y2="21" />
-      </svg>
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Buscar cards, tags, estudiosos... (/)"
-        autocomplete="off"
-        spellcheck="false"
-      />
-      <button id="search-clear" class="icon-btn hidden" title="Limpar busca" aria-label="Limpar busca">✕</button>
-    </div>
-
-    <nav class="hud-clusters" id="cluster-nav" aria-label="Atalhos de clusters"></nav>
-
-    <div class="hud-actions">
-      <label class="toggle-excluded" title="Exibir ou ocultar cards removidos do banco canônico">
-        <input type="checkbox" id="toggle-show-excluded" checked />
-        <span>Mostrar descartados</span>
-        <span class="badge-count" id="excluded-badge">0</span>
-      </label>
-
-      <button class="btn-canon-drawer" id="open-canon-modal" title="Abrir gerenciador do Banco Canônico">
+      <button class="btn-canon-drawer" id="open-canon-modal" type="button" title="Abrir gerenciador do Banco Canônico">
         <span class="canon-dot"></span>
         <span>Banco Canônico</span>
         <strong id="canon-counter">0 / 0</strong>
@@ -58,13 +53,101 @@
     </div>
   </header>
 
-  <!-- Floating Tag Filter Strip -->
-  <aside class="hud-tags" id="hud-tags" aria-label="Filtros por tag">
-    <div class="tags-header">
-      <span class="tags-label">TAGS</span>
-      <button class="tags-reset hidden" id="tags-reset">Limpar filtros</button>
-      <button class="tags-focus hidden" id="tags-focus" title="Enquadrar cards filtrados">Focar</button>
+  <!-- Authentic Milanote Left Vertical Tool Rail (64px) -->
+  <aside class="milanote-rail" id="milanote-rail" aria-label="Ferramentas do quadro">
+    <button class="rail-btn" id="rail-add-note" type="button" title="Criar nova nota livre no centro da tela">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+        <polyline points="14 3 14 9 20 9" />
+        <line x1="12" y1="12" x2="12" y2="18" />
+        <line x1="9" y1="15" x2="15" y2="15" />
+      </svg>
+      <span>+ Nota</span>
+    </button>
+
+    <button class="rail-btn" id="rail-toggle-tags" type="button" title="Abrir ou fechar painel de tags" aria-expanded="false" aria-controls="tag-drawer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+        <line x1="7" y1="7" x2="7.01" y2="7" />
+      </svg>
+      <span>Tags</span>
+      <span class="rail-badge rail-badge-gold hidden" id="rail-tags-badge">0</span>
+    </button>
+
+    <button class="rail-btn is-active" id="rail-toggle-edges" type="button" title="Alternar modo de conexões: Todas vs Hover">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5" cy="18" r="2.5" />
+        <circle cx="19" cy="6" r="2.5" />
+        <path d="M7.5 17.5 C 13 17.5, 11 6.5, 16.5 6.5" />
+      </svg>
+      <span>Conexões</span>
+      <span class="rail-mode-tag" id="rail-edges-mode">Todas</span>
+    </button>
+
+    <button class="rail-btn is-active" id="rail-toggle-excluded" type="button" title="Mostrar ou ocultar cards descartados do Banco Canônico">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <span>Descartados</span>
+      <span class="rail-badge rail-badge-danger" id="excluded-badge">0</span>
+    </button>
+
+    <button class="rail-btn" id="rail-open-canon" type="button" title="Abrir gerenciador do Banco Canônico">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+        <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+      </svg>
+      <span>Cânone</span>
+    </button>
+
+    <div class="rail-divider" role="separator"></div>
+
+    <button class="rail-btn" id="fit-all" type="button" title="Enquadrar todo o quadro (0)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+      <span>Ajustar</span>
+    </button>
+
+    <button class="rail-btn" id="reset-layout" type="button" title="Restaurar posições originais dos cards">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10" />
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+      </svg>
+      <span>Resetar</span>
+    </button>
+  </aside>
+
+  <!-- Floating Tag Filter Drawer (docked next to left rail) -->
+  <aside class="tag-drawer hidden" id="tag-drawer" aria-label="Filtros por tag">
+    <div class="tag-drawer-header">
+      <div class="tag-drawer-title-row">
+        <span class="tag-drawer-title">Filtrar por Tags</span>
+        <span class="tag-drawer-count hidden" id="tag-drawer-count">0 ativas</span>
+      </div>
+      <button class="tag-drawer-close" id="tag-drawer-close" type="button" aria-label="Fechar painel de tags">✕</button>
     </div>
+
+    <div class="tag-drawer-search">
+      <input
+        type="text"
+        id="tag-search-input"
+        placeholder="Filtrar lista de tags..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <div class="tag-drawer-actions">
+      <button class="tags-reset hidden" id="tags-reset" type="button">Limpar</button>
+      <button class="tags-focus hidden" id="tags-focus" type="button" title="Enquadrar cards filtrados">Focar filtrados</button>
+    </div>
+
     <div class="tags-list" id="tags-list"></div>
   </aside>
 
@@ -75,7 +158,7 @@
       <svg class="edges-layer" id="edges-layer" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arrow-default" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="rgba(212, 168, 83, 0.42)" />
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="rgba(212, 168, 83, 0.45)" />
           </marker>
           <marker id="arrow-active" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38bdf8" />
@@ -88,18 +171,15 @@
     </div>
   </main>
 
-  <!-- Bottom-Left Zoom & Layout Controls -->
+  <!-- Bottom-Left Zoom Controls (shifted cleanly right of the 64px rail) -->
   <div class="hud-zoom" aria-label="Controles de visualização">
-    <button id="zoom-out" title="Diminuir zoom (-)" aria-label="Diminuir zoom">−</button>
-    <button id="zoom-reset" class="zoom-readout" title="Resetar para 100%">100%</button>
-    <button id="zoom-in" title="Aumentar zoom (+)" aria-label="Aumentar zoom">+</button>
-    <span class="hud-sep"></span>
-    <button id="fit-all" title="Enquadrar todo o quadro (0)">Ajustar Tudo</button>
-    <button id="reset-layout" title="Restaurar posições originais dos cards">Resetar Posições</button>
+    <button id="zoom-out" type="button" title="Diminuir zoom (-)" aria-label="Diminuir zoom">−</button>
+    <button id="zoom-reset" type="button" class="zoom-readout" title="Resetar para 100%">100%</button>
+    <button id="zoom-in" type="button" title="Aumentar zoom (+)" aria-label="Aumentar zoom">+</button>
   </div>
 
   <div class="hud-hint">
-    Arraste o fundo ou <kbd>Espaço</kbd>+arraste para mover • <kbd>Scroll</kbd> para zoom • Arraste qualquer card para reorganizar
+    Arraste o fundo ou <kbd>Espaço</kbd>+arraste para mover • <kbd>Scroll</kbd> para zoom • Arraste qualquer card
   </div>
 
   <!-- Bottom-Right Minimap -->
@@ -119,7 +199,7 @@
           <h2 id="canon-modal-title">Banco Canônico de Referências</h2>
           <p class="modal-subtitle">Curadoria ativa do quadro — exporte o JSON canônico para alimentar o gerador ou devolver à IA.</p>
         </div>
-        <button class="modal-close" data-close="canon-modal" aria-label="Fechar">✕</button>
+        <button class="modal-close" type="button" data-close="canon-modal" aria-label="Fechar">✕</button>
       </div>
 
       <div class="canon-stats">
@@ -138,9 +218,9 @@
       </div>
 
       <div class="canon-toolbar">
-        <button class="btn-primary" id="btn-copy-canon">📋 Copiar JSON Canônico</button>
-        <button class="btn-secondary" id="btn-download-canon">⬇ Baixar JSON Canônico</button>
-        <button class="btn-ghost" id="btn-restore-all">↺ Restaurar Todos</button>
+        <button class="btn-primary" id="btn-copy-canon" type="button">📋 Copiar JSON Canônico</button>
+        <button class="btn-secondary" id="btn-download-canon" type="button">⬇ Baixar JSON Canônico</button>
+        <button class="btn-ghost" id="btn-restore-all" type="button">↺ Restaurar Todos</button>
       </div>
 
       <div class="canon-lists">
@@ -159,7 +239,7 @@
   <!-- Image / SVG Lightbox Modal -->
   <div class="modal-backdrop hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="modal-panel lightbox-panel">
-      <button class="modal-close lightbox-close" data-close="lightbox-modal" aria-label="Fechar">✕</button>
+      <button class="modal-close lightbox-close" type="button" data-close="lightbox-modal" aria-label="Fechar">✕</button>
       <div class="lightbox-media" id="lightbox-media"></div>
       <div class="lightbox-info">
         <h3 id="lightbox-title"></h3>
